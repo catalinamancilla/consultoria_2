@@ -1,0 +1,2953 @@
+---
+output:
+  pdf_document:
+    toc: false
+    number_sections: true
+    latex_engine: xelatex
+    keep_tex: false
+fontsize: 10pt
+geometry: "left=2.0cm,right=2.0cm,top=2.0cm,bottom=2.1cm"
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{float}
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+  - \usepackage{caption}
+  - \usepackage{fancyhdr}
+  - \usepackage{graphicx}
+  - \usepackage{xcolor}
+  - \usepackage{setspace}
+  - \usepackage{multicol}
+  - \usepackage{titlesec}
+  - \captionsetup{font=small,labelfont=bf,skip=4pt}
+  - \renewcommand{\tablename}{Tabla}
+  - \renewcommand{\figurename}{Figura}
+  - \renewcommand{\contentsname}{Índice de contenidos}
+  - \pagestyle{fancy}
+  - \fancyhf{}
+  - \fancyhead[L]{\footnotesize\textcolor{gray}{IES-423 Consultoría Estadística II · Constructora e Inmobiliaria Independencia}}
+  - \fancyhead[R]{\footnotesize\textcolor{gray}{Proyección Habitacional 2027–2031}}
+  - \fancyfoot[C]{\footnotesize\thepage}
+  - \renewcommand{\headrulewidth}{0.4pt}
+  - \setlength{\parskip}{3.5pt}
+  - \setlength{\abovecaptionskip}{4pt}
+  - \setlength{\belowcaptionskip}{4pt}
+  - \titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+  - \titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+  - \setstretch{1.28}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 7.2,
+  fig.height = 3.25,
+  out.width = "\\linewidth",
+  fig.align = "center",
+  fig.pos = "H"
+)
+
+libs_cand <- c(
+  "C:/Users/Catalina Mancilla/AppData/Local/R/win-library/4.4",
+  "C:/Users/HP/AppData/Local/R/win-library/4.3"
+)
+for (p in libs_cand) {
+  if (dir.exists(p)) .libPaths(c(p, .libPaths()))
+}
+
+library(knitr)
+library(MASS)
+library(tidyverse)
+library(readxl)
+library(scales)
+library(kableExtra)
+options(kableExtra.latex.load_packages = TRUE)
+library(gridExtra)
+
+select <- dplyr::select
+filter <- dplyr::filter
+
+fmt_num <- function(x, dec = 0) {
+  format(round(x, dec), big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE)
+}
+```
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.5cm}
+{\large\textbf{UNIVERSIDAD CATÓLICA DEL MAULE}}\\[0.25cm]
+{\normalsize Facultad de Ciencias Básicas · Escuela de Ingeniería en Estadística}\\[0.2cm]
+{\normalsize IES-423 Consultoría Estadística II · Hito II}\\[2.2cm]
+
+\rule{\linewidth}{0.8pt}\\[0.55cm]
+{\LARGE\textbf{Proyección de Demanda Habitacional 2027–2031,\\Tipologías Residenciales y Estrategia Territorial}}\\[0.4cm]
+{\large Estudio de Demanda Inmobiliaria y Planificación Territorial · Propuesta 02}\\[0.35cm]
+\rule{\linewidth}{0.8pt}\\[2.0cm]
+
+\begin{tabular}{rl}
+\textbf{Contraparte técnica:} & Constructora e Inmobiliaria Independencia \\
+\textbf{Equipo consultor:} & Javiera Campos \& Catalina Mancilla (Grupo Demanda Habitacional) \\
+\textbf{Docente:} & Dr. José Miguel Zúñiga Núñez \\
+\textbf{Fecha de entrega:} & 01 de diciembre de 2026 \\
+\end{tabular}
+
+\vfill
+{\small\textit{Nota metodológica y ética:} Estudio elaborado íntegramente con fuentes oficiales públicas chilenas (INE, MINVU, CASEN, DEIS) en cumplimiento estricto de los acuerdos de confidencialidad y ética del documento de requerimientos de datos.}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{tocdepth}{2}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\setstretch{0.96}
+\tableofcontents
+\endgroup
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+```{r carga_y_calculos_globales, include=FALSE}
+convertir_numerico <- function(x) suppressWarnings(as.numeric(as.character(x)))
+validar_codigo <- function(x) !is.na(x) & is.finite(x) & x > 0
+sumar_seguro <- function(x) if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE)
+
+comunas_estudio <- c(
+  "Rancagua", "Machalí", "Graneros", "Rengo", "San Fernando", "Pichilemu",
+  "Talca", "Maule", "Curicó", "Linares", "Constitución", "San Clemente",
+  "Parral", "San Javier",
+  "Chillán", "Chillán Viejo", "San Carlos", "Coihueco", "Bulnes",
+  "Concepción", "San Pedro de la Paz", "Los Ángeles", "Punta Arenas"
+)
+
+# 1. Censo 2024 (V1 y V3: dormitorios, hacinamiento y allegamiento)
+v1_raw <- readxl::read_excel("V1_Viviendas-y-hogares-censados.xlsx", sheet = "6", skip = 3)
+names(v1_raw)[1:8] <- c("cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna", "hogares_2024", "tamano_medio_2024")
+censo2024_hogares <- v1_raw %>%
+  mutate(
+    cod_reg = convertir_numerico(cod_reg),
+    cod_com = convertir_numerico(cod_com),
+    hogares_2024 = convertir_numerico(hogares_2024),
+    tamano_medio_2024 = convertir_numerico(tamano_medio_2024)
+  ) %>%
+  filter(validar_codigo(cod_com), !is.na(hogares_2024))
+
+v3_raw_dorm <- readxl::read_excel("V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "2", skip = 3)
+names(v3_raw_dorm)[1:13] <- c("cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna",
+                              "total_viv_dorm", "dorm_0", "dorm_1", "dorm_2", "dorm_3", "dorm_4", "dorm_5mas")
+censo2024_dorm <- v3_raw_dorm %>%
+  mutate(
+    cod_reg = convertir_numerico(cod_reg),
+    cod_com = convertir_numerico(cod_com),
+    across(c(total_viv_dorm, dorm_0, dorm_1, dorm_2, dorm_3, dorm_4, dorm_5mas), convertir_numerico)
+  ) %>%
+  filter(validar_codigo(cod_com), !is.na(total_viv_dorm))
+
+v3_raw_hac <- readxl::read_excel("V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "4", skip = 3)
+names(v3_raw_hac)[1:10] <- c("cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna",
+                             "total_viv_hac", "sin_hacinamiento", "hacinamiento_medio", "hacinamiento_critico")
+censo2024_hac <- v3_raw_hac %>%
+  mutate(
+    cod_reg = convertir_numerico(cod_reg),
+    cod_com = convertir_numerico(cod_com),
+    across(c(total_viv_hac, sin_hacinamiento, hacinamiento_medio, hacinamiento_critico), convertir_numerico)
+  ) %>%
+  filter(validar_codigo(cod_com), !is.na(total_viv_hac)) %>%
+  mutate(
+    tot_viviendas_hac = total_viv_hac,
+    hac_medio = hacinamiento_medio,
+    hac_critico = hacinamiento_critico,
+    pct_hacinamiento = if_else(
+      tot_viviendas_hac > 0 & !is.na(hac_medio) & !is.na(hac_critico),
+      (hac_medio + hac_critico) / tot_viviendas_hac * 100, NA_real_
+    )
+  )
+
+v3_raw_alleg <- readxl::read_excel("V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "6", skip = 3)
+names(v3_raw_alleg)[1:11] <- c("cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna",
+                               "total_viv_alleg", "viv_1_hogar", "viv_2_hogares", "viv_3_hogares", "viv_4mas_hogares")
+censo2024_allegamiento <- v3_raw_alleg %>%
+  mutate(
+    cod_reg = convertir_numerico(cod_reg),
+    cod_com = convertir_numerico(cod_com),
+    across(c(total_viv_alleg, viv_1_hogar, viv_2_hogares, viv_3_hogares, viv_4mas_hogares), convertir_numerico)
+  ) %>%
+  filter(validar_codigo(cod_com), !is.na(total_viv_alleg)) %>%
+  mutate(
+    tot_viv_alleg = total_viv_alleg,
+    viv_multihogar = viv_2_hogares + viv_3_hogares + viv_4mas_hogares,
+    pct_allegamiento_externo = if_else(
+      tot_viv_alleg > 0 & !is.na(viv_multihogar),
+      viv_multihogar / tot_viv_alleg * 100, NA_real_
+    )
+  )
+
+# 2. Censo 2017
+censo2017_hogares <- readr::read_delim("censo2017_hogares_comunal.csv", delim = ";", show_col_types = FALSE) %>%
+  mutate(cod_reg = convertir_numerico(cod_reg), cod_com = convertir_numerico(cod_com), hogares_2017 = convertir_numerico(hogares_2017)) %>%
+  filter(validar_codigo(cod_com))
+
+censo2017_viviendas <- readr::read_delim("censo2017_viviendas_comunal.csv", delim = ";", show_col_types = FALSE) %>%
+  mutate(
+    cod_reg = convertir_numerico(cod_reg), cod_com = convertir_numerico(cod_com),
+    casas_2017 = convertir_numerico(casas_2017), deptos_2017 = convertir_numerico(deptos_2017),
+    pct_multihogar_2017 = convertir_numerico(gsub(",", ".", as.character(pct_multihogar_2017))),
+    tamano_medio_censo_2017 = convertir_numerico(gsub(",", ".", as.character(tamano_medio_censo_2017)))
+  ) %>%
+  filter(validar_codigo(cod_com))
+
+hogares2017_micro <- readr::read_delim("censo2017_hogares_regiones.csv", delim = ";", show_col_types = FALSE) %>%
+  filter(TIPO_OPERATIVO == 1) %>%
+  mutate(cod_reg = convertir_numerico(REGION), cod_com = convertir_numerico(COMUNA), tipo_hogar_cod = convertir_numerico(TIPO_HOGAR)) %>%
+  filter(validar_codigo(cod_com))
+
+# 3. Proyecciones INE
+proyecciones_raw <- read.csv("estimaciones-y-proyecciones-2002-2035-comunas.csv", fileEncoding = "latin1", stringsAsFactors = FALSE)
+names(proyecciones_raw) <- make.names(names(proyecciones_raw))
+proyecciones_raw <- proyecciones_raw %>%
+  mutate(
+    cod_com = convertir_numerico(Comuna),
+    Edad_num = convertir_numerico(Edad),
+    across(c(Poblacion.2017, Poblacion.2024, Poblacion.2026, Poblacion.2031), convertir_numerico)
+  ) %>%
+  filter(validar_codigo(cod_com))
+
+pob_ine_edad <- proyecciones_raw %>%
+  filter(!is.na(Edad_num)) %>%
+  group_by(cod_com, Comuna_Nombre = Nombre.Comuna, Edad_num) %>%
+  summarise(
+    pob_2017 = sumar_seguro(Poblacion.2017), pob_2024 = sumar_seguro(Poblacion.2024),
+    pob_2026 = sumar_seguro(Poblacion.2026), pob_2031 = sumar_seguro(Poblacion.2031),
+    .groups = "drop"
+  )
+
+pob_ine_comunal <- pob_ine_edad %>%
+  group_by(cod_com, Comuna_Nombre) %>%
+  summarise(
+    pob_2017 = sumar_seguro(pob_2017), pob_2024 = sumar_seguro(pob_2024),
+    pob_2026 = sumar_seguro(pob_2026), pob_2031 = sumar_seguro(pob_2031),
+    .groups = "drop"
+  )
+
+# 4. MINVU, Superficies (con recodificación explícita cod_com: San Clemente 7108->7109, Teno 7306->7308), DEIS y CASEN
+subsidios_minvu <- readr::read_csv("DS49_DS19_viviendas.csv", show_col_types = FALSE) %>%
+  mutate(
+    cod_com = convertir_numerico(cod_com),
+    viviendas = convertir_numerico(viviendas),
+    cod_com = case_when(
+      comuna == "San Clemente" & cod_com == 7108 ~ 7109,
+      comuna == "Teno" & cod_com == 7306 ~ 7308,
+      TRUE ~ cod_com
+    )
+  ) %>%
+  filter(validar_codigo(cod_com))
+
+base_superficie <- readr::read_csv("base_superficie_viviendas.csv", show_col_types = FALSE) %>%
+  mutate(
+    cod_com = convertir_numerico(cod_com),
+    superficie_m2 = convertir_numerico(superficie_m2),
+    personas_hogar = convertir_numerico(personas_hogar),
+    m2_por_persona = convertir_numerico(m2_por_persona),
+    cod_com = if_else(comuna == "San Clemente" & cod_com == 7108, 7109, cod_com)
+  ) %>%
+  filter(validar_codigo(cod_com), !is.na(superficie_m2), superficie_m2 > 0)
+
+defunciones_deis <- readr::read_csv("defunciones_regionales.csv", show_col_types = FALSE)
+
+# Lectura directa del bloque Estimación de CASEN 2024 (Hojas 234 y 256)
+casen_h234 <- readxl::read_excel("Vivienda_Casen_2024.xlsx", sheet = "234", skip = 5, n_max = 17, .name_repair = "minimal")
+names(casen_h234)[1:2] <- c("categoria", "region")
+casen_gasto_est <- casen_h234 %>%
+  filter(str_detect(str_to_lower(region), "higgins|maule|ñuble")) %>%
+  select(region, `2011`, `2017`, `2024`) %>%
+  mutate(across(c(`2011`, `2017`, `2024`), convertir_numerico),
+         uf_2024 = round(`2024` / 37800, 2))
+
+casen_h256 <- readxl::read_excel("Vivienda_Casen_2024.xlsx", sheet = "256", skip = 5, n_max = 35, .name_repair = "minimal")
+names(casen_h256)[1:2] <- c("categoria", "region")
+casen_no_aseq <- casen_h256 %>%
+  filter(categoria == "No asequible", str_detect(str_to_lower(region), "higgins|maule|ñuble")) %>%
+  select(region, pct_2024 = `2024`) %>%
+  mutate(pct_2024 = convertir_numerico(pct_2024))
+
+# 5. Panel intercensal comunal (84 comunas)
+panel_comunal <- censo2024_hogares %>%
+  inner_join(censo2017_hogares %>% select(cod_com, hogares_2017, unipersonal_2017, biparental_sin_hijos_2017), by = "cod_com") %>%
+  inner_join(censo2017_viviendas %>% select(cod_com, casas_2017, deptos_2017, pct_multihogar_2017, tamano_medio_censo_2017), by = "cod_com") %>%
+  inner_join(pob_ine_comunal %>% select(cod_com, pob_2017, pob_2024, pob_2026, pob_2031), by = "cod_com") %>%
+  mutate(
+    crec_hogares_abs = hogares_2024 - hogares_2017,
+    crec_hogares_pct = if_else(hogares_2017 > 0, (hogares_2024 / hogares_2017 - 1) * 100, NA_real_),
+    crec_pob_pct = if_else(pob_2017 > 0, (pob_2024 / pob_2017 - 1) * 100, NA_real_),
+    desacople_pct = crec_hogares_pct - crec_pob_pct,
+    r_pob_anual = if_else(pob_2017 > 0 & pob_2024 > 0, (pob_2024 / pob_2017)^(1/7) - 1, NA_real_),
+    delta_s_anual = if_else(!is.na(tamano_medio_censo_2017) & !is.na(tamano_medio_2024),
+                            (tamano_medio_2024 - tamano_medio_censo_2017) / 7, NA_real_)
+  )
+
+panel_eda <- panel_comunal %>% filter(comuna %in% comunas_estudio)
+n_excluidas_nac <- nrow(censo2024_hogares) - nrow(panel_comunal)
+
+# Dormitorios Censo 2024 en las 19 comunas prioritarias y 84 del panel
+dorm_19 <- censo2024_dorm %>%
+  filter(cod_com %in% panel_eda$cod_com) %>%
+  summarise(across(c(total_viv_dorm, dorm_0, dorm_1, dorm_2, dorm_3, dorm_4, dorm_5mas), ~ sum(.x, na.rm = TRUE)))
+pct_dorm_0_2 <- (dorm_19$dorm_0 + dorm_19$dorm_1 + dorm_19$dorm_2) / dorm_19$total_viv_dorm * 100
+pct_dorm_3mas <- (dorm_19$dorm_3 + dorm_19$dorm_4 + dorm_19$dorm_5mas) / dorm_19$total_viv_dorm * 100
+
+# 6. Mankiw-Weil adaptado (Y2)
+tasas_formacion <- panel_eda %>%
+  mutate(
+    jefatura_2017 = if_else(pob_2017 > 0, hogares_2017 / pob_2017, NA_real_),
+    jefatura_2024 = if_else(pob_2024 > 0, hogares_2024 / pob_2024, NA_real_),
+    cambio_jefatura_pct = if_else(jefatura_2017 > 0, (jefatura_2024 / jefatura_2017 - 1) * 100, NA_real_),
+    delta_jef_anual = (jefatura_2024 - jefatura_2017) / 7
+  )
+
+proyeccion_mankiw_weil <- tasas_formacion %>%
+  filter(!is.na(pob_2026), !is.na(pob_2031), !is.na(jefatura_2017), !is.na(jefatura_2024),
+         pob_2026 > 0, pob_2031 > 0, jefatura_2017 >= 0, jefatura_2024 >= 0,
+         jefatura_2017 <= 1, jefatura_2024 <= 1) %>%
+  mutate(
+    hogares_2026_estable = pob_2026 * jefatura_2024,
+    hogares_2031_estable = pob_2031 * jefatura_2024,
+    demanda_estable = hogares_2031_estable - hogares_2026_estable,
+
+    jef_2026_base = pmin(1, pmax(0, jefatura_2024 + 2 * delta_jef_anual)),
+    jef_2031_base = pmin(1, pmax(0, jefatura_2024 + 7 * delta_jef_anual)),
+    hogares_2026_base = pob_2026 * jef_2026_base,
+    hogares_2031_base = pob_2031 * jef_2031_base,
+    demanda_base_y2 = hogares_2031_base - hogares_2026_base,
+    crec_neto_26_31_pct = 100 * demanda_base_y2 / hogares_2026_base,
+
+    jef_2026_ampliado = pmin(1, pmax(0, jefatura_2024 + 3 * delta_jef_anual)),
+    jef_2031_ampliado = pmin(1, pmax(0, jefatura_2024 + 10.5 * delta_jef_anual)),
+    hogares_2026_ampliado = pob_2026 * jef_2026_ampliado,
+    hogares_2031_ampliado = pob_2031 * jef_2031_ampliado,
+    demanda_ampliada = hogares_2031_ampliado - hogares_2026_ampliado,
+
+    demanda_min_escenarios = pmin(demanda_estable, demanda_base_y2, demanda_ampliada),
+    demanda_max_escenarios = pmax(demanda_estable, demanda_base_y2, demanda_ampliada),
+    demanda_neta_y2 = demanda_base_y2,
+    hogares_2031_efectivo = hogares_2031_base
+  )
+
+proyecciones_anuales <- tidyr::crossing(proyeccion_mankiw_weil, anio = 2026:2031) %>%
+  mutate(
+    poblacion_estimada = pob_2026 + (pob_2031 - pob_2026) * (anio - 2026) / 5,
+    tasa_estable = jefatura_2024,
+    tasa_tendencial = pmin(1, pmax(0, jefatura_2024 + (anio - 2024) * delta_jef_anual)),
+    tasa_ampliada = pmin(1, pmax(0, jefatura_2024 + 1.5 * (anio - 2024) * delta_jef_anual)),
+    hogares_estable = poblacion_estimada * tasa_estable,
+    hogares_tendencial = poblacion_estimada * tasa_tendencial,
+    hogares_ampliado = poblacion_estimada * tasa_ampliada,
+    minimo_escenarios = pmin(hogares_estable, hogares_tendencial, hogares_ampliado),
+    maximo_escenarios = pmax(hogares_estable, hogares_tendencial, hogares_ampliado),
+    amplitud = maximo_escenarios - minimo_escenarios,
+    amplitud_relativa_pct = if_else(hogares_tendencial > 0, 100 * amplitud / hogares_tendencial, NA_real_)
+  ) %>%
+  group_by(comuna) %>%
+  mutate(incremento_acumulado_tendencial = hogares_tendencial - hogares_tendencial[anio == 2026]) %>%
+  ungroup()
+
+# 7. Simulación Monte Carlo exploratoria por trayectoria (seed 123, 5000 réplicas)
+set.seed(123)
+n_sim <- 5000
+simulaciones_y2 <- proyeccion_mankiw_weil %>%
+  select(region, comuna, pob_2026, pob_2031, jefatura_2024, delta_jef_anual) %>%
+  tidyr::crossing(simulacion = seq_len(n_sim)) %>%
+  mutate(
+    sd_tendencia = pmax(abs(delta_jef_anual) * 0.50, 0.002),
+    tendencia_simulada = rnorm(n = dplyr::n(), mean = delta_jef_anual, sd = sd_tendencia)
+  ) %>%
+  tidyr::crossing(anio = 2027:2031) %>%
+  mutate(
+    poblacion = pob_2026 + (pob_2031 - pob_2026) * (anio - 2026) / 5,
+    tasa_simulada = pmin(1, pmax(0, jefatura_2024 + (anio - 2024) * tendencia_simulada)),
+    hogares_simulados = poblacion * tasa_simulada
+  )
+
+incertidumbre_y2 <- simulaciones_y2 %>%
+  group_by(region, comuna, anio) %>%
+  summarise(
+    Media = mean(hogares_simulados),
+    SD_MC = sd(hogares_simulados),
+    EE_MC = SD_MC / sqrt(n_sim),
+    Mediana = median(hogares_simulados),
+    Limite_inferior = as.numeric(quantile(hogares_simulados, 0.025)),
+    Limite_superior = as.numeric(quantile(hogares_simulados, 0.975)),
+    .groups = "drop"
+  )
+
+# 8. GLM Binomial Negativo (completo y reducido) vs Poisson y validación cruzada dejando una comuna fuera (Y3)
+datos_glm <- subsidios_minvu %>%
+  filter(cod_com %in% panel_comunal$cod_com) %>%
+  group_by(cod_com) %>%
+  summarise(viviendas_subsidio = sum(viviendas, na.rm = TRUE), .groups = "drop") %>%
+  inner_join(panel_comunal %>% select(cod_com, region, comuna, hogares_2024, tamano_medio_2024), by = "cod_com") %>%
+  inner_join(censo2024_hac %>% select(cod_com, pct_hacinamiento), by = "cod_com") %>%
+  filter(is.finite(viviendas_subsidio), is.finite(hogares_2024), is.finite(pct_hacinamiento), is.finite(tamano_medio_2024),
+         viviendas_subsidio >= 0, hogares_2024 > 0)
+
+formula_glm     <- viviendas_subsidio ~ pct_hacinamiento + tamano_medio_2024 + offset(log(hogares_2024))
+formula_glm_red <- viviendas_subsidio ~ tamano_medio_2024 + offset(log(hogares_2024))
+mod_poisson <- glm(formula_glm, family = poisson(link = "log"), data = datos_glm)
+mod_nb      <- MASS::glm.nb(formula_glm, data = datos_glm)
+mod_nb_red  <- MASS::glm.nb(formula_glm_red, data = datos_glm)
+
+disp_poisson <- sum(residuals(mod_poisson, type = "pearson")^2) / df.residual(mod_poisson)
+disp_nb      <- sum(residuals(mod_nb, type = "pearson")^2) / df.residual(mod_nb)
+disp_nb_red  <- sum(residuals(mod_nb_red, type = "pearson")^2) / df.residual(mod_nb_red)
+vif_glm      <- 1 / (1 - cor(datos_glm$pct_hacinamiento, datos_glm$tamano_medio_2024)^2)
+cook_nb      <- cooks.distance(mod_nb)
+max_cook_nb  <- max(cook_nb)
+dev_res_nb   <- residuals(mod_nb, type = "deviance")
+fitted_nb    <- fitted(mod_nb)
+
+# validación cruzada dejando una comuna fuera (determinístico)
+n_obs_glm <- nrow(datos_glm)
+pred_nb <- pred_nb_red <- pred_base <- rep(NA_real_, n_obs_glm)
+for (i in seq_len(n_obs_glm)) {
+  train_data <- datos_glm[-i, ]
+  test_data  <- datos_glm[i, , drop = FALSE]
+  mod_nb_train     <- MASS::glm.nb(formula_glm, data = train_data)
+  mod_nb_red_train <- MASS::glm.nb(formula_glm_red, data = train_data)
+  pred_nb[i]     <- as.numeric(predict(mod_nb_train, newdata = test_data, type = "response"))
+  pred_nb_red[i] <- as.numeric(predict(mod_nb_red_train, newdata = test_data, type = "response"))
+  tasa_media     <- sum(train_data$viviendas_subsidio) / sum(train_data$hogares_2024)
+  pred_base[i]   <- test_data$hogares_2024 * tasa_media
+}
+rmse_fn <- function(y, yhat) sqrt(mean((y - yhat)^2))
+mae_fn  <- function(y, yhat) mean(abs(y - yhat))
+rmse_base <- rmse_fn(datos_glm$viviendas_subsidio, pred_base)
+rmse_nb   <- rmse_fn(datos_glm$viviendas_subsidio, pred_nb)
+rmse_red  <- rmse_fn(datos_glm$viviendas_subsidio, pred_nb_red)
+mae_base  <- mae_fn(datos_glm$viviendas_subsidio, pred_base)
+mae_nb    <- mae_fn(datos_glm$viviendas_subsidio, pred_nb)
+mae_red   <- mae_fn(datos_glm$viviendas_subsidio, pred_nb_red)
+mae_tasa_base <- mae_fn(1000 * datos_glm$viviendas_subsidio / datos_glm$hogares_2024, 1000 * pred_base / datos_glm$hogares_2024)
+mae_tasa_nb   <- mae_fn(1000 * datos_glm$viviendas_subsidio / datos_glm$hogares_2024, 1000 * pred_nb / datos_glm$hogares_2024)
+mae_tasa_red  <- mae_fn(1000 * datos_glm$viviendas_subsidio / datos_glm$hogares_2024, 1000 * pred_nb_red / datos_glm$hogares_2024)
+
+# 9. Composición por tamaño 2031, sensibilidad ±20% y Regla de las 100 viviendas
+datos_comp_2031 <- readr::read_delim("proyeccion_composicion_hogares_2031.csv", delim = ";", show_col_types = FALSE) %>%
+  mutate(COMUNA = as.numeric(COMUNA), across(c(tam_17, tam_24, delta_tam, starts_with("p_")), as.numeric))
+
+proyeccion_hogares_tamano_2031 <- proyeccion_mankiw_weil %>%
+  select(region, comuna, cod_com, hogares_2024, hogares_2031_base, demanda_neta_y2,
+         demanda_min_escenarios, demanda_max_escenarios) %>%
+  left_join(datos_comp_2031, by = c("cod_com" = "COMUNA")) %>%
+  mutate(
+    hogares_2031_entero = round(hogares_2031_base),
+    hog_1p_2031_tend = round(hogares_2031_entero * (p_1p_tend / 100)),
+    hog_2p_2031_tend = round(hogares_2031_entero * (p_2p_tend / 100)),
+    hog_3mas_2031_tend = as.integer(hogares_2031_entero - hog_1p_2031_tend - hog_2p_2031_tend)
+  )
+
+redondea_a_100 <- function(x) {
+  base <- floor(x)
+  faltantes <- 100 - sum(base)
+  if (faltantes > 0) {
+    idx <- order(x - base, decreasing = TRUE)[seq_len(faltantes)]
+    base[idx] <- base[idx] + 1
+  }
+  base
+}
+
+regla_100_resultado <- proyeccion_hogares_tamano_2031 %>%
+  mutate(
+    unidades_17 = purrr::pmap(list(p_1p_est, p_2p_est, p_3mas_est), ~ redondea_a_100(c(..1, ..2, ..3))),
+    u_1p_17 = purrr::map_dbl(unidades_17, ~ .x[1]),
+    u_2p_17 = purrr::map_dbl(unidades_17, ~ .x[2]),
+    u_3mas_17 = purrr::map_dbl(unidades_17, ~ .x[3]),
+    unidades_31 = purrr::pmap(list(p_1p_tend, p_2p_tend, p_3mas_tend), ~ redondea_a_100(c(..1, ..2, ..3))),
+    u_1p_31 = purrr::map_dbl(unidades_31, ~ .x[1]),
+    u_2p_31 = purrr::map_dbl(unidades_31, ~ .x[2]),
+    u_3mas_31 = purrr::map_dbl(unidades_31, ~ .x[3]),
+    var_1p = as.integer(u_1p_31 - u_1p_17),
+    var_2p = as.integer(u_2p_31 - u_2p_17),
+    var_3mas = as.integer(u_3mas_31 - u_3mas_17)
+  )
+
+# Objetos auxiliares inline
+sum_nb <- summary(mod_nb)$coefficients
+ci_nb_prof <- suppressMessages(confint(mod_nb))
+irr_nb <- exp(coef(mod_nb))
+sum_nb_red <- summary(mod_nb_red)$coefficients
+
+superficie_eda <- base_superficie %>%
+  inner_join(panel_eda %>% select(cod_com), by = "cod_com") %>%
+  filter(!is.na(tipo_vivienda))
+sup_res_eda <- superficie_eda %>%
+  group_by(tipo_vivienda) %>%
+  summarise(
+    n = n(), media_m2 = mean(superficie_m2), med_m2 = median(superficie_m2),
+    min_m2 = min(superficie_m2), max_m2 = max(superficie_m2),
+    media_pers = mean(personas_hogar), media_m2p = mean(m2_por_persona), med_m2p = median(m2_por_persona),
+    .groups = "drop"
+  )
+sup_casa  <- sup_res_eda %>% filter(tipo_vivienda == "Casa")
+sup_depto <- sup_res_eda %>% filter(tipo_vivienda == "Departamento")
+sup_tramo <- superficie_eda %>%
+  group_by(tipo_vivienda, tramo_superficie) %>%
+  summarise(n = n(), media_m2 = mean(superficie_m2), media_pers = mean(personas_hogar),
+            media_m2p = mean(m2_por_persona), .groups = "drop")
+
+sub_19_reg <- subsidios_minvu %>%
+  inner_join(panel_eda %>% select(cod_com, reg_est = region), by = "cod_com") %>%
+  group_by(reg_est, programa) %>%
+  summarise(viv = sum(viviendas, na.rm = TRUE), .groups = "drop")
+sub_maule_tot <- sum(sub_19_reg$viv[sub_19_reg$reg_est == "Maule"])
+sub_ohig_tot  <- sum(sub_19_reg$viv[grepl("O'Higgins", sub_19_reg$reg_est)])
+sub_nuble_tot <- sum(sub_19_reg$viv[sub_19_reg$reg_est == "Ñuble"])
+```
+
+
+# Resumen Ejecutivo
+
+Constructora e Inmobiliaria Independencia busca orientar su oferta habitacional y planificar futuros proyectos en las regiones de Maule, O’Higgins y Ñuble durante 2027–2031. El estudio considera 84 comunas, con 947.738 hogares en 2024, y se concentra en 19 comunas prioritarias, que representan el 60,3 % del total. Se utilizaron fuentes oficiales del INE, MINVU, CASEN y DEIS, distinguiendo la necesidad habitacional ($Y_1$), la formación neta de hogares ($Y_2$) y los registros de viviendas MINVU ($Y_3$).
+
+- Desacople demográfico: Entre 2017 y 2024, los hogares crecieron más rápido que la población en 18 de las 19 comunas prioritarias. La descomposición aditiva muestra que la reducción del tamaño promedio del hogar explica el 70,4 % del crecimiento estimado en Talca y el 67,1 % en Chillán.
+
+- Proyección de hogares: Mediante el modelo adaptado de Mankiw–Weil, los mayores incrementos de hogares entre 2026 y 2031 se proyectan en Talca (7.729), Rancagua (7.399), Chillán (5.531) y Curicó (5.204). Se evaluaron tres escenarios y se realizaron 5.000 simulaciones Monte Carlo por comuna. Bulnes, Pichilemu y Coihueco presentan la mayor sensibilidad relativa.
+
+- Modelos de conteo: Se analizaron 55.140 viviendas vinculadas a programas MINVU en 26 comunas. El modelo Binomial Negativo completo redujo la dispersión de Pearson de 116,3 a 1,25 respecto de Poisson. El tamaño promedio del hogar presentó una asociación positiva y significativa. Mediante validación cruzada dejando una comuna fuera, el modelo reducido obtuvo el menor error predictivo (RECM = 653,84), frente al modelo inercial (692,77) y al completo (835,52).
+
+- Propuesta habitacional y priorización territorial: La Regla de las 100 viviendas sugiere aumentar de 42 a 46 las unidades destinadas a hogares de una y dos personas en Talca, Rancagua y Chillán. En Maule y Machalí predominan los hogares de tres o más integrantes. Se recomienda evaluar inicialmente Talca, Rancagua, Chillán y Curicó, considerando el crecimiento proyectado y la factibilidad territorial.
+
+Los resultados orientan la planificación inmobiliaria, pero no representan directamente ventas futuras ni cantidades de viviendas por construir. La información socioeconómica regional y los estudios de mercado y terrenos deben complementar las decisiones de inversión.
+
+# Problema y alcance
+
+## Problema de negocio 
+
+Constructora e Inmobiliaria Independencia desarrolla proyectos principalmente en Maule y evalúa expandirse hacia O’Higgins y Ñuble durante 2027–2031. Su oferta se concentra en viviendas de tres dormitorios para familias con hijos. Sin embargo, la disminución del tamaño promedio de los hogares y los cambios demográficos podrían generar diferencias entre la oferta actual y las necesidades habitacionales futuras.
+
+Entre 2017 y 2024, los hogares de las comunas prioritarias aumentaron un 16,21 % en Maule, 15,65 % en O’Higgins y 14,97 % en Ñuble. Además, las proyecciones del INE indican un aumento del 33,4 % en la población de 65 años y más entre 2024 y 2031. A estos cambios se suman problemas de hacinamiento, allegamiento y acceso económico a la vivienda.
+
+La pregunta comercial es cuántas viviendas y de qué características sería conveniente construir en cada comuna. Para abordarla, se analiza la formación neta de hogares, su tamaño y los registros de viviendas MINVU. Debido a la falta de información comercial interna, los resultados orientan la planificación habitacional, pero no permiten estimar directamente las ventas, las preferencias de los compradores ni la rentabilidad de los proyectos.
+
+# Objetivos
+
+## Objetivo general:
+
+Implementar modelos estadísticos y demográficos para proyectar la demanda habitacional comunal durante 2027–2031 en O’Higgins, Maule y Ñuble, orientando la planificación habitacional y territorial de Constructora e Inmobiliaria Independencia.
+
+## Objetivos específicos:
+
+1. Analizar los cambios intercensales de población y hogares entre 2017 y 2024 mediante variaciones absolutas, porcentuales, tasas de crecimiento y descomposición aditiva.
+
+2. Estimar la formación neta de hogares mediante el modelo adaptado de Mankiw–Weil y modelar los registros MINVU mediante modelos lineales generalizados de conteo.
+
+3. Evaluar los modelos de conteo mediante AIC, BIC, dispersión y validación cruzada dejando una comuna fuera, utilizando el modelo inercial como referencia. Analizar la sensibilidad de las proyecciones mediante escenarios y simulación Monte Carlo.
+
+4. Estimar una distribución referencial de viviendas para hogares de una, dos y tres o más personas al año 2031, utilizando la Regla de las 100 viviendas.
+
+5. Priorizar las comunas según el crecimiento proyectado de hogares, la sensibilidad entre escenarios y la presencia actual de la inmobiliaria.
+
+```{r clasificacion_territorial}
+tabla_territorial <- data.frame(
+  `Clasificación territorial` = c(
+    "Presencia actual (Fase 1 - Consolidación)",
+    "Expansión prioritaria (Fase 1 - Expansión)",
+    "Comparación territorial (Fase 2 - Nacional)"
+  ),
+  Descripción = c(
+    "Comunas del Maule donde Constructora Independencia mantiene operaciones o proyectos.",
+    "Comunas de Maule, O'Higgins y Ñuble evaluadas para nuevos proyectos 2027–2031.",
+    "Polos externos (Biobío y Magallanes) usados como referencia comparativa fuera del panel de 84."
+  ),
+  `Comunas de referencia` = c(
+    "Talca, Curicó, Linares, Constitución, Molina, Cauquenes, Villa Alegre, Colbún, Rauco y Pencahue.",
+    "Maule, San Javier, Parral, San Clemente, Rancagua, Machalí, Chillán y San Carlos (+7 comunas de apoyo regional).",
+    "Los Ángeles, Concepción / San Pedro de la Paz y Punta Arenas."
+  ),
+  check.names = FALSE
+)
+
+kable(tabla_territorial, format = "latex", label = "clasificacion_territorial",
+      caption = "Clasificación territorial y alcance estratégico para Constructora Independencia",
+      align = c("l", "l", "l"), booktabs = TRUE) %>%
+  kable_styling(latex_options = c("hold_position"), position = "center", font_size = 8.0) %>%
+  column_spec(1, width = "4.0cm") %>% column_spec(2, width = "5.8cm") %>% column_spec(3, width = "5.8cm") %>%
+  row_spec(0, bold = TRUE)
+```
+
+## Requerimientos y preguntas estadísticas
+
+```{r trazabilidad_a1}
+tabla_trazabilidad_a1 <- tibble::tribble(
+  ~ID, 
+  ~`Requerimientos de la contraparte`, 
+  ~`Pregunta estadística`, 
+  ~`Variable o indicador`,
+  ~`Método / análisis y sección`,
+
+  "R1", 
+  "Estimar la cantidad futura de hogares por comuna.",
+  "¿Cuántos hogares se proyectan para cada comuna entre 2027 y 2031?",
+  "Y2: cantidad y formación neta de hogares.",
+  "Mankiw–Weil adaptado (tasa H/P) con proyecciones INE (Secc. 6.2 y 7.2).",
+
+  "R2", 
+  "Comparar los cambios demográficos entre 2017 y 2024.",
+  "¿Cuánto del crecimiento de los hogares se explica por los cambios en la población y en el tamaño promedio del hogar?",
+  "Población, cantidad de hogares y tamaño promedio del hogar.",
+  "Estadística descriptiva y descomposición aditiva (Secc. 6.1 y 7.1).",
+
+  "R3", 
+  "Orientar la distribución de las viviendas según el tamaño de los hogares.",
+  "¿Qué proporción de hogares de una, dos y tres o más personas se estima para 2031?",
+  "Proporción de hogares según número de integrantes.",
+  "Escenarios de composición y Regla de las 100 viviendas (Secc. 6.4, 7.4 y 8.1).",
+
+  "R4", 
+  "Evaluar la incertidumbre de las proyecciones.",
+  "¿Cuánto cambian las proyecciones de hogares al modificar los supuestos del modelo?",
+  "Y2: hogares proyectados y variación entre escenarios.",
+  "Análisis de sensibilidad y simulación Monte Carlo con 5.000 repeticiones (Secc. 6.2 y 7.2).",
+
+  "R5", 
+  "Analizar los registros de programas habitacionales.",
+  "¿Qué relación existe entre la cantidad de viviendas vinculadas a programas MINVU y las características de los hogares?",
+  "Y3: viviendas acumuladas vinculadas a programas MINVU.",
+  "Modelos lineales generalizados Poisson y Binomial Negativo, con validación cruzada dejando una comuna fuera (Secc. 6.3 y 7.3).",
+
+  "R6", 
+  "Orientar la consolidación y expansión territorial de la inmobiliaria.",
+  "¿Qué comunas presentan mayores aumentos proyectados en la cantidad de hogares?",
+  "Formación neta de hogares y variación entre escenarios.",
+  "Comparación de proyecciones y fichas comunales (Secc. 7.2, 8.2 y 8.3)."
+)
+
+knitr::kable(
+  tabla_trazabilidad_a1,
+  format = "latex",
+  longtable = TRUE,
+  label = "trazabilidad_a1",
+  caption = "Relación entre los requerimientos de la contraparte y el análisis estadístico",
+  align = c("c", "l", "l", "l", "l"),
+  booktabs = TRUE
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("repeat_header"),
+    repeat_header_text = "(continuación)",
+    position = "center",
+    font_size = 7.4
+  ) %>%
+  kableExtra::column_spec(1, width = "0.6cm") %>%
+  kableExtra::column_spec(2, width = "2.8cm") %>%
+  kableExtra::column_spec(3, width = "3.8cm") %>%
+  kableExtra::column_spec(4, width = "2.8cm") %>%
+  kableExtra::column_spec(5, width = "3.8cm") %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+Las preguntas estadísticas fueron formuladas considerando la información disponible en las bases de datos utilizadas. De esta manera, los análisis se concentran en variables que pueden ser observadas o estimadas mediante los modelos implementados. Los aspectos relacionados con las ventas, las preferencias de los compradores y la rentabilidad de los proyectos no fueron modelados debido a la falta de información comercial interna de la inmobiliaria.
+
+
+# Observaciones previas
+
+La Tabla \ref{tab:trazabilidad_a2} documenta cada observación metodológica del docente y de la contraparte, su acción ejecutada y la sección donde se verifica.
+
+```{r trazabilidad_a2}
+tabla_obs_a2 <- tibble::tribble(
+  ~`Observación previa`, ~`Acción o decisión adoptada`, ~`Justificación metodológica`, ~Sección,
+  "Separar necesidad social, demanda administrativa y ventas; definir Y medible y exposición (Docente).",
+  "Inventario Y1–Y10; priorización de Y2 (hogares) y Y3 (viviendas MINVU con ajuste por log H_c).",
+  "Evita equiparar déficit o subsidios con ventas; el parque de hogares 2024 da exposición verificable.",
+  "Secc. 5.1, 6.3",
+  "No tratar Censos 2017 y 2024 como serie anual; aislar efecto población y tamaño (Docente).",
+  "Tasas anualizadas a 7 años, descomposición aditiva exacto y corrección de microdatos 2017 (códigos 1:7).",
+  "Impide fabricar series anuales artificiales y evita sesgar composición familiar.",
+  "Secc. 4.1, 6.1, 7.1",
+  "Adaptar Mankiw–Weil a datos chilenos y revisar estabilidad de tasas (Docente).",
+  "Tasa agregada comunal H/P acompañada de evolución por cohortes INE y mortalidad DEIS.",
+  "No existen tasas comparables de jefatura por edad entre Censos 2017 y 2024.",
+  "Secc. 6.2, 7.1–7.2",
+  "Explicar uso de CASEN 2024 sin identificación comunal pública (Contraparte).",
+  "CASEN se excluye del MLG comunal y se integra solo a nivel regional (asequibilidad y UF).",
+  "Previene la falacia ecológica de imputar tasas regionales a comunas.",
+  "Secc. 4.1, 6.3, 7.1",
+  "Auditar 25 estudios y comparar modelos estadísticos y aprendizaje automático frente a modelo de referencia (Docente).",
+  "Síntesis de 25 artículos (Anexo A) y 10 métodos; validación cruzada dejando una comuna fuera modelo lineal generalizado binomial negativo (completo y reducido) vs. inercial.",
+  "Con n = 26 comunas y sin series largas, bosques aleatorios, XGBoost y redes LSTM sobreajustan; el modelo binomial negativo reducido aporta parsimonia.",
+  "Secc. 5.2, 7.3",
+  "Explorar ventas (Y6), absorción/supervivencia (Y9, Weibull) y elección (Y10) (Docente).",
+  "Documentadas en el marco conceptual Y1–Y10 y comparación metodológica, sin estimación empírica.",
+  "Sin registro comercial interno de precios, reservas ni fechas de venta, estimarlas carecería de validez.",
+  "Secc. 5.1, 8.1",
+  "Informar incertidumbre comunal sin confundir escenarios con IC calibrados (Docente/Contraparte).",
+  "Escenarios determinísticos, Monte Carlo por trayectoria (EE_MC) e IC perfilados solo en MLG.",
+  "Dos censos impiden calibrar error histórico de pronóstico a 5 años; se explicita rol exploratorio.",
+  "Secc. 6.2, 7.2–7.3",
+  "Traducir tamaño a mezcla de 100 viviendas y atributos técnicos (Contraparte).",
+  "Homologación 1P/2P/3+P, sensibilidad ±20%, matriz 42–70 m² con m²/persona y techos UF.",
+  "Ante ausencia de microdatos 2024 por tamaño exacto, transparenta el supuesto de desfragmentación.",
+  "Secc. 6.4, 7.4, 8.1",
+  "Contrastar O'Higgins/Ñuble sin índices subjetivos y revisar suelo/sanidad (Docente).",
+  "Se retiró el IMAT; evaluación por fases con fichas ejecutivas y matriz PRC/sanitaria.",
+  "Evita pesos arbitrarios de atractivo territorial y supedita inversión a factibilidad real.",
+  "Secc. 8.2, 8.3"
+)
+
+knitr::kable(
+  tabla_obs_a2,
+  format = "latex",
+  longtable = TRUE,
+  caption = "Trazabilidad de incorporación de observaciones previas",
+  label = "trazabilidad_a2",
+  align = c("l", "l", "l", "l"),
+  booktabs = TRUE
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("repeat_header"), repeat_header_text = "(continuación)",
+    position = "center",
+    font_size = 7.6
+  ) %>%
+  kableExtra::column_spec(1, width = "3.9cm") %>%
+  kableExtra::column_spec(2, width = "4.7cm") %>%
+  kableExtra::column_spec(3, width = "5.2cm") %>%
+  kableExtra::column_spec(4, width = "1.9cm") %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+# Datos y preparación
+
+## Fuentes y variables
+
+El estudio integra siete fuentes públicas oficiales chilenas (Tabla \ref{tab:fuentes_oficiales}). Los Censos 2017 y 2024 constituyen dos cortes transversales , es decir, dos mediciones realizadas en años distintos, separadas por 7 años, y no a una serie de datos anuales. Asimismo, CASEN 2024 no cuenta con representatividad para todas las comunas en su base pública, por lo que su información se utiliza únicamente a nivel regional. La Tabla 5 presenta las variables utilizadas en la base de datos comunal y en los modelos estadísticos.
+
+
+```{r fuentes_oficiales}
+fuentes_oficiales <- tibble::tribble(
+  ~Fuente, ~Información, ~Cobertura, ~`Uso en el estudio`,
+  "Censo 2017 (INE)", "Hogares, viviendas (casas/deptos.) y microdatos de tamaño/tipo.", "84 comunas (3 regiones)", "Línea base intercensal y composición 1P/2P/3+P.",
+  "Censo 2024 (INE, V1/V3)", "Hogares, tamaño medio, dormitorios (H2), hacinamiento (H4) y allegamiento (H6).", "346 comunas (nacional)", "Estado habitacional actual, X2, X3 y calibración 2024.",
+  "Proyecciones INE (2002–2035)", "Población comunal proyectada por edad simple y año.", "346 comunas (nacional)", "Exposición demográfica P(c,t) y cohortes 2017–2031.",
+  "Registros MINVU (compilado)", "Viviendas vinculadas a programas DS19, DS49 y DS1.", "26 comunas (78 reg.)", "Variable respuesta Y3 (demanda administrativa).",
+  "CASEN 2024 (MDSF)", "Pobreza, gasto en vivienda y carencia de asequibilidad.", "Regional (3 regiones)", "Contexto socioeconómico regional y capacidad UF.",
+  "DEIS (MINSAL)", "Estadísticas vitales y defunciones regionales 2017–2024.", "Regional (3 regiones)", "Mortalidad y demanda senior accesible (1 piso).",
+  "Base de superficies (compilado)", "Superficie útil, integrantes y m²/persona (casa/depto.).", "21 comunas (1.330 reg.)", "Caracterización física referencial y densidad espacial."
+)
+
+kable(fuentes_oficiales, format = "latex", label = "fuentes_oficiales",
+      caption = "Fuentes oficiales de información integradas en el estudio",
+      booktabs = TRUE, align = "l") %>%
+  kable_styling(
+    latex_options = c("HOLD_position"),
+    position = "center",
+    font_size = 7.8
+  ) %>%
+  column_spec(1, width = "3.4cm") %>%
+  column_spec(2, width = "4.7cm") %>%
+  column_spec(3, width = "2.9cm") %>%
+  column_spec(4, width = "4.7cm") %>%
+  row_spec(0, bold = TRUE)
+```
+
+```{r diccionario}
+diccionario_vars <- tibble::tribble(
+  ~Variable, ~Descripción, ~`Unidad / Tipo`, ~Fuente, ~Rol,
+  "cod_com", "Código único territorial INE de la comuna.", "Entero (INE)", "Todas", "Llave de integración",
+  "hogares_2017 / hogares_2024", "Cantidad de hogares particulares censados en 2017 y 2024.", "Hogares (conteo)", "Censos 2017/2024", "Base Y2 / ajuste por H_c",
+  "pob_t (2017, 2024, 2026, 2031)", "Población comunal observada/proyectada en año t.", "Personas", "Proyecciones INE", "Exposición Y2",
+  "tamano_medio_2017 / 2024 (s_c,t)", "Promedio de personas por hogar en comuna c.", "Personas/hogar", "Censos 2017/2024", "Desacople y X3 MLG",
+  "jefatura_t (j_c,t)", "Tasa agregada de hogares por habitante (H_c,t / P_c,t).", "Proporción [0,1]", "Derivada (Censo/INE)", "Parámetro Mankiw–Weil",
+  "pct_hacinamiento (X2)", "Viviendas con hacinamiento medio o crítico.", "Porcentaje (0–100)", "Censo 2024 (V3 H4)", "Covariable X2 MLG",
+  "pct_allegamiento_externo", "Viviendas con 2 o más hogares residentes.", "Porcentaje (0–100)", "Censo 2017 / 2024 H6", "Diagnóstico AED",
+  "dorm_0 .. dorm_5mas", "Viviendas ocupadas según número de dormitorios.", "Viviendas (conteo)", "Censo 2024 (V3 H2)", "Diagnóstico oferta física",
+  "viviendas_subsidio (Y3)", "Viviendas acumuladas registradas en DS19, DS49 y DS1.", "Viviendas (conteo)", "Registros MINVU", "Respuesta Y3 MLG",
+  "superficie_m2 / m2_por_persona", "Superficie útil construida y metraje por residente.", "m² y m²/persona", "Base superficies", "Referencia producto",
+  "p_1p, p_2p, p_3mas", "Participación de hogares de 1, 2 y 3+ integrantes.", "Porcentaje (suma 100)", "Censo 2017 / Proy.", "Regla 100 viviendas"
+)
+
+knitr::kable(
+  diccionario_vars,
+  format = "latex",
+  longtable = TRUE,
+  label = "diccionario",
+  caption = "Diccionario de variables principales del panel comunal y modelamiento",
+  booktabs = TRUE,
+  align = "l"
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("repeat_header"), repeat_header_text = "(continuación)",
+    position = "center",
+    font_size = 7.6
+  ) %>%
+  kableExtra::column_spec(1, width = "3.4cm") %>%
+  kableExtra::column_spec(2, width = "4.7cm") %>%
+  kableExtra::column_spec(3, width = "2.4cm") %>%
+  kableExtra::column_spec(4, width = "2.4cm") %>%
+  kableExtra::column_spec(5, width = "2.6cm") %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+## Calidad y ética de los datos
+
+Antes de integrar las bases mediante `cod_com`, se revisaron la cobertura comunal, los valores faltantes y los registros duplicados (Tabla \ref{tab:auditoria_fuentes}). Las siete bases no presentaron duplicados, pero se detectaron dos errores de codificación en San Clemente y Teno, los cuales fueron corregidos para asegurar el emparejamiento comunal. Esto permitió recuperar 50 unidades de superficie en San Clemente y 1.190 viviendas MINVU en Maule. Cabe señalar que las bases auxiliares utilizadas corresponden a compilaciones referenciales del proyecto.
+
+La integración permitió obtener una base de 84 comunas de O’Higgins, Maule y Ñuble, sin valores faltantes. Las otras 262 comunas del país se excluyeron por falta de archivos regionales del Censo 2017 (Anexo B). Se diferenciaron los valores cero, los datos no informados (`NA`) y los casos no aplicables. Además, se verificó la consistencia de los datos, sin encontrar cantidades negativas de hogares ni inconsistencias entre población y hogares.
+
+Mediante el rango intercuartílico (RIC), se identificaron 19 valores extremos en 14 comunas, los cuales se conservaron tras verificar su correspondencia con las fuentes originales. Para comparar los cambios entre 2017 y 2024, se calcularon las tasas de crecimiento anual de la población, la variación promedio anual del tamaño de los hogares y el desacople entre el crecimiento de hogares y población, mediante las siguientes expresiones:
+
+\begin{equation}
+r_{p,c} = \left(\frac{P_{c,2024}}{P_{c,2017}}\right)^{1/7} - 1, \qquad
+\Delta s_c = \frac{s_{c,2024} - s_{c,2017}}{7}, \qquad
+\text{Desacople}_c = \Delta\% H_c - \Delta\% P_c
+\end{equation}
+
+Donde $c$ representa la comuna, $P$ la población, $H$ los hogares y $s$ el tamaño promedio del hogar. Las fórmulas miden el crecimiento anual de la población, el cambio promedio anual del tamaño de los hogares y la diferencia entre el crecimiento de hogares y población, respectivamente. Un desacople positivo indica que los hogares crecieron más rápido que la población.
+
+En materia de ética y protección de datos, se utilizaron exclusivamente registros públicos y datos censales anonimizados del INE, sin emplear información comercial ni datos internos de clientes. Asimismo, no se imputaron ni reconstruyeron datos comunales inexistentes en el Censo 2024 o CASEN 2024, resguardando la integridad de la información.
+
+
+```{r auditoria_fuentes}
+resumir_fuente <- function(datos, nombre, llave = "cod_com") {
+  codigos <- datos[[llave]]
+  tibble::tibble(
+    Fuente = nombre,
+    Registros = nrow(datos),
+    Comunas = dplyr::n_distinct(codigos[!is.na(codigos)]),
+    `Cód. faltantes` = sum(is.na(codigos)),
+    `Reg. adicionales por comuna` = sum(duplicated(codigos[!is.na(codigos)]))
+  )
+}
+
+auditoria_fuentes <- dplyr::bind_rows(
+  resumir_fuente(censo2024_hogares, "Censo 2024 - Hogares (V1 H6)"),
+  resumir_fuente(censo2024_dorm, "Censo 2024 - Dormitorios (V3 H2)"),
+  resumir_fuente(censo2024_hac, "Censo 2024 - Hacinamiento (V3 H4)"),
+  resumir_fuente(censo2024_allegamiento, "Censo 2024 - Allegamiento (V3 H6)"),
+  resumir_fuente(censo2017_hogares, "Censo 2017 - Hogares"),
+  resumir_fuente(censo2017_viviendas, "Censo 2017 - Viviendas"),
+  resumir_fuente(pob_ine_comunal, "Proyecciones INE"),
+  resumir_fuente(subsidios_minvu, "MINVU - Subsidios (cód. corregido)"),
+  resumir_fuente(base_superficie, "Base de superficies (cód. corregido)")
+)
+
+kable(auditoria_fuentes, format = "latex", label = "auditoria_fuentes",
+      caption = "Auditoría inicial de cobertura y unicidad por fuente de datos",
+      booktabs = TRUE, align = c("l", "r", "r", "r", "r")) %>%
+  kable_styling(latex_options = c("hold_position"), position = "center", font_size = 7.8) %>%
+  row_spec(0, bold = TRUE)
+```
+
+# Marco conceptual
+
+## Variables del estudio
+
+El estudio distingue entre necesidad habitacional, formación de hogares, demanda administrativa y demanda de mercado. Las variables $Y_1$ a $Y_{10}$ representan dimensiones del problema habitacional, mientras que los subíndices $c$ y $t$ identifican la comuna y el año.
+
+El análisis se concentra en la formación neta de hogares ($Y_2$), proyectada mediante Mankiw–Weil adaptado, y los registros de viviendas MINVU ($Y_3$), analizados mediante modelos de conteo. Se consideran el hacinamiento, el tamaño promedio del hogar y la cantidad de hogares como variables del estudio, junto con antecedentes demográficos, físicos y socioeconómicos complementarios.
+
+Las ventas, preferencias de compradores, rentabilidad y factibilidad de terrenos no se modelan debido a la falta de información específica. Las Tablas 7 y 8 presentan las definiciones, fuentes y alcance de las variables.
+
+```{r dimensiones_demanda}
+dimensiones_demanda <- data.frame(
+  Dimensión = c("Necesidad social", "Demanda administrativa", "Demanda de mercado"),
+  Definición = c(
+    "Carencias habitacionales (déficit cuantitativo, allegamiento, hacinamiento).",
+    "Hogares atendidos o vinculados a programas estatales (DS49 40% RSH, DS19 mixto, DS1 hasta ~2.600 UF).",
+    "Intención y adquisición efectiva en el mercado privado o mixto."
+  ),
+  Fuentes = c("Censos 2017/2024, INE y déficit MINVU.", "Registros MINVU (DS19, DS49, DS1).", "Registros comerciales internos, reservas y ventas (no públicos)."),
+  `Alcance y límite` = c("Mide carencia acumulada; no equivale a poder de compra.", "Sujeta a requisitos, llamados, presupuesto y cupos.", "Condicionada por ingresos, tasa UF y oferta disponible."),
+  check.names = FALSE
+)
+
+kable(dimensiones_demanda, format = "latex", label = "dimensiones_demanda",
+      caption = "Diferenciación conceptual entre necesidad social, demanda administrativa y demanda de mercado",
+      booktabs = TRUE, align = "l") %>%
+  kable_styling(latex_options = c("hold_position"), position = "center", font_size = 7.9) %>%
+  column_spec(1, width = "2.5cm") %>% column_spec(2, width = "4.9cm") %>%
+  column_spec(3, width = "3.6cm") %>% column_spec(4, width = "4.7cm") %>%
+  row_spec(0, bold = TRUE)
+```
+
+La Tabla 8 resume las variables, sus fuentes de información y el alcance de su utilización en el estudio.
+
+```{r alcance_variables}
+tabla_alcance_variables <- tibble::tribble(
+  ~`Variable o indicador`, 
+  ~`Fuente de información`, 
+  ~`Uso en el estudio`,
+
+  "Y1: Necesidad habitacional",
+  "Censos 2017 y 2024, MINVU.",
+  "Análisis descriptivo de hacinamiento y allegamiento.",
+
+  "Y2: Cantidad y formación neta de hogares",
+  "Censos 2017 y 2024, proyecciones INE.",
+  "Proyección de hogares mediante el modelo adaptado de Mankiw–Weil.",
+
+  "Y3: Viviendas vinculadas a programas MINVU",
+  "Registros administrativos MINVU.",
+  "Modelamiento estadístico mediante modelos lineales generalizados de conteo.",
+
+  "Proporción de hogares según número de integrantes",
+  "Microdatos del Censo 2017.",
+  "Estimación referencial mediante escenarios y Regla de las 100 viviendas.",
+
+  "Capacidad de pago de los hogares",
+  "CASEN 2024 a nivel regional.",
+  "Información complementaria para orientar las recomendaciones habitacionales.",
+
+  "Ventas de viviendas",
+  "Registros comerciales internos no disponibles.",
+  "No modelada por falta de información.",
+
+  "Tiempo hasta la venta",
+  "Registros comerciales internos no disponibles.",
+  "No modelada por falta de información.",
+
+  "Preferencias de los compradores",
+  "Encuestas o registros comerciales no disponibles.",
+  "No modelada por falta de información.",
+
+  "Rentabilidad de los proyectos",
+  "Información financiera y comercial no disponible.",
+  "Fuera del alcance del estudio."
+)
+
+knitr::kable(
+  tabla_alcance_variables,
+  format = "latex",
+  longtable = TRUE,
+  label = "alcance_variables",
+  caption = "Variables consideradas y alcance del análisis estadístico",
+  align = c("l", "l", "l"),
+  booktabs = TRUE
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("repeat_header"),
+    repeat_header_text = "(continuación)",
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "4.0cm") %>%
+  kableExtra::column_spec(2, width = "4.0cm") %>%
+  kableExtra::column_spec(3, width = "6.0cm") %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+
+## Revisión bibliográfica y modelos
+
+La revisión bibliográfica consideró 25 estudios nacionales e internacionales sobre formación de hogares, programas habitacionales, mercado inmobiliario y metodologías estadísticas.
+
+Estos antecedentes fundamentan la utilización de Mankiw–Weil adaptado para proyectar hogares y del modelo Binomial Negativo para analizar registros MINVU. Las metodologías alternativas se presentan en la Tabla 9 y la revisión detallada de los estudios en el Anexo A.
+
+```{r comparacion_metodos}
+tabla_metodos <- tribble(
+  ~No, ~Metodología, ~Tipo, ~`Ventaja principal`, ~`Limitación clave`, ~Decisión,
+  "1", "Mankiw–Weil adaptado", "Demográfico", "Transparente por tasas; no requiere ventas.", "No incorpora tasas hipotecarias.", "ELEGIDO para Y2 (hogares)",
+  "2", "MLG Binomial Negativo", "Estadístico", "Modela conteos y corrige sobredispersión.", "Sensible a n pequeño y endogeneidad.", "ELEGIDO para Y3 (subsidios)",
+  "3", "MLG Poisson", "Estadístico", "Modelo clásico base para conteos.", "Subestima EE ante sobredispersión.", "DESCARTADO (sobredispersión)",
+  "4", "Modelo Inercial (Tasa Media)", "Modelo de referencia", "Simple, estable y sin sobreajuste.", "No explica covariables territoriales.", "ELEGIDO como base validación cruzada dejando una comuna fuera",
+  "5", "Regresión Lineal / MCO", "Estadístico", "Interpretación directa.", "Puede predecir conteos negativos.", "DESCARTADO para conteos",
+  "6", "Bosque aleatorio", "aprendizaje automático", "Captura no linealidades complejas.", "Alta varianza en muestras pequeñas.", "NO definitivo (n acotado)",
+  "7", "XGBoost", "aprendizaje automático", "Alta precisión en grandes volúmenes.", "Alto sobreajuste con n = 26.", "NO definitivo (n acotado)",
+  "8", "Regresión Espacial (SAR)", "Econométrico", "Captura dependencia espacial vecina.", "Exige matriz W y mayor cobertura.", "DESCARTADO (alcance datos)",
+  "9", "Supervivencia (Weibull)", "Tiempo de falla", "Estima meses hasta venta con censura.", "Requiere fechas de oferta y venta.", "NO estimado (sin registros comerciales)",
+  "10", "Redes Neuronales / LSTM", "aprendizaje profundo", "Dinámicas temporales no lineales.", "Exige miles de series largas.", "DESCARTADO (solo 2 censos)"
+)
+
+kable(tabla_metodos, format = "latex", label = "comparacion_metodos",
+      caption = "Evaluación comparativa de 10 metodologías estadísticas y de aprendizaje automático",
+      booktabs = TRUE, align = c("c", "l", "l", "l", "l", "l")) %>%
+  kable_styling(latex_options = c("hold_position"), position = "center", font_size = 7.5) %>%
+  column_spec(1, width = "0.4cm") %>% column_spec(2, width = "2.7cm") %>% column_spec(3, width = "1.7cm") %>%
+  column_spec(4, width = "3.4cm") %>% column_spec(5, width = "3.6cm") %>% column_spec(6, width = "3.1cm") %>%
+  row_spec(0, bold = TRUE)
+```
+
+# Modelos y supuestos
+
+
+## Descomposición del crecimiento
+
+Para analizar por qué aumenta la cantidad de hogares, se utilizó el método *descomposición aditiva*, que permite separar el crecimiento entre 2017 y 2024 en tres factores: el aumento de la población, los cambios en el tamaño promedio de los hogares y el efecto combinado de ambos. Se parte de la relación entre la población y el tamaño promedio del hogar:
+
+\begin{equation}
+H_t^* = \frac{P_t}{s_t}
+\end{equation}
+
+Donde $H_t^*$ representa la cantidad estimada de hogares, $P_t$ la población y $s_t$ el promedio de personas por hogar.
+
+El cambio total estimado se descompone en:
+
+\begin{equation}
+\Delta H^* =
+\underbrace{\frac{P_{2024} - P_{2017}}{s_{2017}}}_{\text{Efecto población}}
++
+\underbrace{P_{2017}\left(\frac{1}{s_{2024}} - \frac{1}{s_{2017}}\right)}_{\text{Efecto tamaño}}
++
+\underbrace{(P_{2024} - P_{2017})\left(\frac{1}{s_{2024}} - \frac{1}{s_{2017}}\right)}_{\text{Efecto interacción}}
+\end{equation}
+
+El efecto población representa el cambio asociado a la cantidad de habitantes; el efecto tamaño, el cambio relacionado con el promedio de personas por hogar; y el efecto interacción, la combinación de ambos. La diferencia entre el crecimiento estimado y el observado se explica por el uso de distintas fuentes de datos: proyecciones de población del INE y datos censales de hogares particulares. Este análisis es descriptivo y no demuestra relaciones de causa y efecto.
+
+
+## Modelo demográfico
+
+Mankiw y Weil (1989) proponen estimar la cantidad de hogares considerando la población y las tasas de formación de hogares según la edad. Como no se cuenta con tasas comparables por edad entre los Censos 2017 y 2024, se utiliza una tasa comunal que relaciona la cantidad de hogares con la población total:
+
+\begin{equation}
+j_{c,t}=\frac{H_{c,t}}{P_{c,t}}, \qquad
+\Delta j_c=\frac{j_{c,2024}-j_{c,2017}}{7}
+\end{equation}
+
+Donde $H_{c,t}$ representa el número de hogares, $P_{c,t}$ la población y $j_{c,t}$ la proporción de hogares por habitante. El subíndice $c$ identifica la comuna y $t$ el año de observación. Por su parte, $\Delta j_c$ corresponde a la variación promedio anual de esta proporción entre los censos de 2017 y 2024.
+
+Entre 2026 y 2031, la población se calcula a partir de las proyecciones del INE, estimando los valores para cada año entre ambos períodos:
+
+\begin{equation}
+P_{c,t}=P_{c,2026}+
+\frac{P_{c,2031}-P_{c,2026}}{5}(t-2026)
+\end{equation}
+
+\begin{equation}
+\widehat{H}_{c,t}=P_{c,t}\cdot\widehat{j}_{c,t},
+\qquad
+\Delta\widehat{H}_{c,2026-2031}
+=\widehat{H}_{c,2031}-\widehat{H}_{c,2026}
+\end{equation}
+
+Se consideran tres escenarios, todos limitados entre 0 y 1:
+
+- **Estable:** mantiene la tasa observada en 2024.
+
+- **Tendencial:** continúa el cambio promedio anual observado 
+entre 2017 y 2024.
+
+- **Ampliado:** proyecta el mismo cambio con una intensidad 
+1,5 veces mayor.
+
+**Análisis de sensibilidad:** Los tres escenarios permiten evaluar cómo cambian las proyecciones al mantener, continuar o aumentar la tendencia observada entre 2017 y 2024. Su comparación permite identificar cuánto dependen los resultados de los supuestos utilizados y reconocer las comunas con mayores variaciones. Estos escenarios no representan predicciones exactas, sino alternativas para analizar la incertidumbre.
+
+Las tasas utilizadas en cada escenario se calculan mediante:
+
+\begin{equation}
+\begin{aligned}
+\widehat{j}_{c,t}^{est}
+&=j_{c,2024}\\[4pt]
+\widehat{j}_{c,t}^{tend}
+&=\min(1,\max(0,j_{c,2024}+(t-2024)\Delta j_c))\\[4pt]
+\widehat{j}_{c,t}^{amp}
+&=\min(1,\max(0,j_{c,2024}+1,5(t-2024)\Delta j_c))
+\end{aligned}
+\end{equation}
+
+Estas tasas se multiplican por la población proyectada para obtener la cantidad de hogares en cada escenario.
+
+Como los escenarios parten de la tasa observada en 2024, sus resultados pueden diferir desde 2026. Por ejemplo, en Talca se estiman 85.781 hogares en el escenario estable, 88.066 en el tendencial y 89.209 en el ampliado para 2026. Esto permite comparar tanto el crecimiento esperado como la cantidad total de hogares proyectada para 2031.
+
+Simulación Monte Carlo: Para analizar cómo podrían variar las proyecciones, se realizaron 5.000 simulaciones por comuna, utilizando la semilla 123 y manteniendo fija la población proyectada. En cada simulación se modifica aleatoriamente la tendencia de formación de hogares, utilizando una distribución normal con una desviación estándar definida por comuna:
+
+\begin{equation}
+\Delta j_c^{(m)}\sim\mathcal{N}(\Delta j_c,\sigma_c^2),
+\qquad
+\sigma_c=\max(0{,}50|\Delta j_c|,\;0{,}002)
+\end{equation}
+
+Con cada valor simulado se calcula nuevamente la cantidad de hogares hasta 2031. El error estándar de Monte Carlo ($EE_{MC}$), que permite evaluar la precisión de las simulaciones, se ubica entre `r fmt_num(min(incertidumbre_y2$EE_MC[incertidumbre_y2$anio==2031]), 1)` hogares (Chillán Viejo) y `r fmt_num(max(incertidumbre_y2$EE_MC[incertidumbre_y2$anio==2031]), 1)` hogares (Rancagua, menos del 0,06 % de su mediana). Estos resultados muestran estabilidad numérica de las simulaciones. Sin embargo, sus rangos representan un análisis de sensibilidad y no intervalos de predicción, ya que solo se dispone de dos censos para evaluar los cambios históricos.
+
+## Modelos de conteo
+
+### Pruebas de significancia de los coeficientes
+
+Para evaluar si las variables explicativas presentan una asociación estadísticamente significativa con la cantidad de viviendas vinculadas a programas habitacionales del MINVU, se utiliza la prueba de Wald para los coeficientes del modelo Binomial Negativo.
+
+Para cada coeficiente $\beta_j$, se plantean las siguientes hipótesis:
+
+\[
+H_0: \beta_j = 0 \quad \text{vs.} \quad H_1: \beta_j \neq 0
+\]
+
+La hipótesis nula indica que la variable explicativa no presenta una asociación con la respuesta en el modelo, mientras que la hipótesis alternativa indica que existe una asociación.
+
+El estadístico de prueba se calcula mediante:
+
+\begin{equation}
+Z_j = \frac{\widehat{\beta}_j}
+{EE(\widehat{\beta}_j)}
+\end{equation}
+
+Donde:
+
+- $\widehat{\beta}_j$ corresponde al coeficiente estimado.
+- $EE(\widehat{\beta}_j)$ corresponde al error estándar del coeficiente.
+- $Z_j$ corresponde al estadístico de la prueba de Wald.
+
+Bajo la hipótesis nula, el estadístico sigue aproximadamente una distribución normal estándar. El valor p se obtiene mediante:
+
+\begin{equation}
+p = 2[1-\Phi(|Z_j|)]
+\end{equation}
+
+Donde $\Phi$ corresponde a la función de distribución acumulada de la normal estándar.
+
+Se utiliza un nivel de significancia de $\alpha = 0,05$. Si el valor p es menor que 0,05, se rechaza la hipótesis nula. En caso contrario, no existe evidencia estadística suficiente para rechazarla.
+
+Los resultados se complementan con los intervalos de confianza al 95 % y las razones de tasas, calculadas mediante $\exp(\widehat{\beta}_j)$, para facilitar la interpretación de los coeficientes del modelo.
+
+
+Para analizar las viviendas asociadas a subsidios del MINVU ($Y_3$), se utilizaron registros de 26 comunas correspondientes a los programas DS19, DS49 y DS1, que suman un total de 55.140 viviendas. Además, se corrigieron los códigos comunales de San Clemente y Teno. Dado que la variable corresponde a un conteo de viviendas, se emplearon modelos de conteo, incorporando la cantidad de hogares de cada comuna ($H_c$) como medida de exposición para considerar las diferencias de tamaño entre comunas.
+
+Primero, se evaluó el modelo Poisson, que supone que la media y la varianza son iguales. Sin embargo, se obtuvo una dispersión de Pearson de 116,3, lo que indica una alta variabilidad en los datos. Por ello, se utilizó el modelo Binomial Negativo, que permite trabajar con datos cuya varianza es mayor que la media. Su función de varianza es:
+
+\begin{equation}
+\operatorname{Var}(Y_{3,c}) = \mu_c + \frac{\mu_c^2}{\theta}
+\end{equation}
+
+Donde ($\mu_c$) representa la cantidad esperada de viviendas y ($\theta$) es el parámetro de forma, que controla la variabilidad adicional de los datos.
+
+Ambos modelos utilizan un enlace logarítmico y consideran la cantidad de hogares de cada comuna mediante un término de exposición (offset). Esto permite incorporar las diferencias en el tamaño de las comunas al estimar la cantidad de viviendas.
+
+La formulación general del modelo Binomial Negativo es:
+
+$$
+Y_{3,c}\sim NB(\mu_c,\theta)
+$$
+
+\begin{equation}
+\log(\mu_c)=\log(H_c)+\beta_0+\beta_2X_{2,c}+\beta_3X_{3,c}
+\end{equation}
+Al ajustar el modelo con los datos de las 26 comunas, se obtuvieron los siguientes coeficientes:
+
+\begin{equation}
+\log(\widehat{\mu}_c)=
+\log(H_c)-6{,}4527-0{,}1026X_{2,c}+1{,}6485X_{3,c}
+\end{equation}
+
+Donde $Y_{3,c}$ representa las viviendas MINVU acumuladas en cada comuna y $\widehat{\mu}_c$ la cantidad esperada según el modelo. $H_c$ corresponde al número de hogares, $X_{2,c}$ al porcentaje de hacinamiento y $X_{3,c}$ al tamaño promedio del hogar. Por su parte, $\theta$ representa el parámetro de dispersión.
+
+La dispersión de Pearson disminuyó de 116,3 en el modelo Poisson a 1,25 en el modelo Binomial Negativo completo, lo que indica un mejor ajuste de este último.
+
+También se evaluó un modelo reducido, que considera únicamente el tamaño promedio del hogar:
+
+\begin{equation}
+\log(\mu_c)=\log(H_c)+\beta_0+\beta_3X_{3,c}
+\end{equation}
+
+El ajuste del modelo reducido entregó los siguientes coeficientes estimados:
+
+\begin{equation}
+\boxed{\log(\widehat{\mu}_c)=\log(H_c)-6{,}4405+1{,}4500X_{3,c}}
+\end{equation}
+
+El parámetro de forma estimado para este modelo fue $\widehat{\theta}=17{,}37$, con un error estándar de 4,84.
+
+En el modelo completo, el tamaño promedio del hogar presentó una asociación positiva y estadísticamente significativa ($\widehat{\beta}_3=1{,}6485$; $p<0{,}0001$). En cambio, el hacinamiento no alcanzó significancia estadística al 5 % ($\widehat{\beta}_2=-0{,}1026$; $p=0{,}0535$). En el modelo reducido, el tamaño promedio también mantuvo una asociación  positiva y significativa ($\widehat{\beta}_3=1{,}4500$;  $p=0{,}00046$).
+
+**Verificación del modelo:** Se revisaron cuatro aspectos: (1) La variabilidad de los datos, comparando la dispersión de Pearson entre los modelos Poisson y Binomial Negativo; (2) la relación entre las variables, mediante la correlación y el FIV; (3) los residuos y posibles observaciones influyentes, utilizando la distancia de Cook; y (4) la capacidad de predicción de los modelos, comparando sus errores mediante validación cruzada.
+
+Finalmente, los resultados muestran asociaciones entre las variables, pero no permiten establecer relaciones de causa y efecto, ya que las características de las comunas en 2024 pueden estar relacionadas con viviendas MINVU registradas en años anteriores.
+
+
+## Proyección por tamaño de hogar
+
+
+Como el Censo 2024 no dispone de información pública sobre la cantidad exacta de integrantes por hogar, se utiliza la distribución del Censo 2017 para proyectar dos escenarios hacia 2031: Estable, que mantiene los porcentajes de 2017, y Tendencial, que considera un posible aumento de hogares de una y dos personas debido a la disminución del tamaño promedio de los hogares.
+
+El escenario tendencial se calcula mediante las siguientes fórmulas:
+
+\begin{equation}
+\begin{aligned}
+\delta_c &= \operatorname{acotado}_{[0{,}05;\,0{,}45]}
+\left[-(s_{c,2024}-s_{c,2017})\right] \\[6pt]
+p_{1p,c,2031}^{\text{tend}} &= p_{1p,c,2017}+9{,}0\delta_c \\[6pt]
+p_{2p,c,2031}^{\text{tend}} &= p_{2p,c,2017}+4{,}0\delta_c \\[6pt]
+p_{3+p,c,2031}^{\text{tend}} &= 100\%-p_{1p,c,2031}^{\text{tend}}-p_{2p,c,2031}^{\text{tend}}
+\end{aligned}
+\end{equation}
+
+Donde $\delta_c$ representa el cambio utilizado para ajustar la distribución de hogares. Como la disminución del tamaño promedio no permite conocer su distribución exacta, se realiza un análisis de sensibilidad modificando los valores 9,0 y 4,0 en un ±20 %.
+
+Para aplicar la Regla de las 100 viviendas, los porcentajes se convierten en cantidades enteras que suman exactamente 100, utilizando el método de resto mayor (Hamilton), que distribuye las unidades restantes según los decimales más altos.
+
+# Resultados y validación
+
+## Análisis exploratorio
+
+A nivel regional (Tabla \ref{tab:resumen_regional}), las 84 comunas reúnen 947.738 hogares en 2024: 406.964 en Maule, 350.372 en O’Higgins y 190.402 en Ñuble. Las 19 comunas prioritarias concentran el 60,3 % del total (571.063 hogares), distribuidos en Maule (267.057; crecimiento de 16,21 %), O’Higgins (182.354; 15,65 %) y Ñuble (121.652; 14,97 %). Las comunas con más hogares son Rancagua (92.398), Talca (84.927), Chillán (70.003) y Curicó (57.321). En crecimiento porcentual destacan Pichilemu (29,0 %), Maule (28,6 %), Bulnes (22,2 %) y Machalí (22,1 %) (Figuras \ref{fig:eda_top15_comp} y \ref{fig:eda_crec_fam}).
+
+Respecto a la composición de los hogares, los microdatos del Censo 2017 identificaron 493.291 hogares en las 19 comunas. El 30,5 % correspondía a parejas con hijos, el 25,0 % a hogares extensos y compuestos, el 17,7 % a hogares unipersonales, el 13,7 % a hogares monoparentales y el 13,1 % a parejas sin hijos. En conjunto, los hogares unipersonales y las parejas sin hijos representaban el 30,8 %, mostrando la importancia de considerar viviendas para hogares más pequeños. Esta proporción también se observa en las 84 comunas, donde alcanza el 31,6 %.
+
+
+```{r resumen_regional}
+resumen_19 <- panel_eda %>%
+  group_by(region) %>%
+  summarise(
+    Ámbito = "19 prioritarias",
+    Comunas = n_distinct(cod_com),
+    `Hogares 2017` = sum(hogares_2017, na.rm = TRUE),
+    `Hogares 2024` = sum(hogares_2024, na.rm = TRUE),
+    `Población 2024` = sum(pob_2024, na.rm = TRUE),
+    `Tam. 2024` = weighted.mean(tamano_medio_2024, hogares_2024, na.rm = TRUE),
+    `Crec. (%)` = (sum(hogares_2024, na.rm = TRUE) / sum(hogares_2017, na.rm = TRUE) - 1) * 100,
+    .groups = "drop"
+  )
+resumen_84 <- panel_comunal %>%
+  summarise(
+    region = "Total 3 regiones (panel completo)",
+    Ámbito = "84 comunas",
+    Comunas = n_distinct(cod_com),
+    `Hogares 2017` = sum(hogares_2017, na.rm = TRUE),
+    `Hogares 2024` = sum(hogares_2024, na.rm = TRUE),
+    `Población 2024` = sum(pob_2024, na.rm = TRUE),
+    `Tam. 2024` = weighted.mean(tamano_medio_2024, hogares_2024, na.rm = TRUE),
+    `Crec. (%)` = (sum(hogares_2024, na.rm = TRUE) / sum(hogares_2017, na.rm = TRUE) - 1) * 100
+  )
+
+kable(bind_rows(resumen_19, resumen_84) %>%
+        mutate(region = ifelse(grepl("O'Higgins", region), "O'Higgins", region)) %>%
+        rename(Región = region),
+      format = "latex", label = "resumen_regional", digits = 2,
+      format.args = list(big.mark = ".", decimal.mark = ","),
+      caption = "Resumen regional de hogares, población y crecimiento (19 prioritarias y panel total de 84 comunas)",
+      booktabs = TRUE, align = c("l", "l", "r", "r", "r", "r", "r", "r")) %>%
+  kable_styling(latex_options = c("hold_position", "scale_down"), position = "center", font_size = 7.9) %>%
+  row_spec(0, bold = TRUE)
+```
+
+```{r eda_top15_comp, fig.height=3.15, fig.cap="Izquierda: 15 comunas con mayor volumen de hogares y tamaño medio (Censo 2024). Derecha: Desacople entre crecimiento de hogares y de población (2017–2024)."}
+top15_hogares <- panel_eda %>%
+  arrange(desc(hogares_2024)) %>% slice_head(n = 15) %>%
+  mutate(reg_corta = ifelse(grepl("O'Higgins", region), "O'Higgins", region))
+p1 <- ggplot(top15_hogares, aes(x = reorder(comuna, hogares_2024), y = hogares_2024 / 1000, fill = reg_corta)) +
+  geom_col(width = 0.72) +
+  geom_text(aes(label = paste0(round(tamano_medio_2024, 1), " p/h")), hjust = -0.1, size = 2.4) +
+  coord_flip() + scale_y_continuous(expand = expansion(mult = c(0, 0.24))) + scale_fill_brewer(palette = "Set2") +
+  labs(title = "15 comunas con mayor hogares (2024)", x = NULL, y = "Miles de hogares", fill = NULL) +
+  theme_minimal(base_size = 7.8) + theme(legend.position = "bottom", legend.text = element_text(size = 7.0))
+
+comunas_desacople <- panel_eda %>%
+  select(comuna, crec_hogares_pct, crec_pob_pct) %>%
+  pivot_longer(cols = c(crec_hogares_pct, crec_pob_pct), names_to = "tipo", values_to = "tasa") %>%
+  mutate(tipo = recode(tipo, crec_hogares_pct = "Hogares", crec_pob_pct = "Población"))
+
+p2 <- ggplot(comunas_desacople, aes(x = reorder(comuna, tasa), y = tasa, fill = tipo)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.7) + coord_flip() +
+  scale_fill_manual(values = c("Hogares" = "#2b83ba", "Población" = "#fdae61")) +
+  labs(title = "Desacople hogares vs. población (%)", x = NULL, y = "Variación 2017–2024 (%)", fill = NULL) +
+  theme_minimal(base_size = 7.8) + theme(legend.position = "bottom", legend.text = element_text(size = 7.0))
+
+grid.arrange(p1, p2, ncol = 2)
+```
+
+```{r eda_crec_fam, fig.height=3.0, fig.cap="Izquierda: 15 comunas con mayor crecimiento porcentual de hogares (2017–2024). Derecha: Composición familiar histórica completa (Censo 2017, códigos 1–7, N = 493.291 hogares)."}
+top_crec <- panel_eda %>%
+  arrange(desc(crec_hogares_pct)) %>% slice_head(n = 15) %>%
+  mutate(reg_corta = ifelse(grepl("O'Higgins", region), "O'Higgins", region))
+p3 <- ggplot(top_crec, aes(x = reorder(comuna, crec_hogares_pct), y = crec_hogares_pct, fill = reg_corta)) +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = paste0(round(crec_hogares_pct, 1), "%")), hjust = -0.1, size = 2.4) +
+  coord_flip() + scale_y_continuous(expand = expansion(mult = c(0, 0.18))) + scale_fill_brewer(palette = "Dark2") +
+  labs(title = "Crecimiento relativo de hogares (2017–2024)", x = NULL, y = "Crecimiento (%)", fill = NULL) +
+  theme_minimal(base_size = 7.8) + theme(legend.position = "bottom", legend.text = element_text(size = 7.0))
+
+comp_familiar <- hogares2017_micro %>%
+  filter(cod_com %in% panel_eda$cod_com, tipo_hogar_cod %in% 1:7) %>%
+  mutate(tipo_hogar_label = case_when(
+    tipo_hogar_cod == 1 ~ "Unipersonal",
+    tipo_hogar_cod == 2 ~ "Monoparental",
+    tipo_hogar_cod == 3 ~ "Pareja sin hijos",
+    tipo_hogar_cod == 4 ~ "Pareja con hijos",
+    tipo_hogar_cod %in% c(5, 6, 7) ~ "Extenso / Comp. / Sin núcleo"
+  )) %>%
+  count(tipo_hogar_label, name = "Cantidad") %>%
+  mutate(`Participación (%)` = Cantidad / sum(Cantidad) * 100) %>%
+  arrange(desc(`Participación (%)`))
+
+p4 <- ggplot(comp_familiar, aes(x = reorder(tipo_hogar_label, `Participación (%)`), y = `Participación (%)`)) +
+  geom_col(fill = "#3182bd", width = 0.58) +
+  geom_text(aes(label = paste0(round(`Participación (%)`, 1), "% (", fmt_num(Cantidad), ")")),
+            hjust = -0.05, size = 2.35, fontface = "bold") +
+  coord_flip() + scale_y_continuous(expand = expansion(mult = c(0, 0.45))) +
+  labs(title = "Composición familiar (Censo 2017, códigos 1–7)", x = NULL, y = "Participación (%)") +
+  theme_minimal(base_size = 7.8)
+
+grid.arrange(p3, p4, ncol = 2)
+```
+
+En 18 de las 19 comunas (todas salvo Maule, donde la inmigración residencial elevó la población 32,1 % frente a 28,6 % de hogares), el crecimiento de hogares superó al poblacional. La Tabla \ref{tab:shift_share} incorpora la descomposición completa incluyendo `% Interacc.` y la diferencia contable $\Delta H_{\text{obs}} - \Delta H^*$: en Talca (70,4 %), Chillán (67,1 %), Constitución (84,2 %) y Bulnes (85,1 %) domina la fragmentación del hogar, mientras en Maule (82,0 %) y Machalí (74,6 %) predomina el aumento poblacional.
+
+```{r shift_share}
+tabla_ss <- panel_eda %>%
+  filter(pob_2017 > 0, pob_2024 > 0, tamano_medio_censo_2017 > 0, tamano_medio_2024 > 0) %>%
+  mutate(
+    delta_H_obs = hogares_2024 - hogares_2017,
+    delta_P = pob_2024 - pob_2017,
+    ef_pob = delta_P / tamano_medio_censo_2017,
+    ef_tam = pob_2017 * (1 / tamano_medio_2024 - 1 / tamano_medio_censo_2017),
+    ef_int = delta_P * (1 / tamano_medio_2024 - 1 / tamano_medio_censo_2017),
+    delta_H_est = ef_pob + ef_tam + ef_int,
+    dif_cont = delta_H_obs - delta_H_est,
+    pct_pob = ef_pob / delta_H_est * 100,
+    pct_tam = ef_tam / delta_H_est * 100,
+    pct_int = ef_int / delta_H_est * 100
+  ) %>%
+  arrange(desc(delta_H_obs)) %>%
+  select(comuna, delta_H_obs, delta_H_est, ef_pob, ef_tam, ef_int, dif_cont, pct_pob, pct_tam, pct_int)
+
+kable(tabla_ss, format = "latex", label = "shift_share", digits = 1,
+      format.args = list(big.mark = ".", decimal.mark = ","),
+      col.names = c("Comuna", "$\\Delta H$ obs.", "$\\Delta H^*$ est.", "Ef. pob.", "Ef. tam.", "Interacc.", "Dif.", "\\% Pob.", "\\% Tam.", "\\% Int."),
+      escape = FALSE, caption = "Descomposición aditiva del crecimiento intercensal de hogares (2017–2024) en las 19 comunas",
+      booktabs = TRUE, align = c("l", rep("r", 9))) %>%
+  kable_styling(latex_options = c("hold_position", "scale_down"), position = "center", font_size = 7.5) %>%
+  row_spec(0, bold = TRUE)
+```
+
+
+En cuanto a las condiciones habitacionales y características de las viviendas (Tablas \ref{tab:hac_alleg_sup}–\ref{tab:superficie_tramos} y Figura \ref{fig:eda_fisico}), aunque predominan las casas, Constitución (~28 %) y Rancagua (~22 %) presentan una mayor proporción de departamentos. Las viviendas con más de un hogar aumentaron entre 2017 y 2024 en varias comunas, como Curicó (1,27 % a 2,06 %), Rengo (1,11 % a 2,00 %) y Talca (1,88 % a 1,99 %), donde se registran 1.648 viviendas con más de un hogar. En 2024, el mayor porcentaje de hacinamiento se observa en Maule (6,64 %), San Clemente (6,36 %) y San Javier (6,22 %). Por otra parte, el Censo 2024 registra que, de 560.165 viviendas ocupadas, `r fmt_num(pct_dorm_0_2, 1)` % tiene entre `0 y 2` dormitorios y `r fmt_num(pct_dorm_3mas, 1)` % cuenta con `3 o más` dormitorios. 
+
+En la base de superficies (tras corregir el código de San Clemente 7108 → 7109, con $n=`r nrow(superficie_eda)`$ registros de 18 comunas prioritarias), las casas ($n=`r sup_casa$n`$) tienen una superficie promedio de `r fmt_num(sup_casa$media_m2, 1)` $\text{m}^2$ y `r fmt_num(sup_casa$media_m2p, 1)` $\text{m}^2$ por persona. En cambio, los departamentos ($n=`r sup_depto$n`$) promedian `r fmt_num(sup_depto$media_m2, 1)` $\text{m}^2$ y `r fmt_num(sup_depto$media_m2p, 1)` $\text{m}^2$ por persona. Según la Tabla \ref{tab:superficie_tramos}, los departamentos pequeños (menos de 60 $\text{m}^2$) ofrecen 29,1 $\text{m}^2$ por persona, frente a 18,9 $\text{m}^2$ por persona en las casas pequeñas.
+
+
+```{r hac_alleg_sup}
+tabla_hab <- panel_eda %>%
+  left_join(censo2024_hac %>% select(cod_com, hac_medio, hac_critico, pct_hacinamiento), by = "cod_com") %>%
+  left_join(censo2024_allegamiento %>% select(cod_com, viv_multihogar, pct_allegamiento_externo), by = "cod_com") %>%
+  mutate(pct_deptos_17 = deptos_2017 / (casas_2017 + deptos_2017) * 100) %>%
+  arrange(desc(pct_hacinamiento)) %>% slice_head(n = 10) %>%
+  select(comuna, pct_deptos_17, pct_multihogar_2017, viv_multihogar, pct_allegamiento_externo, hac_medio, hac_critico, pct_hacinamiento)
+
+kable(tabla_hab, format = "latex", label = "hac_alleg_sup", digits = 2,
+      format.args = list(big.mark = ".", decimal.mark = ","),
+      col.names = c("Comuna (10 con mayor hac.)", "Deptos 17 (%)", "Alleg. 17 (%)", "Multihog. 24", "Alleg. 24 (%)", "Hac. med.", "Hac. crít.", "Hac. tot. (%)"),
+      caption = "Indicadores habitacionales: departamentos (2017), evolución del allegamiento (2017–2024) y hacinamiento (2024)",
+      booktabs = TRUE, align = c("l", rep("r", 7))) %>%
+  kable_styling(latex_options = c("hold_position", "scale_down"), position = "center", font_size = 7.6) %>%
+  row_spec(0, bold = TRUE)
+```
+
+```{r superficie_tramos}
+kable(sup_tramo %>% arrange(tipo_vivienda, desc(media_m2)), format = "latex", label = "superficie_tramos",
+      digits = c(0, 0, 0, 1, 2, 1), format.args = list(big.mark = ".", decimal.mark = ","),
+      col.names = c("Tipología", "Tramo de superficie", "Viv.", "Sup. media (m²)", "Integrantes", "m² / persona"),
+      caption = "Densidad espacial por tipología y tramo de metraje en las comunas prioritarias (código corregido)",
+      booktabs = TRUE, align = c("l", "l", "r", "r", "r", "r")) %>%
+  kable_styling(latex_options = c("hold_position"), position = "center", font_size = 7.6) %>%
+  row_spec(0, bold = TRUE)
+```
+
+```{r eda_fisico, fig.height=2.95, fig.cap="Izquierda: Participación histórica de casas y departamentos ordenada por verticalización (Censo 2017). Derecha: Metros cuadrados por persona según tipología y umbral crítico (<15 m²/persona)."}
+tipologia_comunal <- panel_eda %>%
+  mutate(tot = casas_2017 + deptos_2017, pct_dep_ord = deptos_2017 / tot * 100,
+         Casas = casas_2017 / tot * 100, Departamentos = deptos_2017 / tot * 100) %>%
+  select(comuna, pct_dep_ord, Casas, Departamentos) %>%
+  pivot_longer(cols = c(Casas, Departamentos), names_to = "tipo", values_to = "porcentaje")
+
+p5 <- ggplot(tipologia_comunal, aes(x = reorder(comuna, pct_dep_ord), y = porcentaje, fill = tipo)) +
+  geom_col(width = 0.68) + coord_flip() +
+  scale_fill_manual(values = c("Casas" = "#41b6c4", "Departamentos" = "#253494")) +
+  labs(title = "Parque habitacional (Censo 2017)", x = NULL, y = "Participación (%)", fill = NULL) +
+  theme_minimal(base_size = 7.6) + theme(legend.position = "bottom", legend.text = element_text(size = 7.0))
+
+
+p6 <- ggplot(superficie_eda, aes(x = tipo_vivienda, y = m2_por_persona, fill = tipo_vivienda)) +
+  geom_boxplot(alpha = 0.78, outlier.color = "red", outlier.size = 1.1) +
+  scale_fill_brewer(palette = "Pastel1") +
+  labs(
+    title = "Densidad espacial (m²/persona)",
+    x = "Tipo de vivienda",
+    y = "m² por persona"
+  ) +
+  theme_minimal(base_size = 7.6) +
+  theme(legend.position = "none")
+
+grid.arrange(p5, p6, ncol = 2, widths = c(1.3, 1))
+
+```
+
+
+La estructura de edades proyectada por el INE (Figura \ref{fig:cohortes_minvu}, izquierda) muestra una disminución de la población de 0–14 años (-5,2 %; 317.861 a 301.483) y de 15–29 años (-3,2 %; 322.190 a 311.812). En cambio, la población de 65 años y más aumentaría un 33,4 % (247.316 a 329.869 personas), luego de crecer un 39,6 % entre 2017 y 2024. En la misma línea, las estadísticas de mortalidad del DEIS (2017–2024) muestran que en 2024 las mayores tasas se registraron en Ñuble (8,22‰; 4.360 defunciones), seguida de Maule (7,56‰; 8.710) y O’Higgins (7,11‰; 7.350). Estos cambios demográficos hacen necesario considerar viviendas accesibles, de un solo nivel o con ascensor, que respondan a las necesidades de una población cada vez más envejecida.
+
+Por otra parte, los registros MINVU corregidos para las 19 comunas (Figura \ref{fig:cohortes_minvu}, derecha) contabilizan `r fmt_num(sub_maule_tot)` viviendas en Maule (incluidas 1.190 de San Clemente), `r fmt_num(sub_ohig_tot)` en O’Higgins y `r fmt_num(sub_nuble_tot)` en Ñuble, con mayor participación del programa DS19. Finalmente, la Tabla \ref{tab:casen_financiero} presenta la situación socioeconómica regional según CASEN 2024 y una estimación referencial de la capacidad de financiamiento de los hogares según quintil.
+
+
+```{r cohortes_minvu, fig.height=2.95, fig.cap="Izquierda: Estructura etaria y variación proyectada 2024–2031 (INE, 19 comunas). Derecha: Viviendas registradas por programa MINVU y región (corregido San Clemente)."}
+cohortes_df <- proyecciones_raw %>%
+  filter(cod_com %in% unique(panel_eda$cod_com), !is.na(Edad_num), Edad_num >= 0) %>%
+  mutate(grupo_edad = case_when(
+    Edad_num < 15 ~ "0–14", Edad_num < 30 ~ "15–29",
+    Edad_num < 45 ~ "30–44", Edad_num < 65 ~ "45–64", TRUE ~ "65+"
+  )) %>%
+  group_by(grupo_edad) %>%
+  summarise(Pob_2017 = sum(Poblacion.2017, na.rm = TRUE), Pob_2024 = sum(Poblacion.2024, na.rm = TRUE),
+            Pob_2031 = sum(Poblacion.2031, na.rm = TRUE), .groups = "drop") %>%
+  mutate(Crec_24_31 = (Pob_2031 / Pob_2024 - 1) * 100)
+
+cohortes_part <- cohortes_df %>%
+  mutate(across(c(Pob_2017, Pob_2024, Pob_2031), ~ .x / sum(.x) * 100)) %>%
+  pivot_longer(cols = c(Pob_2017, Pob_2024, Pob_2031), names_to = "ano", values_to = "part") %>%
+  mutate(ano = recode(ano, Pob_2017 = "2017", Pob_2024 = "2024", Pob_2031 = "2031"),
+         etiq = if_else(ano == "2031", sprintf("%+.1f%%", Crec_24_31), ""))
+
+p7 <- ggplot(cohortes_part, aes(x = grupo_edad, y = part, fill = ano)) +
+  geom_col(position = "dodge", width = 0.72) +
+  geom_text(aes(label = etiq), position = position_dodge(width = 0.72), vjust = -0.35, size = 2.2, fontface = "bold") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.16))) + scale_fill_brewer(palette = "Set2") +
+  labs(title = "Estructura etaria (%) y var. 24–31", x = "Tramo etario", y = "Participación (%)", fill = "Año") +
+  theme_minimal(base_size = 7.6) + theme(legend.position = "bottom", legend.text = element_text(size = 7.0))
+
+sub_res <- sub_19_reg %>%
+  mutate(
+    reg_corta = ifelse(grepl("O'Higgins", reg_est), "O'Higgins", reg_est),
+    prog_corto = case_when(
+      grepl("DS01", programa) ~ "DS01 Sect. Medios",
+      grepl("DS19", programa) ~ "DS19 Integ. Social",
+      grepl("DS49", programa) ~ "DS49 Fondo Solid.", TRUE ~ programa
+    )
+  )
+
+p8 <- ggplot(sub_res, aes(x = reg_corta, y = viv, fill = prog_corto)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
+  geom_text(aes(label = fmt_num(viv)), position = position_dodge(width = 0.75), vjust = -0.3, size = 2.1) +
+  scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.16))) + scale_fill_brewer(palette = "Set1") +
+  labs(title = "Viviendas por programa MINVU", x = NULL, y = "Viviendas registradas", fill = NULL) +
+  theme_minimal(base_size = 7.6) + theme(legend.position = "bottom", legend.text = element_text(size = 6.5)) +
+  guides(fill = guide_legend(nrow = 2))
+
+grid.arrange(p7, p8, ncol = 2)
+```
+
+```{r casen_financiero}
+
+tabla_casen_fin <- tibble::tribble(
+  ~`Región / Grupo`, ~`Indicadores y supuestos`, ~`Resultado`, ~`Implicancia para el proyecto`,
+
+  "O'Higgins",
+  "Pobreza por ingresos / multidimensional; gasto en vivienda; hogares no asequibles",
+  paste0("6,9% / 15,2%; ",
+         fmt_num(casen_gasto_est$uf_2024[1], 2), " UF; ",
+         fmt_num(casen_no_aseq$pct_2024[1], 1), "%"),
+  "Presión económica asociada al gasto en vivienda.",
+
+  "Maule",
+  "Pobreza por ingresos / multidimensional; gasto en vivienda; hogares no asequibles",
+  paste0("7,8% / 17,4%; ",
+         fmt_num(casen_gasto_est$uf_2024[2], 2), " UF; ",
+         fmt_num(casen_no_aseq$pct_2024[2], 1), "%"),
+  "Se observa un aumento de la sobrecarga del gasto en vivienda.",
+
+  "Ñuble",
+  "Pobreza por ingresos / multidimensional; gasto en vivienda; hogares no asequibles",
+  paste0("11,8% / 20,9%; ",
+         fmt_num(casen_gasto_est$uf_2024[3], 2), " UF; ",
+         fmt_num(casen_no_aseq$pct_2024[3], 1), "%"),
+  "Mayor vulnerabilidad económica y necesidad de apoyo habitacional.",
+
+  "Quintiles I–II",
+  "Ingreso: $380 mil–$680 mil; dividendo máximo: 25% del ingreso",
+  "536–962 UF",
+  "Acceso principalmente mediante DS49 o DS19 vulnerable.",
+
+  "Quintiles III–IV",
+  "Ingreso: $1,05–$1,65 millones; dividendo máximo: 25–28%",
+  "1.484–2.612 UF",
+  "Posible acceso a proyectos DS19 para sectores medios y DS1.",
+
+  "Quintil V",
+  "Ingreso: $3,20 millones; dividendo máximo: 30%",
+  "5.431 UF",
+  "Mayor posibilidad de acceso al mercado inmobiliario privado."
+)
+
+knitr::kable(
+  tabla_casen_fin,
+  format = "latex",
+  label = "casen_financiero",
+  caption = "Situación socioeconómica regional y capacidad de pago referencial por quintiles",
+  booktabs = TRUE,
+  align = c("l", "l", "c", "l")
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "2.5cm") %>%
+  kableExtra::column_spec(2, width = "5.2cm") %>%
+  kableExtra::column_spec(3, width = "2.5cm") %>%
+  kableExtra::column_spec(4, width = "4.3cm") %>%
+  kableExtra::row_spec(0, bold = TRUE)
+
+```
+
+La capacidad de pago referencial permite identificar posibles alternativas de acceso a la vivienda según el nivel de ingresos. Sin embargo, el número de personas por hogar no determina directamente su nivel socioeconómico. Debido a que la información de CASEN se utiliza a nivel regional, no es posible estimar la distribución conjunta del tamaño de los hogares y su capacidad de pago para cada comuna.
+
+
+## Proyecciones de hogares
+
+La Tabla 15 y la Figura 5 presentan las proyecciones de hogares bajo los escenarios estable, tendencial y ampliado. Bajo el escenario tendencial (2026–2031), los mayores incrementos se concentran en Talca (+7.729), Rancagua (+7.399), Chillán (+5.531) y Curicó (+5.204). La mayor sensibilidad relativa se observa en Bulnes (21,3 %), Pichilemu (18,6 %) y Coihueco (17,1 %), mientras que Talca registra la mayor amplitud absoluta entre escenarios, con 12.253 hogares. En Maule se invierte el orden de los escenarios ampliado y estable debido a la disminución de su tasa de hogares por habitante entre 2017 y 2024.
+
+```{r proyeccion_y2_completa}
+sens_2031 <- proyecciones_anuales %>% 
+  filter(anio == 2031) %>%
+  select(comuna, stock31_min = minimo_escenarios, 
+         stock31_max = maximo_escenarios, amplitud_relativa_pct)
+
+mc_2031 <- incertidumbre_y2 %>% 
+  filter(anio == 2031) %>% 
+  select(comuna, EE_MC, Limite_inferior, Limite_superior)
+
+tabla_y2_maestra <- proyeccion_mankiw_weil %>%
+  left_join(sens_2031, by = "comuna") %>%
+  left_join(mc_2031, by = "comuna") %>%
+  arrange(desc(demanda_base_y2)) %>%
+  transmute(
+    Comuna = comuna,
+    j_17 = round(jefatura_2017, 3),
+    j_24 = round(jefatura_2024, 3),
+    H_26 = round(hogares_2026_base),
+    H_31 = round(hogares_2031_base),
+    Est = round(demanda_estable),
+    Tend = round(demanda_base_y2),
+    Amp = round(demanda_ampliada),
+    Amp_pct = round(amplitud_relativa_pct, 1),
+    MC_IC = paste0("[", fmt_num(Limite_inferior), 
+                   "; ", fmt_num(Limite_superior), "]"),
+    EE_MC = round(EE_MC, 1)
+  )
+
+kable(tabla_y2_maestra, format = "latex", 
+      label = "proyeccion_y2_completa",
+      format.args = list(big.mark = ".", decimal.mark = ","),
+      col.names = c(
+        "Comuna",
+        "$j_{2017}$",
+        "$j_{2024}$",
+        "Hog. 2026*",
+        "Hog. 2031*",
+        "Estable",
+        "Tendencial",
+        "Ampliado",
+        "Diferencia (\\%)",
+        "Rango simulado 2031",
+        "Error MC"
+      ),
+      escape = FALSE,
+      caption = "Proyección de hogares 2026–2031, escenarios y simulación Monte Carlo",
+      booktabs = TRUE,
+      align = c("l", rep("r", 8), "c", "r")) %>%
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    position = "center",
+    font_size = 7.4
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  footnote(
+    general = paste(
+      "* Hog. 2026 y Hog. 2031 corresponden al escenario tendencial.",
+      "Estable, Tendencial y Ampliado muestran el aumento neto de hogares",
+      "entre 2026 y 2031. Diferencia (%) representa la amplitud entre",
+      "los escenarios de mayor y menor cantidad de hogares en 2031,",
+      "respecto del escenario tendencial. El rango simulado corresponde",
+      "a los percentiles 2,5 y 97,5 de Monte Carlo. El Error MC mide",
+      "la precisión numérica de las simulaciones."
+    ),
+    general_title = "Nota: ",
+    threeparttable = TRUE,
+    footnote_as_chunk = TRUE)
+```
+
+```{r sensibilidad_y_mc, fig.height=2.9, fig.cap="Izquierda: Banda entre escenarios alternativos (2027–2031). Derecha: Incertidumbre Monte Carlo exploratoria por trayectoria (mediana y percentiles 2,5 % y 97,5 %)."}
+top4_comunas <- c("Talca", "Rancagua", "Chillán", "Curicó")
+g_sens <- proyecciones_anuales %>% filter(comuna %in% top4_comunas, anio >= 2027) %>%
+  ggplot(aes(x = anio, y = hogares_tendencial / 1000)) +
+  geom_ribbon(aes(ymin = minimo_escenarios / 1000, ymax = maximo_escenarios / 1000), fill = "grey75", alpha = 0.6) +
+  geom_line(color = "#176b55", linewidth = 0.85) + geom_point(color = "#176b55", size = 1.3) +
+  facet_wrap(~ comuna, scales = "free_y") + scale_x_continuous(breaks = c(2027, 2029, 2031)) +
+  labs(title = "Banda entre escenarios (miles)", x = "Año", y = "Hogares (miles)") + theme_minimal(base_size = 7.4)
+
+g_mc <- incertidumbre_y2 %>% filter(comuna %in% top4_comunas) %>%
+  ggplot(aes(x = anio, y = Mediana / 1000)) +
+  geom_ribbon(aes(ymin = Limite_inferior / 1000, ymax = Limite_superior / 1000), fill = "#B8D8E8", alpha = 0.6) +
+  geom_line(color = "#145A7A", linewidth = 0.85) + geom_point(color = "#145A7A", size = 1.3) +
+  facet_wrap(~ comuna, scales = "free_y") + scale_x_continuous(breaks = c(2027, 2029, 2031)) +
+  labs(title = "Incertidumbre Monte Carlo (miles)", x = "Año", y = "Hogares (miles)") + theme_minimal(base_size = 7.4)
+
+grid.arrange(g_sens, g_mc, ncol = 2)
+```
+
+
+### Ejemplo de proyección de hogares para Talca
+
+Para comprender cómo se obtienen las proyecciones, se presenta un ejemplo aplicado a la comuna de Talca bajo el escenario tendencial. Se utilizan los datos de población, las tasas de hogares por habitante y su variación promedio anual.
+
+```{r ejemplo_mankiw_talca, echo=FALSE}
+ejemplo_mw <- proyeccion_mankiw_weil %>%
+  filter(cod_com == 7101)
+
+tabla_ejemplo_mw <- tibble::tibble(
+  Indicador = c(
+    "Tasa de hogares por habitante 2017",
+    "Tasa de hogares por habitante 2024",
+    "Cambio promedio anual de la tasa",
+    "Población proyectada 2026",
+    "Población proyectada 2031",
+    "Tasa proyectada 2026",
+    "Tasa proyectada 2031",
+    "Hogares proyectados 2026",
+    "Hogares proyectados 2031",
+    "Formación neta de hogares 2026–2031"
+  ),
+  Valor = c(
+    fmt_num(ejemplo_mw$jefatura_2017, 6),
+    fmt_num(ejemplo_mw$jefatura_2024, 6),
+    fmt_num(ejemplo_mw$delta_jef_anual, 6),
+    fmt_num(ejemplo_mw$pob_2026, 0),
+    fmt_num(ejemplo_mw$pob_2031, 0),
+    fmt_num(ejemplo_mw$jef_2026_base, 6),
+    fmt_num(ejemplo_mw$jef_2031_base, 6),
+    fmt_num(ejemplo_mw$hogares_2026_base, 0),
+    fmt_num(ejemplo_mw$hogares_2031_base, 0),
+    fmt_num(ejemplo_mw$demanda_base_y2, 0)
+  )
+)
+
+knitr::kable(
+  tabla_ejemplo_mw,
+  format = "latex",
+  booktabs = TRUE,
+  caption = "Ejemplo de proyección de hogares para Talca",
+  align = c("l", "r")
+) %>%
+  kableExtra::kable_styling(
+    position = "center",
+    font_size = 9
+  )
+```
+
+La tasa proyectada para 2031 se obtiene reemplazando los valores en la ecuación del escenario tendencial:
+
+\begin{equation}
+\widehat{j}_{Talca,2031}
+= `r fmt_num(ejemplo_mw$jefatura_2024, 6)`
++ 7 \cdot `r fmt_num(ejemplo_mw$delta_jef_anual, 6)`
+\approx `r fmt_num(ejemplo_mw$jef_2031_base, 6)`
+\end{equation}
+
+Posteriormente, se calcula la cantidad proyectada de hogares:
+
+\begin{equation}
+\widehat{H}_{Talca,2031}
+= `r fmt_num(ejemplo_mw$pob_2031, 0)`
+\cdot `r fmt_num(ejemplo_mw$jef_2031_base, 6)`
+\approx `r fmt_num(ejemplo_mw$hogares_2031_base, 0)`
+\end{equation}
+
+Finalmente, la formación neta de hogares se obtiene mediante la diferencia entre las cantidades proyectadas para 2031 y 2026.
+
+\begin{equation}
+\Delta\widehat{H}_{Talca}
+\approx `r fmt_num(ejemplo_mw$hogares_2031_base, 0)`
+- `r fmt_num(ejemplo_mw$hogares_2026_base, 0)`
+\approx `r fmt_num(ejemplo_mw$demanda_base_y2, 0)`
+\end{equation}
+
+Interpretación: Bajo el escenario tendencial, Talca alcanzaría aproximadamente 95.796 hogares en 2031, lo que representa un incremento neto de 7.729 respecto de 2026. Esta estimación orienta la planificación habitacional, pero no representa directamente viviendas nuevas por construir ni permite determinar su distribución entre los programas DS19, DS49, DS1 y el mercado privado.
+
+
+
+
+## Resultados de los modelos de conteo
+
+El análisis considera 26 comunas con registros MINVU, correspondientes a 55.140 viviendas acumuladas: 29.290 del programa DS19, 16.910 del DS49 y 8.940 del DS1. Se ajustaron modelos Poisson y Binomial Negativo para analizar la relación entre las viviendas registradas, el porcentaje de hacinamiento y el tamaño promedio del hogar, considerando la cantidad de hogares de cada comuna.
+
+La Tabla 17 presenta los parámetros del modelo Binomial Negativo completo; la Tabla 18, las pruebas de Wald; la Tabla 19, la comparación del ajuste y desempeño predictivo; y la Figura 6, el diagnóstico del modelo.
+
+```{r glm_resultados}
+tabla_coefs_nb <- tibble::tibble(
+  Parámetro = c(
+    "Intercepto ($\\beta_0$)",
+    "Hacinamiento \\% ($\\beta_2$)",
+    "Tamaño medio del hogar ($\\beta_3$)"
+  ),
+  Estimación = sum_nb[, 1],
+  EE = sum_nb[, 2],
+  z = sum_nb[, 3],
+  `Valor p` = ifelse(
+    sum_nb[, 4] < 0.0001,
+    "$<0,0001$",
+    formatC(
+      sum_nb[, 4],
+      format = "f",
+      digits = 4,
+      decimal.mark = ","
+    )
+  ),
+  `IC 95\\% Inf.` = ci_nb_prof[, 1],
+  `IC 95\\% Sup.` = ci_nb_prof[, 2],
+  RT = irr_nb
+)
+
+kable(
+  tabla_coefs_nb,
+  format = "latex",
+  label = "glm_resultados",
+  digits = 4,
+  format.args = list(decimal.mark = ","),
+  escape = FALSE,
+  caption = paste0(
+    "Parámetros del MLG Binomial Negativo completo ",
+    "para viviendas MINVU (n = 26)"
+  ),
+  booktabs = TRUE,
+  align = c("l", rep("r", 7))
+) %>%
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    position = "center",
+    font_size = 7.8
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  footnote(
+    general = paste0(
+      "EE: error estándar; ",
+      "IC: intervalo de confianza perfilado; ",
+      "RT: razón de tasas."
+    ),
+    general_title = "Nota: ",
+    threeparttable = TRUE
+  )
+```
+
+### Resultados de las pruebas de hipótesis
+
+Para evaluar la significancia estadística de los coeficientes de los modelos Binomial Negativo completo y reducido, se aplicó la prueba de Wald con un nivel de significancia del 5 % ($\alpha = 0,05$). Se contrastó la hipótesis nula ($H_0: \beta_i = 0$) frente a la alternativa ($H_1: \beta_i \neq 0$), utilizando el estadístico:
+
+\begin{equation}
+z = \frac{\hat{\beta}_i}{EE(\hat{\beta}_i)}
+\end{equation}
+
+Se consideró estadísticamente significativo un coeficiente cuando su valor p fue inferior a 0,05. Los resultados de ambos modelos se presentan en la Tabla 18.
+
+```{r pruebas_wald_nb, echo=FALSE}
+# Nivel de significancia
+alpha_wald <- 0.05
+
+# Función para obtener los resultados de Wald
+obtener_wald <- function(modelo, nombre_modelo) {
+
+  coeficientes <- summary(modelo)$coefficients
+
+  tibble::tibble(
+    Modelo = nombre_modelo,
+    Parametro = rownames(coeficientes),
+    Estimacion = coeficientes[, 1],
+    EE = coeficientes[, 2],
+    Z = coeficientes[, 1] / coeficientes[, 2]
+  ) %>%
+    mutate(
+      Valor_p = 2 * pnorm(-abs(Z)),
+      Decision = ifelse(
+        Valor_p < alpha_wald,
+        "Se rechaza H0",
+        "No se rechaza H0"
+      )
+    )
+}
+
+# Resultados de ambos modelos
+resultados_wald <- bind_rows(
+  obtener_wald(mod_nb, "Completo"),
+  obtener_wald(mod_nb_red, "Reducido")
+)
+
+# Cambiar los nombres de los parámetros
+tabla_wald <- resultados_wald %>%
+  mutate(
+    Parametro = case_when(
+      Parametro == "(Intercept)" ~ "Intercepto",
+      Parametro == "pct_hacinamiento" ~ "Hacinamiento",
+      Parametro == "tamano_medio_2024" ~
+        "Tamaño medio del hogar",
+      TRUE ~ Parametro
+    ),
+    Z = fmt_num(Z, 4),
+    Valor_p = ifelse(
+      Valor_p < 0.0001,
+      "< 0,0001",
+      fmt_num(Valor_p, 4)
+    )
+  ) %>%
+  select(
+    Modelo,
+    Parametro,
+    Z,
+    Valor_p,
+    Decision
+  )
+
+# Presentar tabla
+knitr::kable(
+  tabla_wald,
+  format = "latex",
+  longtable = TRUE,
+  label = "pruebas_wald_nb",
+  caption = "Resultados de las pruebas de Wald para los modelos Binomial Negativo",
+  col.names = c(
+    "Modelo",
+    "Parámetro",
+    "Estadístico Z",
+    "Valor p",
+    "Decisión"
+  ),
+  align = c("l", "l", "r", "r", "l"),
+  booktabs = TRUE
+) %>%
+  kableExtra::kable_styling(
+    latex_options = "repeat_header",
+    position = "center",
+    font_size = 8
+  ) %>%
+  kableExtra::column_spec(1, width = "1.8cm") %>%
+  kableExtra::column_spec(2, width = "3.5cm") %>%
+  kableExtra::column_spec(3, width = "2.0cm") %>%
+  kableExtra::column_spec(4, width = "2.0cm") %>%
+  kableExtra::column_spec(5, width = "3.5cm") %>%
+  kableExtra::row_spec(0, bold = TRUE)
+```
+
+### Validación y diagnóstico del modelo
+
+
+```{r validacion_glm}
+tabla_comp_y3 <- tibble::tribble(
+  ~Modelo, ~`Disp. Pearson`, ~AIC, ~BIC,
+  ~RECM, ~EAM, ~`EAM tasa`,
+
+  "MLG Poisson",
+  fmt_num(disp_poisson, 2),
+  fmt_num(AIC(mod_poisson), 2),
+  fmt_num(BIC(mod_poisson), 2),
+  "—", "—", "—",
+
+  "MLG Binomial Negativo completo",
+  fmt_num(disp_nb, 2),
+  fmt_num(AIC(mod_nb), 2),
+  fmt_num(BIC(mod_nb), 2),
+  fmt_num(rmse_nb, 2),
+  fmt_num(mae_nb, 2),
+  fmt_num(mae_tasa_nb, 2),
+
+  "MLG Binomial Negativo reducido",
+  fmt_num(disp_nb_red, 2),
+  fmt_num(AIC(mod_nb_red), 2),
+  fmt_num(BIC(mod_nb_red), 2),
+  fmt_num(rmse_red, 2),
+  fmt_num(mae_red, 2),
+  fmt_num(mae_tasa_red, 2),
+
+  "Modelo inercial (tasa media)",
+  "—", "—", "—",
+  fmt_num(rmse_base, 2),
+  fmt_num(mae_base, 2),
+  fmt_num(mae_tasa_base, 2)
+)
+
+kable(
+  tabla_comp_y3,
+  format = "latex",
+  label = "validacion_glm",
+  caption = "Comparación del ajuste y desempeño predictivo de los modelos mediante validación cruzada dejando una comuna fuera",
+  booktabs = TRUE,
+  align = c("l", rep("r", 6))
+) %>%
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    position = "center",
+    font_size = 7.6
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  footnote(
+    general = paste0(
+      "RECM y EAM calculados mediante validación cruzada dejando una comuna fuera. ",
+      "EAM tasa: error absoluto medio por cada ",
+      "1.000 hogares. El modelo Poisson se utiliza ",
+      "como referencia de ajuste y sobredispersión."
+    ),
+    general_title = "Nota: ",
+    threeparttable = TRUE
+  )
+```
+
+Se aplicó validación cruzada dejando una comuna fuera (LOOCV) para comparar la capacidad predictiva de los modelos, considerando las 26 comunas disponibles. En cada iteración, se utilizaron 25 comunas para ajustar el modelo y una para evaluar su predicción. El desempeño se comparó mediante el RECM y el EAM, donde valores menores indican mejor precisión. Este procedimiento evalúa la capacidad predictiva entre comunas, pero no representa una validación temporal ni garantiza resultados futuros.
+
+```{r glm_diagnostico, fig.height=3.2, fig.cap="Diagnóstico del MLG Binomial Negativo completo: residuos de devianza frente a valores ajustados (izquierda) y distancia de Cook por comuna (derecha)."}
+
+# Preparación de los datos
+diag_df <- tibble::tibble(
+  comuna = datos_glm$comuna,
+  fitted_k = fitted_nb / 1000,
+  dev_res = dev_res_nb,
+  cook = cook_nb
+) %>%
+  mutate(
+    influyente = cook > 4 / nobs(mod_nb)
+  )
+
+# Gráfico de residuos de devianza
+g_res <- ggplot(diag_df, aes(x = fitted_k, y = dev_res)) +
+
+  geom_hline(
+    yintercept = 0,
+    color = "black",
+    linewidth = 0.5
+  ) +
+
+  geom_hline(
+    yintercept = c(-2, 2),
+    linetype = "dashed",
+    color = "grey55",
+    linewidth = 0.5
+  ) +
+
+  geom_point(
+    aes(color = influyente),
+    size = 2.3,
+    alpha = 0.85
+  ) +
+
+  ggrepel::geom_text_repel(
+    data = diag_df %>%
+      filter(abs(dev_res) > 1.3 | influyente),
+    aes(label = comuna),
+    size = 2.5,
+    box.padding = 0.4,
+    point.padding = 0.3,
+    segment.color = "grey55",
+    segment.size = 0.25,
+    max.overlaps = Inf,
+    seed = 123
+  ) +
+
+  scale_color_manual(
+    values = c(
+      "FALSE" = "#1b7837",
+      "TRUE" = "#D97706"
+    ),
+    guide = "none"
+  ) +
+
+  scale_x_continuous(
+    expand = expansion(mult = c(0.08, 0.20))
+  ) +
+
+  scale_y_continuous(
+    breaks = seq(-2, 3, 1),
+    expand = expansion(mult = c(0.10, 0.18))
+  ) +
+
+  labs(
+    title = "Residuos de devianza vs. ajustados",
+    x = "Viviendas ajustadas (miles)",
+    y = "Residuo de devianza"
+  ) +
+
+  theme_minimal(base_size = 8) +
+
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      size = 8.5
+    ),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(5, 10, 5, 5)
+  )
+
+# Gráfico de distancia de Cook
+g_cook <- ggplot(
+  diag_df,
+  aes(x = reorder(comuna, cook), y = cook)
+) +
+
+  geom_col(
+    aes(fill = influyente),
+    width = 0.65
+  ) +
+
+  geom_hline(
+    yintercept = 1,
+    linetype = "dashed",
+    color = "darkred"
+  ) +
+
+  geom_hline(
+    yintercept = 4 / nobs(mod_nb),
+    linetype = "dashed",
+    color = "#D97706",
+    linewidth = 0.7
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "FALSE" = "#762a83",
+      "TRUE" = "#D97706"
+    ),
+    guide = "none"
+  ) +
+
+  coord_flip() +
+
+  labs(
+    title = paste0(
+      "Distancia de Cook (máx = ",
+      fmt_num(max_cook_nb, 3), ")"
+    ),
+    x = NULL,
+    y = "Distancia de Cook"
+  ) +
+
+  theme_minimal(base_size = 7.4) +
+
+  theme(
+    plot.title = element_text(
+      face = "bold",
+      size = 8.5
+    ),
+    panel.grid.minor = element_blank()
+  )
+
+# Presentación conjunta de los gráficos
+grid.arrange(
+  g_res,
+  g_cook,
+  ncol = 2
+)
+
+```
+
+```{r sensibilidad_cook, include=FALSE}
+
+# Identificación de comunas potencialmente influyentes
+umbral_cook <- 4 / nobs(mod_nb)
+
+comunas_influyentes <- diag_df %>%
+  filter(cook > umbral_cook) %>%
+  select(comuna, cook) %>%
+  arrange(desc(cook))
+
+# Modelo original
+modelo_original <- mod_nb
+
+# Modelo sin Maule
+modelo_sin_maule <- update(
+  mod_nb,
+  data = datos_glm %>%
+    filter(comuna != "Maule")
+)
+
+# Modelo sin Chillán Viejo
+modelo_sin_chillan_viejo <- update(
+  mod_nb,
+  data = datos_glm %>%
+    filter(comuna != "Chillán Viejo")
+)
+
+# Modelo sin ambas comunas
+modelo_sin_ambas <- update(
+  mod_nb,
+  data = datos_glm %>%
+    filter(!comuna %in% c("Maule", "Chillán Viejo"))
+)
+
+# Función para extraer resultados
+extraer_resultados <- function(modelo, nombre) {
+
+  coeficientes <- summary(modelo)$coefficients
+
+  tibble::tibble(
+    Modelo = nombre,
+    n = nobs(modelo),
+    Variable = rownames(coeficientes),
+    Estimacion = coeficientes[, 1],
+    Error_Estandar = coeficientes[, 2],
+    Valor_p = coeficientes[, 4],
+    IRR = exp(coeficientes[, 1])
+  )
+}
+
+# Comparación de los modelos
+tabla_sensibilidad_cook <- dplyr::bind_rows(
+  extraer_resultados(
+    modelo_original, "Original"
+  ),
+  extraer_resultados(
+    modelo_sin_maule, "Sin Maule"
+  ),
+  extraer_resultados(
+    modelo_sin_chillan_viejo, "Sin Chillán Viejo"
+  ),
+  extraer_resultados(
+    modelo_sin_ambas, "Sin ambas comunas"
+  )
+)
+
+```
+
+Interpretación: El modelo Binomial Negativo presenta un mejor ajuste que el modelo Poisson, reduciendo la dispersión de Pearson de 116,3 a 1,25 y el AIC en más de 2.300 puntos.
+
+Los residuos de devianza se encuentran entre $-1,48$ y $2,78$, concentrándose principalmente dentro de los límites orientativos de $\pm 2$. Chillán Viejo presenta el mayor residuo positivo, indicando una subestimación de las viviendas registradas. Asimismo, para valores ajustados elevados predominan los residuos negativos, lo que sugiere una posible tendencia a la sobreestimación.
+
+Mediante la distancia de Cook se identificaron dos comunas potencialmente influyentes: Maule (0,4399) y Chillán Viejo (0,2973), ambas superiores al umbral orientativo de $4/n = 0,1538$.
+
+Análisis de sensibilidad: Al excluir temporalmente estas comunas, de manera individual y conjunta, el tamaño medio del hogar mantuvo una asociación positiva y estadísticamente significativa, con coeficientes entre 1,19 y 1,65. En cambio, la significancia del hacinamiento varió según las comunas incluidas. Por lo tanto, se conservaron las 26 comunas en el modelo original, reconociendo la sensibilidad de los parámetros estimados.
+
+El tamaño medio del hogar presenta una asociación positiva y significativa ($\hat{\beta}_3 = 1,6485$; $p < 0,0001$). Un aumento de 0,1 personas se asocia con un incremento estimado del 17,9 % en la tasa de viviendas registradas por MINVU, manteniendo constante el hacinamiento. Este último no resulta significativo al 5 % en el modelo completo original ($p = 0,0535$).
+
+Mediante validación cruzada dejando una comuna fuera, el modelo reducido obtiene menores errores predictivos en cantidad de viviendas (RECM = 653,84; EAM = 439,68) que el modelo completo y el inercial. Sin embargo, el modelo completo presenta menores valores de AIC y criterio de información bayesiano (BIC), además de un menor error por cada 1.000 hogares.
+
+Por lo tanto, el modelo reducido constituye una alternativa más sencilla para predecir conteos absolutos. Los resultados representan asociaciones estadísticas entre comunas y no relaciones causales ni pronósticos temporales de la demanda habitacional.
+
+### Ejemplo de predicción para la comuna de Talca
+
+Para mostrar cómo se utiliza el modelo Binomial Negativo reducido, se presenta un ejemplo aplicado a la comuna de Talca, considerando la cantidad de hogares y el número promedio de personas por hogar registrados en 2024.
+
+```{r perfil_prediccion_talca, echo=FALSE}
+# Seleccionar los datos reales de Talca
+perfil_talca <- datos_glm %>%
+  filter(cod_com == 7101)
+
+# Extraer los coeficientes del modelo reducido
+beta_0 <- unname(coef(mod_nb_red)["(Intercept)"])
+beta_3 <- unname(coef(mod_nb_red)["tamano_medio_2024"])
+
+# Valores de la comuna
+H_talca <- perfil_talca$hogares_2024
+X3_talca <- perfil_talca$tamano_medio_2024
+Y_talca <- perfil_talca$viviendas_subsidio
+
+# Calcular el predictor lineal
+eta_talca <- log(H_talca) + beta_0 +
+  beta_3 * X3_talca
+
+# Calcular la cantidad esperada de viviendas
+mu_talca <- exp(eta_talca)
+
+# Verificar mediante la función predict()
+pred_talca <- as.numeric(
+  predict(
+    mod_nb_red,
+    newdata = perfil_talca,
+    type = "response"
+  )
+)
+
+# Tasa estimada por cada 1.000 hogares
+tasa_talca <- 1000 * pred_talca / H_talca
+
+# Diferencia entre el valor observado y estimado
+diferencia_talca <- Y_talca - pred_talca
+
+# Construir tabla de perfil de predicción
+tabla_perfil_talca <- tibble::tibble(
+  Indicador = c(
+    "Cantidad de hogares 2024",
+    "Tamaño promedio del hogar",
+    "Viviendas MINVU registradas",
+    "Viviendas MINVU estimadas",
+    "Diferencia: observado menos estimado",
+    "Tasa estimada por cada 1.000 hogares"
+  ),
+  Valor = c(
+    fmt_num(H_talca, 0),
+    fmt_num(X3_talca, 4),
+    fmt_num(Y_talca, 0),
+    fmt_num(pred_talca, 0),
+    fmt_num(diferencia_talca, 0),
+    fmt_num(tasa_talca, 2)
+  )
+)
+```
+
+La ecuación estimada del modelo reducido corresponde a:
+
+\begin{equation}
+\log(\widehat{\mu}_c)
+= \log(H_c) - 6,4405 + 1,4500X_{3,c}
+\end{equation}
+
+Al reemplazar los valores correspondientes a Talca, se obtiene:
+
+\begin{equation}
+\log(\widehat{\mu}_{Talca})
+\approx \log(`r fmt_num(H_talca, 0)`)
+- 6,4405
++ 1,4500 \cdot `r fmt_num(X3_talca, 4)`
+\end{equation}
+
+\begin{equation}
+\log(\widehat{\mu}_{Talca})
+\approx `r fmt_num(eta_talca, 4)`
+\end{equation}
+
+Aplicando la función exponencial:
+
+\begin{equation}
+\widehat{\mu}_{Talca}
+= \exp(`r fmt_num(eta_talca, 4)`)
+\approx `r fmt_num(mu_talca, 0)`
+\end{equation}
+
+```{r tabla_perfil_talca, echo=FALSE}
+knitr::kable(
+  tabla_perfil_talca,
+  format = "latex",
+  booktabs = TRUE,
+  caption = "Perfil de predicción del modelo Binomial Negativo reducido para Talca",
+  align = c("l", "r")
+) %>%
+  kableExtra::kable_styling(
+    latex_options = c("HOLD_position"),
+    position = "center",
+    font_size = 9
+  )
+```
+
+**Interpretación:** Considerando los `r fmt_num(H_talca, 0)` hogares de Talca y un tamaño promedio de `r fmt_num(X3_talca, 4)` personas por hogar, el modelo estima aproximadamente `r fmt_num(pred_talca, 0)` viviendas vinculadas a programas habitacionales del MINVU. Esto equivale a una tasa estimada de `r fmt_num(tasa_talca, 2)` viviendas por cada 1.000 hogares.
+
+Al comparar este resultado con las `r fmt_num(Y_talca, 0)` viviendas registradas, se obtiene una diferencia de `r fmt_num(diferencia_talca, 0)` viviendas entre el valor observado y el estimado.
+
+Este ejemplo permite comprender cómo el modelo incorpora las características de una comuna para estimar la cantidad esperada de viviendas vinculadas a programas habitacionales. Sin embargo, esta estimación corresponde a los registros acumulados analizados y no representa una proyección de ventas ni de futuros subsidios.
+
+Además, como Talca forma parte de las comunas utilizadas para ajustar el modelo, este resultado corresponde a un valor ajustado y no a una predicción independiente.
+
+
+## Composición de hogares
+
+La Figura 7 muestra un aumento proyectado de los hogares de una y dos personas al 2031. En Talca, estos pasan de representar un 41,7 % en 2017 a un 46,6 % en 2031 (44.593 hogares), mientras que en Rancagua alcanzan un 45,5 % (46.818 hogares) y en Chillán un 46,0 % (35.754 hogares).
+
+A pesar de esta disminución relativa en la participación de los hogares de tres o más personas, estos continúan representando la mayoría, con 51.203 hogares en Talca, 56.010 en Rancagua y 42.056 en Chillán.
+
+Análisis de sensibilidad: Al modificar en un $\pm 20\%$ los coeficientes utilizados (9,0 y 4,0), la participación de hogares de tres o más personas varía entre 52,5 % y 54,4 % en Talca, entre 53,8 % y 55,1 % en Rancagua, y entre 53,1 % y 55,0 % en Chillán.
+
+Los resultados respaldan una oferta habitacional que combine viviendas compactas y familiares. Sin embargo, corresponden a escenarios ilustrativos y no a una predicción validada de la composición futura de los hogares.
+
+```{r fig_composicion_2031, fig.height=2.8, fig.width=7.5, fig.pos='H', out.width='100%', fig.align='center', fig.cap="Comparación de la composición de hogares por tamaño: observada en el Censo 2017 y proyectada al 2031 bajo el escenario tendencial ilustrativo."}
+
+graf_comp_data <- proyeccion_hogares_tamano_2031 %>%
+  filter(comuna %in% c(
+    "Talca", "Curicó", "Linares", "Constitución",
+    "Maule", "Rancagua", "Machalí", "Chillán",
+    "San Carlos"
+  )) %>%
+  select(
+    comuna,
+    p_1p_est, p_2p_est, p_3mas_est,
+    p_1p_tend, p_2p_tend, p_3mas_tend
+  ) %>%
+  pivot_longer(
+    cols = -comuna,
+    names_to = c("tamano", "escenario"),
+    names_pattern = "p_(.*)_(.*)",
+    values_to = "porcentaje"
+  ) %>%
+  mutate(
+    tamano_label = case_when(
+      tamano == "1p" ~ "1 Persona",
+      tamano == "2p" ~ "2 Personas",
+      tamano == "3mas" ~ "3+ Personas"
+    ),
+    tamano_label = factor(
+      tamano_label,
+      levels = c(
+        "1 Persona",
+        "2 Personas",
+        "3+ Personas"
+      )
+    ),
+    escenario_label = if_else(
+      escenario == "est", "2017", "2031"
+    ),
+    comuna = factor(
+      comuna,
+      levels = c(
+        "Talca", "Curicó", "Linares",
+        "Constitución", "Maule",
+        "Rancagua", "Machalí",
+        "Chillán", "San Carlos"
+      )
+    )
+  )
+
+ggplot(
+  graf_comp_data,
+  aes(
+    x = escenario_label,
+    y = porcentaje,
+    fill = tamano_label
+  )
+) +
+  geom_col(
+    position = position_stack(reverse = TRUE),
+    width = 0.65
+  ) +
+  facet_wrap(~ comuna, ncol = 5) +
+  scale_fill_brewer(
+    palette = "Blues",
+    direction = 1
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, 100, 25),
+    labels = function(x) paste0(x, "%"),
+    expand = expansion(mult = c(0, 0.03))
+  ) +
+  labs(
+    x = NULL,
+    y = "Participación (%)",
+    fill = "Tamaño del hogar"
+  ) +
+  theme_minimal(base_size = 8) +
+  theme(
+    legend.position = "bottom",
+    strip.text = element_text(face = "bold"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    axis.text.x = element_text(
+      angle = 0,
+      hjust = 0.5
+    )
+  )
+
+```
+
+# Propuesta aplicada
+
+A partir de las proyecciones demográficas, la composición de los hogares y los antecedentes habitacionales, se propone una estrategia que permita orientar el diseño de viviendas y la priorización de comunas para futuros proyectos de Constructora e Inmobiliaria Independencia durante el período 2027--2031.
+
+## Propuesta habitacional
+
+La Tabla 21 presenta la Regla de las 100 viviendas según el número de personas por hogar. En Talca, Chillán y Rancagua, la participación destinada a hogares de una y dos personas aumenta de 42 a 46 viviendas por cada 100. En cambio, Maule y Machalí mantienen una mayor participación de hogares de tres o más personas, con 62 y 61 viviendas, respectivamente.
+
+La Tabla 22 presenta recomendaciones referenciales de superficie, dormitorios y accesibilidad. Estas características físicas deben diferenciarse de los programas habitacionales DS19, DS49 y DS1, y de la adquisición en el mercado privado sin subsidio. El modelo estadístico analiza los registros MINVU de manera conjunta, por lo que no permite determinar la demanda futura de cada programa por separado.
+
+Se recomienda evaluar viviendas compactas (42 a 56 m²) en Talca, Rancagua y Chillán, y viviendas familiares (62 a 70 m²) en Maule y Machalí. Estas propuestas deben complementarse con estudios de mercado, costos de construcción, disponibilidad de suelo y capacidad de financiamiento.
+
+```{r regla_100}
+
+comunas_foco <- c(
+  "Talca", "Curicó", "Linares", "Constitución",
+  "Maule", "Rancagua", "Machalí", "Chillán",
+  "San Carlos"
+)
+
+regla_foco <- regla_100_resultado %>%
+  filter(comuna %in% comunas_foco) %>%
+  arrange(match(comuna, comunas_foco)) %>%
+  transmute(
+    Comuna = paste0(
+      comuna, " (",
+      ifelse(grepl("O'Higgins", region), "O'Hig.", region),
+      ")"
+    ),
+
+    `Hogares 2031` = hogares_2031_entero,
+
+    `Formación neta 2026-2031` = round(demanda_neta_y2),
+
+    `Distribución 2017` = paste0(
+      u_1p_17, "/", u_2p_17, "/", u_3mas_17
+    ),
+
+    `Distribución 2031` = paste0(
+      u_1p_31, "/", u_2p_31, "/", u_3mas_31
+    ),
+
+    `Variación en unidades` = paste0(
+      sprintf("%+d", var_1p), "/",
+      sprintf("%+d", var_2p), "/",
+      sprintf("%+d", var_3mas)
+    ),
+
+    `Hogares por tamaño 2031` = paste0(
+      fmt_num(hog_1p_2031_tend), " / ",
+      fmt_num(hog_2p_2031_tend), " / ",
+      fmt_num(hog_3mas_2031_tend)
+    )
+  )
+
+kable(
+  regla_foco,
+  format = "latex",
+  label = "regla_100",
+  format.args = list(
+    big.mark = ".",
+    decimal.mark = ","
+  ),
+  caption = "Regla de las 100 viviendas: distribución por tamaño del hogar, comparación 2017-2031 y formación neta de hogares.",
+  booktabs = TRUE,
+  align = c("l", "r", "r", "c", "c", "c", "r")
+) %>%
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    position = "center",
+    font_size = 7.6
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  footnote(
+    general = paste0(
+      "Las distribuciones, variaciones y conteos por tamaño ",
+      "siguen el orden 1P/2P/3+: ",
+      "una, dos y tres o más personas. ",
+      "Las distribuciones por cada 100 viviendas se obtienen ",
+      "mediante el método de Hamilton. ",
+      "Los resultados al 2031 corresponden a un escenario ilustrativo."
+    ),
+    general_title = "Nota: ",
+    threeparttable = TRUE
+  )
+
+```
+
+```{r matriz_arquitectonica, echo=FALSE}
+
+tabla_arquitectonica <- tibble::tribble(
+  ~`Tipo de hogar`,
+  ~`Características físicas y accesibilidad`,
+  ~`Dorm.`,
+  ~`Sup. ref. (m²)`,
+
+  "Unipersonal",
+  "Departamento o casa compacta con acceso universal.",
+  "1-2",
+  42,
+
+  "Parejas sin hijos",
+  "Departamento o casa pareada compacta.",
+  "1-2",
+  54,
+
+  "Hogares pequeños o monoparentales",
+  "Departamento funcional con espacios bien distribuidos.",
+  "2",
+  56,
+
+  "Familiar de 3+ personas",
+  "Casa pareada con espacios familiares.",
+  "2-3",
+  62,
+
+  "Familiar amplio",
+  "Casa aislada o con posibilidad de ampliación.",
+  "3+",
+  70
+)
+
+kable(
+  tabla_arquitectonica,
+  format = "latex",
+  label = "matriz_arquitectonica",
+  caption = "Características físicas referenciales de las viviendas según tipo de hogar.",
+  booktabs = TRUE,
+  align = c("l", "l", "c", "c")
+) %>%
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    position = "center",
+    font_size = 7.6
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "3.0cm") %>%
+  column_spec(2, width = "6.5cm") %>%
+  footnote(
+    general = paste0(
+      "Las superficies, dormitorios y características ",
+      "físicas son propuestas referenciales de diseño, ",
+      "no estimaciones de preferencias habitacionales."
+    ),
+    general_title = "Nota: ",
+    threeparttable = TRUE
+  )
+
+```
+
+
+El tamaño del hogar permite orientar las características físicas de las viviendas, mientras que el nivel de ingresos y la capacidad de pago permiten evaluar posibles alternativas de acceso mediante DS19, DS49, DS1 o el mercado privado. Ambas dimensiones deben analizarse conjuntamente antes de definir la oferta habitacional. Sin embargo, la información disponible no permite asignar cantidades de viviendas por programa y nivel socioeconómico para cada comuna.
+
+## Estrategia territorial
+
+La priorización territorial considera nueve comunas según la formación neta de hogares proyectada para 2026–2031, la sensibilidad entre escenarios, el tamaño de los hogares y la presencia actual de la inmobiliaria. Se distinguen oportunidades de consolidación y expansión para el período 2027–2031, según la clasificación de la Tabla 1.
+
+Se propone evaluar primero las comunas con mayor crecimiento proyectado de hogares. Los resultados de las diez comunas prioritarias restantes se presentan en la Tabla 15 y el Anexo B.
+
+La cantidad de viviendas por construir y la superficie de terreno necesaria deberán determinarse considerando la demanda efectiva, la disponibilidad de suelo, la densidad permitida, la normativa vigente, la factibilidad sanitaria y la capacidad de inversión de la inmobiliaria.
+
+```{r fichas_comunales}
+
+fichas_directivas <- regla_100_resultado %>%
+  filter(comuna %in% comunas_foco) %>%
+  arrange(match(comuna, comunas_foco)) %>%
+  mutate(
+    rango_escenarios = paste0(
+      "[",
+      fmt_num(demanda_min_escenarios),
+      " - ",
+      fmt_num(demanda_max_escenarios),
+      "]"
+    ),
+
+    regla_100 = paste0(
+      u_1p_31, "/",
+      u_2p_31, "/",
+      u_3mas_31
+    ),
+
+    segmento_prioritario = case_when(
+      comuna %in% c("Talca", "Rancagua", "Chillán") ~
+        "DS19: departamentos y casas",
+
+      comuna %in% c("Maule", "Machalí") ~
+        "DS19 / DS1 / Privado",
+
+      comuna %in% c("Curicó", "Linares", "San Carlos") ~
+        "DS19 / DS49",
+
+      TRUE ~ "Según mercado local"
+    ),
+
+    veredicto = case_when(
+      comuna == "Maule" ~
+        "Evaluar conjuntos de viviendas familiares.",
+
+      comuna == "Talca" ~
+        "Evaluar proyectos mixtos de departamentos y casas.",
+
+      comuna == "Machalí" ~
+        "Evaluar viviendas familiares para sectores medios.",
+
+      comuna == "Chillán" ~
+        "Evaluar conjuntos habitacionales mixtos.",
+
+      comuna == "Rancagua" ~
+        "Evaluar proyectos mixtos y densificación.",
+
+      comuna == "Curicó" ~
+        "Evaluar proyectos mixtos de escala moderada.",
+
+      comuna == "Linares" ~
+        "Evaluar proyectos mixtos y segmentos subsidiados.",
+
+      comuna == "San Carlos" ~
+        "Evaluar viviendas compactas y familiares.",
+
+      TRUE ~ "Mantener monitoreo comercial."
+    )
+  ) %>%
+
+  transmute(
+    Comuna = paste0(
+      comuna, " (",
+      ifelse(
+        grepl("O'Higgins", region),
+        "O'Hig.",
+        region
+      ),
+      ")"
+    ),
+
+    `Formación neta y rango` = paste0(
+      fmt_num(demanda_neta_y2),
+      " ",
+      rango_escenarios
+    ),
+
+    `Distribución 2031` = regla_100,
+
+    `Programa por evaluar` = segmento_prioritario,
+
+    `Orientación ejecutiva` = veredicto
+  )
+
+kable(
+  fichas_directivas,
+  format = "latex",
+  label = "fichas_comunales",
+  caption = paste0(
+    "Fichas ejecutivas comunales: formación neta de hogares, ",
+    "distribución habitacional y recomendaciones preliminares."
+  ),
+  booktabs = TRUE,
+  align = c("l", "c", "c", "l", "l")
+) %>%
+  kable_styling(
+    latex_options = c("HOLD_position", "scale_down"),
+    position = "center",
+    font_size = 7.4
+  ) %>%
+  column_spec(1, width = "2.5cm") %>%
+  column_spec(2, width = "2.8cm") %>%
+  column_spec(3, width = "2.0cm") %>%
+  column_spec(4, width = "2.8cm") %>%
+  column_spec(5, width = "4.5cm") %>%
+  row_spec(0, bold = TRUE) %>%
+  footnote(
+    general = paste0(
+      "La formación neta corresponde al escenario tendencial ",
+      "2026-2031. Los rangos representan los valores mínimos ",
+      "y máximos entre los escenarios evaluados, no intervalos ",
+      "de confianza. La distribución por cada 100 viviendas ",
+      "sigue el orden 1P/2P/3+: una, dos y tres o más personas. ",
+      "Las recomendaciones son referenciales y requieren ",
+      "evaluación de factibilidad."
+    ),
+    general_title = "Nota: ",
+    threeparttable = TRUE
+  )
+
+```
+
+Se recomienda evaluar inicialmente Talca, Rancagua, Chillán y Curicó, debido a que concentran aproximadamente el 74,2 % de la formación neta proyectada de las nueve comunas foco. Posteriormente, se propone evaluar Linares, Machalí, Maule y San Carlos. En Constitución se recomienda mantener un seguimiento comercial, debido a que el escenario menos favorable contempla una posible disminución de hogares.
+
+```{r estrategia_fases}
+tabla_expansion <- tibble::tribble(
+  ~Comuna,
+  ~`Formación neta`,
+  ~`Prioridad propuesta`,
+  ~`Factibilidad por evaluar`,
+
+  "Talca",
+  "7.729",
+  "Inicial - Consolidación",
+  "Disponibilidad de suelo.",
+
+  "Rancagua",
+  "7.399",
+  "Inicial - Expansión",
+  "Precio de suelo y densidad permitida.",
+
+  "Chillán",
+  "5.531",
+  "Inicial - Expansión",
+  "Disponibilidad de suelo y servicios sanitarios.",
+
+  "Curicó",
+  "5.204",
+  "Inicial - Consolidación",
+  "Precio y disponibilidad de suelo.",
+
+  "Linares",
+  "2.148",
+  "Posterior - Consolidación",
+  "Factibilidad predial y comercial.",
+
+  "Machalí",
+  "2.040",
+  "Posterior - Expansión",
+  "Precio de suelo y densidad permitida.",
+
+  "Maule",
+  "2.011",
+  "Posterior - Expansión",
+  "Disponibilidad de terrenos.",
+
+  "San Carlos",
+  "1.512",
+  "Posterior - Expansión",
+  "Factibilidad predial.",
+
+  "Constitución",
+  "1.275",
+  "Monitoreo comercial",
+  "Demanda efectiva y factibilidad predial."
+)
+
+kable(
+  tabla_expansion,
+  format = "latex",
+  longtable = FALSE,
+  label = "estrategia_fases",
+  caption = "Priorización territorial y condiciones de factibilidad para 2027--2031.",
+  booktabs = TRUE,
+  align = c("l", "r", "l", "l")
+) %>%
+  kable_styling(
+    latex_options = c("HOLD_position", "scale_down"),
+    position = "center",
+    font_size = 8
+  ) %>%
+  column_spec(1, width = "2.3cm") %>%
+  column_spec(2, width = "2.2cm") %>%
+  column_spec(3, width = "4.0cm") %>%
+  column_spec(4, width = "5.5cm") %>%
+  row_spec(0, bold = TRUE)
+
+```
+
+La priorización territorial deberá complementarse con los resultados del estudio de terrenos, considerando la superficie disponible, la densidad habitacional permitida y la factibilidad sanitaria y normativa. Esto permitirá determinar la cantidad de viviendas que podrían construirse en cada terreno. La expansión hacia otras regiones requiere estudios específicos de mercado y suelo.
+
+
+## Tablero de resultados
+
+La Tabla \ref{tab:senales_gerenciales} sintetiza los principales resultados del estudio, las recomendaciones para la inmobiliaria y sus limitaciones metodológicas.
+
+Como herramienta complementaria, se desarrolló un tablero interactivo en R Shiny, disponible en:
+
+\url{http://catalina-mancilla.shinyapps.io/dashboard_independencia_v2/}
+
+El tablero considera cuatro módulos: (1) análisis exploratorio y comparación intercensal 2017--2024; (2) proyecciones de hogares $Y_2$ y comparación de escenarios; (3) Regla de las 100 viviendas y composición de hogares; y (4) fichas comunales y estrategia territorial.
+
+Esta herramienta facilita la visualización de resultados y la comparación entre comunas, apoyando la planificación inmobiliaria. Su actualización deberá considerar la incorporación y validación de nuevas fuentes de información demográfica y comercial.
+
+```{r senales_gerenciales}
+
+tabla_senales <- tibble::tribble(
+  ~`Resultado del estudio`,
+  ~`Recomendación gerencial`,
+  ~`Limitación metodológica`,
+
+  "Aumento de hogares pequeños: de 42 a 46 unidades por cada 100 viviendas en Talca, Rancagua y Chillán. En Maule y Machalí predominan los hogares familiares.",
+
+  "Evaluar una mayor oferta de viviendas compactas en las capitales regionales y mantener una orientación familiar en Maule y Machalí, considerando accesibilidad y distribución de espacios.",
+
+  "La composición proyectada de hogares no equivale a ventas ni determina directamente la cantidad de dormitorios.",
+
+  "Registros MINVU: 29.290 viviendas DS19 y 16.910 viviendas DS49.",
+
+  "Evaluar proyectos DS19 y DS49 en Talca, Chillán, Curicó y Linares, además de alternativas DS1 y privadas en Machalí.",
+
+  "Los registros MINVU no representan demanda insatisfecha. Los proyectos están sujetos a requisitos, cupos y financiamiento.",
+
+  "Sensibilidad entre escenarios: Bulnes (21,3 %), Pichilemu (18,6 %) y Coihueco (17,1 %). En Talca, la amplitud alcanza 12.253 hogares.",
+
+  "Evaluar proyectos por etapas, utilizando el escenario tendencial como referencia y el menor valor entre escenarios para analizar condiciones desfavorables.",
+
+  "Los rangos de escenarios y las bandas Monte Carlo son exploratorios y no corresponden a intervalos de confianza calibrados.",
+
+  "Existencia de hogares con dificultades de acceso habitacional y necesidad de verificar suelo y redes sanitarias.",
+
+  "Verificar factibilidad sanitaria, normativa, disponibilidad de suelo y capacidad de financiamiento antes de comprometer inversiones.",
+
+  "La evaluación territorial no sustituye los estudios técnicos, comerciales y financieros de cada proyecto.",
+
+  "Ausencia de series comerciales internas correspondientes a las variables Y5-Y9.",
+
+  "Registrar precios, reservas, ventas y tiempos de comercialización. Incorporar indicadores económicos y evaluar futuros modelos de tiempo hasta la venta.",
+
+  "Las bases utilizadas no permiten estimar directamente la velocidad de venta, la demanda comercial efectiva ni la rentabilidad."
+)
+
+kable(
+  tabla_senales,
+  format = "latex",
+  label = "senales_gerenciales",
+  caption = paste0(
+    "Cuadro gerencial de resultados, recomendaciones ",
+    "y limitaciones metodológicas."
+  ),
+  booktabs = TRUE,
+  align = "l"
+) %>%
+  kable_styling(
+    latex_options = c("HOLD_position", "scale_down"),
+    position = "center",
+    font_size = 7.4
+  ) %>%
+  column_spec(1, width = "4.2cm") %>%
+  column_spec(2, width = "6.1cm") %>%
+  column_spec(3, width = "5.1cm") %>%
+  row_spec(0, bold = TRUE)
+
+```
+
+
+# Limitaciones y conclusiones
+
+## Limitaciones del estudio
+
+1. Información censal: La disponibilidad de dos censos limita el análisis temporal e impide validar históricamente las proyecciones a 2031.
+
+2. Proyección demográfica: Mankiw–Weil adaptado utiliza tasas agregadas $H/P$, mientras que la proyección por tamaño de hogar incorpora coeficientes ilustrativos no estimados estadísticamente.
+
+3. Representatividad: CASEN proporciona información regional y el modelo de conteo considera 26 comunas con registros MINVU acumulados. Los resultados no permiten establecer relaciones causales.
+
+4. Validación: La validación cruzada evalúa la predicción entre comunas, no temporal. Los coeficientes presentan sensibilidad ante comunas influyentes y no se modeló la dependencia espacial.
+
+5. Incertidumbre: Las bandas Monte Carlo dependen de los supuestos establecidos y no constituyen intervalos de predicción calibrados. Su error estándar mide precisión numérica.
+
+6. Regla de las 100 viviendas: La distribución propuesta es referencial y no garantiza una oferta comercial o financieramente óptima.
+
+7. Información comercial: La ausencia de registros de precios, reservas, ventas y tiempos de comercialización impide estimar la demanda efectiva y la rentabilidad inmobiliaria.
+
+## Aspectos éticos y sociales
+
+El estudio distingue las necesidades habitacionales de la demanda comercial, considerando las diferencias socioeconómicas entre hogares y evitando atribuir directamente características regionales de CASEN a cada comuna.
+
+Se recomienda considerar el acceso a transporte, servicios y equipamiento urbano para favorecer la integración social (Rasse et al., 2021). El uso de información pública y resultados agregados resguarda la privacidad de los hogares y de la inmobiliaria.
+
+## Conclusiones
+
+1. Evolución intercensal: Los hogares crecieron más rápido que la población en 18 de las 19 comunas prioritarias entre 2017 y 2024, destacando la importancia de la reducción del tamaño promedio del hogar.
+
+2. Proyección demográfica: Talca (7.729), Rancagua (7.399), Chillán (5.531) y Curicó (5.204) presentan los mayores incrementos proyectados de hogares entre 2026 y 2031 bajo el escenario tendencial.
+
+3. Sensibilidad e incertidumbre: Bulnes, Pichilemu y Coihueco presentan la mayor sensibilidad relativa entre escenarios. Las simulaciones Monte Carlo permiten evaluar la variabilidad de las proyecciones bajo los supuestos establecidos.
+
+4. Modelos de conteo: El modelo Binomial Negativo presenta un mejor ajuste que Poisson. El modelo reducido obtiene el menor RECM (653,84), frente al inercial (692,77) y al completo (835,52), respaldando su utilización para el análisis territorial.
+
+5. Propuesta habitacional: La Regla de las 100 viviendas sugiere aumentar de 42 a 46 las unidades destinadas a hogares de una y dos personas en Talca, Rancagua y Chillán. En Maule y Machalí se mantiene una mayor participación de hogares de tres o más integrantes.
+
+El estudio permite orientar la planificación habitacional y territorial de Constructora e Inmobiliaria Independencia durante 2027–2031. Se recomienda complementar los resultados con información comercial, socioeconómica y de factibilidad de terrenos antes de definir nuevos proyectos.
+
+
+# Referencias {.unnumbered}
+
+\scriptsize
+\begin{multicols}{2}
+\begin{enumerate}
+\setlength{\itemsep}{0.8pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\item Arachchige, S., Quach, S., \& Roca, E. (2022). Choice of housing type and consumer behaviour. \textit{J. Consum. Behav.} DOI: 10.1002/cb.2055
+\item Arfiansyah, D., Han, H., \& Zlatanova, S. (2024). Land suitability evaluation for residential development using GIS and AHP. \textit{Sustainability}. DOI: 10.3390/su16135767
+\item Cortés-Urra, V., et al. (2024). Dimensiones del déficit habitacional en Chile a partir de los Censos 2017 y 2024 preliminar. \textit{Rev. Latinoamericana} (s/DOI en fuente).
+\item DEIS [MINSAL]. (2025). \textit{Estadísticas vitales y defunciones regionales 2017–2024}. Santiago, Chile.
+\item Forcel, L., Miyasaka, E., \& da Cunha, J. (2026). Medición del déficit habitacional a partir de microdatos censales en Brasil. \textit{Cad. Metrópole}. DOI: 10.1590/2236-9996.2026-6571161-en
+\item Heckman, J. J., \& Smith, J. A. (2004). The determinants of participation in a social program. \textit{J. Labor Econ.} DOI: 10.1086/381250
+\item Huang, Y., Lieske, S., Wang, S., \& Liu, Y. (2023). Latent class choice modelling of housing type preferences. \textit{Int. J. Digit. Earth}. DOI: 10.1080/17538947.2022.2163713
+\item Idrovo-Aguirre, B., \& Lozano, F. (2024). Impacto del IVA sobre los precios de venta de viviendas en Chile. \textit{Rev. Anál. Econ.} DOI: 10.4067/S0718-88702024000200035
+\item Idrovo-Aguirre, B., \& Lozano, F. (2025). Housing sales and demand response to mortgage interest rates in Chile. \textit{Real Estate}. DOI: 10.3390/realestate2030015
+\item INE. (2018, 2025). \textit{Censos 2017 y 2024; Estimaciones y Proyecciones de Población 2002–2035}. Santiago, Chile.
+\item Le, H., et al. (2026). Explainable Kolmogorov-Arnold Networks (EX-KAN) for house price forecasting. \textit{Interface Focus}. DOI: 10.1098/rsfs.2025.0069
+\item Lozano, F. (2026). New home prices and presale contract cancellations in Santiago, Chile. \textit{Int. Real Estate Rev.} DOI: 10.53383/100423
+\item Macea-Mercado, L., Sevillano-Rodríguez, M., \& Márquez-Díaz, L. (2026). Elección de vivienda sostenible mediante Logit Mixto. \textit{CyTET}. DOI: 10.37230/CyTET.2026.227.17
+\item Mankiw, N. G., \& Weil, D. N. (1989). The baby boom, the baby bust, and the housing market. \textit{Reg. Sci. Urban Econ.}, 19(2), 235–258. DOI: 10.1016/0166-0462(89)90005-7
+\item MDSF. (2025). \textit{Encuesta de Caracterización Socioeconómica Nacional CASEN 2024}. Santiago, Chile.
+\item MINVU. (2025). \textit{Registros administrativos de programas habitacionales DS19, DS49 y DS1}. Santiago, Chile.
+\item Moreno-Foronda, M., Sánchez-Martínez, T., \& Pareja-Eastaway, M. (2025). Systematic review of ML and hedonic pricing models. \textit{Urban Sci.} DOI: 10.3390/urbansci9020032
+\item Murray, C. K. (2022). Marginal and average supply absorption rates in housing development. \textit{J. Real Estate Fin. Econ.} DOI: 10.1007/s11146-020-09815-z
+\item Núñez, F., \& Schovelin, R. (2002). Modelo econométrico de precios del suelo urbano en el Gran Concepción. \textit{Rev. Ing. Ind. UBB}.
+\item R Core Team. (2024). \textit{R: A language and environment for statistical computing} (paquetes \texttt{MASS}, \texttt{tidyverse}, \texttt{knitr}, \texttt{shiny}). Vienna.
+\item Rasse, A., et al. (2021). Localización territorial de viviendas sociales y exclusión residencial. \textit{Rev. Urbanismo}. DOI: 10.5354/0717-5051.2021.55948
+\item Reina, V. J., King, A., \& Golding, E. (2021). Sheltered From Eviction? Subsidized housing and eviction filings. \textit{Hous. Policy Debate}, 31(3–5). DOI: 10.1080/10511482.2021.1879202
+\item Rowland López, D. (2020). Factores económicos asociados al valor de venta de proyectos en Santiago. \textit{Horiz. Emp.} DOI: 10.22320/hem.v19i1.4158
+\item Sánchez-Cabrera, S., González-Arias, J., \& Rey-Blanco, D. (2024). ML aplicado al análisis de supervivencia inmobiliaria. \textit{Rev. INVI}. DOI: 10.5354/0718-8358.2024.69772
+\item Schovelin, R., \& Roca, J. (2016). Modelos de precios hedónicos y diseño residencial en Concepción. \textit{Obras y Proyectos}. DOI: 10.4067/S0718-28132016000100005
+\item Simian, J. M. (2023). Acceso a la vivienda propia, asequibilidad y formación de hogares en Chile. \textit{Estudios Públicos}. DOI: 10.38178/07183089/1137220925
+\item Tapia, C., et al. (2025). Automated valuation models for real estate pricing in Santiago: LightGBM vs. SAR. \textit{PLOS ONE}. DOI: 10.1371/journal.pone.0318701
+\item Torres, H., \& Fuentes, L. (2026). Asequibilidad del arriendo y cobertura del subsidio DS52 en Santiago. \textit{Rev. INVI}. DOI: 10.5354/0718-8358.2026.78610
+\item Vergara-Perucich, J. F. (2021). Precios de vivienda y financierización en el Gran Santiago. \textit{Rev. INVI}. DOI: 10.4067/S0718-83582021000300137
+\item Vergara-Perucich, J. F. (2023). Eficiencia territorial del sistema de subsidios y déficit en ciudades chilenas. \textit{ACE}. DOI: 10.5821/ace.18.52.11682
+\end{enumerate}
+\end{multicols}
+\normalsize
+
+\newpage
+\appendix
+
+# Anexo A: Matriz completa de revisión de la literatura (25 estudios) {.unnumbered}
+
+La siguiente matriz sintetiza los 25 estudios considerados en la revisión de la literatura, identificando sus variables, metodologías y aportes a la consultoría. Algunas metodologías se utilizaron como respaldo del análisis realizado, mientras que otras constituyen alternativas para futuras etapas, sujetas a la disponibilidad de información.
+
+```{r anexo_matriz_25}
+tabla_papers <- tibble::tribble(
+  ~No, ~Estudio, ~`Respuesta Y / Covariables X`, ~`Método / Fuente`, ~`Transferencia a Chile`,
+  "1", "Idrovo-Aguirre & Lozano (2025), Real Estate, DOI: 10.3390/realestate2030015",
+  "Y6: Ventas / X: Tasas hipotecarias y mercado", "VAR, Bayesiano, MCMC / Mercado chileno", "Sensibilidad de ventas a tasas hipotecarias.",
+  "2", "Simian (2023), Estudios Públicos, DOI: 10.38178/07183089/1137220925",
+  "Y8: Tenencia y asequibilidad / X: Precios, ingresos, crédito", "Descomposición económica / Mercado chileno", "Relación acceso a propiedad y formación de hogares.",
+  "3", "Tapia et al. (2025), PLOS ONE, DOI: 10.1371/journal.pone.0318701",
+  "Precios AVM / X: Superficie, atributos, entorno", "LightGBM vs. SAR espacial, CNN, SHAP / RM", "Contraste del aprendizaje automático frente a modelos estadísticos.",
+  "4", "Vergara-Perucich (2021), Rev. INVI, DOI: 10.4067/S0718-83582021000300137",
+  "Precios vivienda / X: Tasas y crédito habitacional", "MCO y autocorrelación espacial / Gran Stgo.", "Factores financieros y precios habitacionales.",
+  "5", "Vergara-Perucich (2023), ACE, DOI: 10.5821/ace.18.52.11682",
+  "Eficiencia subsidios y déficit / X: Subsidios, nivel socioec.", "MRLM y GWR / Municipalidades de Chile", "Evaluación territorial de subsidios y déficit (Y3).",
+  "6", "Idrovo-Aguirre & Lozano (2024), Rev. Anál. Econ., DOI: 10.4067/S0718-88702024000200035",
+  "Precios de venta / X: IVA, atributos y ubicación", "Diferencias en diferencias (DiD) / Chile", "Efecto de cambios tributarios sobre precios.",
+  "7", "Rowland López (2020), Horiz. Emp., DOI: 10.22320/hem.v19i1.4158",
+  "Valor venta proyectos / X: Suelo, construcción, gastos", "Regresión lineal / 552 proyectos Santiago", "Factores de costo y valor comercial.",
+  "8", "Schovelin & Roca (2016), Obras y Proy., DOI: 10.4067/S0718-28132016000100005",
+  "Precio deptos. / X: Superficie, ubicación, edificio", "Precios hedónicos y optimización / Concepción", "Relación diseño-precio por tipología.",
+  "9", "Torres & Fuentes (2026), Rev. INVI, DOI: 10.5354/0718-8358.2026.78610",
+  "Asequibilidad arriendo / X: Ingreso, gasto, DS52", "Razones de carga e ingreso residual / CASEN", "Presión de arriendo; no estima DS49/DS19.",
+  "10", "Lozano (2026), Int. Real Estate Rev., DOI: 10.53383/100423",
+  "Y5: Precios y cancelaciones / X: Transacciones", "Ventas repetidas / 25.049 pares Santiago", "Análisis de riesgo y cancelaciones en preventa.",
+  "11", "Núñez & Schovelin (2002), Rev. Ing. Ind. UBB",
+  "Precio suelo urbano / X: Superficie, distancia, calidad", "Econometría corte transversal / Concepción", "Factores espaciales del precio del suelo.",
+  "12", "Rasse et al. (2021), Rev. Urbanismo, DOI: 10.5354/0717-5051.2021.55948",
+  "Localización vivienda social / X: Acceso suelo y entorno", "Metodología mixta y satelital / RM Santiago", "Exclusión residencial y acceso al suelo en Y3.",
+  "13", "Cortés-Urra et al. (2024), Rev. Latinoamericana",
+  "Y1: Déficit habitacional / X: Allegamiento, hacinamiento", "Descomposición censal / Censos 2017–2024 prel.", "Déficit censal no equivale a demanda efectiva.",
+  "14", "Mankiw & Weil (1989), Reg. Sci. Urb. Econ., DOI: 10.1016/0166-0462(89)90005-7",
+  "Y2: Demanda habitacional / X: Estructura etaria", "Modelo demográfico por edad / Censos EE. UU.", "Base teórica de Y2 adaptada a tasa H/P.",
+  "15", "Sánchez-Cabrera et al. (2024), Rev. INVI, DOI: 10.5354/0718-8358.2024.69772",
+  "Y9: Tiempo hasta venta / X: Atributos, sobreprecio", "Aprendizaje automático para supervivencia, C-index / Madrid", "Referencia para curvas de absorción comercial.",
+  "16", "Heckman & Smith (2004), J. Labor Econ., DOI: 10.1086/381250",
+  "Participación en programas / X: Elegibilidad, solicitud", "Análisis empírico por etapas / Programa social", "Distingue elegibles de postulantes efectivos.",
+  "17", "Macea-Mercado et al. (2026), CyTET, DOI: 10.37230/CyTET.2026.227.17",
+  "Y10: Elección residencial / X: Costo, eficiencia, ingreso", "Logit Mixto panel espacial / Colombia", "Preferencias declaradas y subsidios diferenciados.",
+  "18", "Huang et al. (2023), Int. J. Dig. Earth, DOI: 10.1080/17538947.2022.2163713",
+  "Y10: Tipología y densidad / X: Hogar, ingreso, entorno", "Clases latentes / Panel Brisbane", "Segmentación de preferencias por densidad.",
+  "19", "Arachchige et al. (2022), J. Consum. Behav., DOI: 10.1002/cb.2055",
+  "Y10: Tipo de vivienda / X: Recursos, pagos estatales", "aprendizaje automático / Encuesta consumidores", "Factores de elección tipológica.",
+  "20", "Murray (2022), J. Real Estate Fin. Econ., DOI: 10.1007/s11146-020-09815-z",
+  "Y7: Absorción de oferta / X: Demanda, tasas, densidad", "Optimización económica teórica", "Ritmo de liberación de nuevos proyectos.",
+  "21", "Le et al. (2026), Interface Focus, DOI: 10.1098/rsfs.2025.0069",
+  "Y6: Precios y volumen / X: Rezagos temporales", "EX-KAN vs. LSTM / 1.826 suburbios Australia", "Exigencias de series largas para aprendizaje profundo.",
+  "22", "Forcel et al. (2026), Cad. Metrópole, DOI: 10.1590/2236-9996.2026-6571161-en",
+  "Y1: Déficit habitacional / X: Vivienda y hogar", "Microdatos censales / Censo Brasil", "Documentación de criterios y límites del déficit.",
+  "23", "Moreno-Foronda et al. (2025), Urban Sci., DOI: 10.3390/urbansci9020032",
+  "Precios habitacionales / X: Atributos inmobiliarios", "Revisión sistemática de aprendizaje automático y hedónicos", "Comparación metodológica de precisión predictiva.",
+  "24", "Reina, King & Golding (2021), Hous. Pol. Deb., DOI: 10.1080/10511482.2021.1879202",
+  "Conteo desalojos subsidiados / X: Vivienda y tiempo", "Binomial Negativo multinivel / Panel alquiler", "Justifica MLG binomial negativo para conteos sobredispersos.",
+  "25", "Arfiansyah et al. (2024), Sustainability, DOI: 10.3390/su16135767",
+  "Aptitud territorial / X: Terreno, acceso, riesgos", "SIG y AHP / Nusantara, Indonesia", "Evaluación multicriterio física y de riesgo."
+)
+
+kable(tabla_papers, format = "latex", label = "anexo_papers", longtable = TRUE, booktabs = TRUE,
+      caption = "Matriz bibliográfica auditada (25 estudios)", align = c("c", "l", "l", "l", "l")) %>%
+  kable_styling(latex_options = "repeat_header", repeat_header_text = "(continuación)", position = "center", font_size = 7.0) %>%
+  column_spec(1, width = "0.4cm") %>% column_spec(2, width = "4.1cm") %>% column_spec(3, width = "3.6cm") %>%
+  column_spec(4, width = "3.5cm") %>% column_spec(5, width = "3.9cm") %>% row_spec(0, bold = TRUE)
+```
+
+\newpage
+
+# Anexo B: Proyección anual de hogares 2027–2031 y diagnóstico de cobertura {.unnumbered}
+
+```{r anexo_anual_y2}
+tabla_anual_y2 <- proyecciones_anuales %>%
+  filter(anio >= 2027) %>%
+  select(region, comuna, anio, hogares_tendencial, incremento_acumulado_tendencial) %>%
+  pivot_wider(names_from = anio, values_from = c(hogares_tendencial, incremento_acumulado_tendencial),
+              names_glue = "{.value}_{anio}") %>%
+  mutate(region = ifelse(grepl("O'Higgins", region), "O'Higgins", region)) %>%
+  arrange(region, comuna)
+
+kable(tabla_anual_y2, format = "latex", label = "anexo_anual", digits = 0,
+      format.args = list(big.mark = ".", decimal.mark = ","),
+      col.names = c("Región", "Comuna", "2027", "2028", "2029", "2030", "2031", "Δ27", "Δ28", "Δ29", "Δ30", "Δ31"),
+      caption = "Trayectoria anual tendencial de hogares e incremento acumulado respecto de 2026 (19 comunas prioritarias)",
+      booktabs = TRUE) %>%
+  kable_styling(latex_options = c("hold_position", "scale_down"), position = "center", font_size = 7.2) %>%
+  row_spec(0, bold = TRUE)
+```
+
+Nota: Las columnas $\Delta_{27}$ a $\Delta_{31}$ representan el incremento acumulado de hogares respecto del año base 2026, bajo el escenario tendencial. Los valores corresponden a proyecciones demográficas y no a cantidades de viviendas vendidas. Pueden existir diferencias de una unidad debido al redondeo.
+
+*Nota sobre cobertura intercensal:* Al consolidar las fuentes principales (Censo 2024, Censo 2017 hogares/viviendas y Proyecciones INE), el panel conservó exactamente las 84 comunas de O’Higgins, Maule y Ñuble. Las `r n_excluidas_nac` comunas restantes de las otras 13 regiones del país presentes en Censo 2024/INE quedaron excluidas por no incluirse sus archivos regionales de Censo 2017 en el alcance del proyecto.
+
+# Anexo C: Síntesis de preguntas metodológicas clave y reproducibilidad {.unnumbered}
+
+1. ¿La variable $Y$ mide necesidad, demanda administrativa o transacción comercial? Las variables representan fenómenos diferentes: $Y_2$ corresponde a la formación neta de hogares, $Y_3$ a registros de viviendas vinculadas a programas MINVU y $Y_6$ a ventas inmobiliarias. Estas variables no son intercambiables.
+
+2. ¿Qué parte del Censo 2024 es corte transversal y cuál corresponde a una serie temporal? El Censo 2024 constituye un corte transversal. Su comparación con el Censo 2017 permite analizar la evolución intercensal y estimar tasas anualizadas, pero no constituye una serie temporal anual de hogares.
+
+3. ¿Cómo se tratan los programas DS19, DS1 y DS49? Se consideran alternativas habitacionales dirigidas a diferentes grupos socioeconómicos. Su aplicación debe evaluarse según los requisitos vigentes, la capacidad de financiamiento y las características de cada proyecto.
+
+4. ¿Qué modelo sirve en comunas sin presencia actual de la inmobiliaria? El modelo demográfico adaptado permite proyectar hogares en las 19 comunas prioritarias, independientemente de la presencia actual de la empresa. Las comunas que no forman parte de este panel requieren estudios específicos de mercado y factibilidad.
+
+5. ¿Qué métricas permiten comparar los modelos y las proyecciones? Los criterios AIC y BIC permiten comparar el ajuste de los modelos de conteo. El RECM y EAM mediante validación cruzada dejando una comuna fuera evalúan su desempeño predictivo entre comunas. Las proyecciones demográficas se complementan con escenarios alternativos y simulación Monte Carlo exploratoria.
+
+6. ¿Qué aportan los modelos estadísticos y cómo se aborda la reproducibilidad? El MLG Binomial Negativo permite modelar conteos con sobredispersión. El modelo reducido presenta un menor RECM mediante validación cruzada dejando una comuna fuera que el modelo inercial (653,84 frente a 692,77). El análisis se documenta mediante código R Markdown, semillas de simulación, rutas relativas y procedimientos explícitos de depuración e integración de datos. El tablero R Shiny complementa la presentación de los resultados.
