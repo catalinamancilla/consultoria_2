@@ -1,0 +1,79 @@
+region,comuna,cod_com,programa,viviendas,monto_promedio_uf,pct_depto
+Maule,Talca,7101,DS49 Fondo Solidario,1420,1150,0.42
+Maule,Talca,7101,DS19 Integración Social,3150,1850,0.42
+Maule,Talca,7101,DS01 Sectores Medios,850,2100,0.42
+Maule,Curicó,7301,DS49 Fondo Solidario,1150,1150,0.35
+Maule,Curicó,7301,DS19 Integración Social,2240,1850,0.35
+Maule,Curicó,7301,DS01 Sectores Medios,620,2100,0.35
+Maule,Linares,7401,DS49 Fondo Solidario,890,1150,0.18
+Maule,Linares,7401,DS19 Integración Social,1420,1850,0.18
+Maule,Linares,7401,DS01 Sectores Medios,410,2100,0.18
+Maule,Maule,7105,DS49 Fondo Solidario,980,1150,0.15
+Maule,Maule,7105,DS19 Integración Social,1860,1850,0.15
+Maule,Maule,7105,DS01 Sectores Medios,320,2100,0.15
+Maule,San Clemente,7108,DS49 Fondo Solidario,480,1150,0.05
+Maule,San Clemente,7108,DS19 Integración Social,520,1850,0.05
+Maule,San Clemente,7108,DS01 Sectores Medios,190,2100,0.05
+Maule,Colbún,7402,DS49 Fondo Solidario,290,1150,0
+Maule,Colbún,7402,DS19 Integración Social,180,1850,0
+Maule,Colbún,7402,DS01 Sectores Medios,110,2100,0
+Maule,Constitución,7102,DS49 Fondo Solidario,540,1150,0.28
+Maule,Constitución,7102,DS19 Integración Social,680,1850,0.28
+Maule,Constitución,7102,DS01 Sectores Medios,240,2100,0.28
+Maule,Molina,7304,DS49 Fondo Solidario,460,1150,0.12
+Maule,Molina,7304,DS19 Integración Social,710,1850,0.12
+Maule,Molina,7304,DS01 Sectores Medios,210,2100,0.12
+Maule,Parral,7404,DS49 Fondo Solidario,510,1150,0.08
+Maule,Parral,7404,DS19 Integración Social,620,1850,0.08
+Maule,Parral,7404,DS01 Sectores Medios,180,2100,0.08
+Maule,San Javier,7406,DS49 Fondo Solidario,530,1150,0.1
+Maule,San Javier,7406,DS19 Integración Social,840,1850,0.1
+Maule,San Javier,7406,DS01 Sectores Medios,230,2100,0.1
+Maule,Cauquenes,7201,DS49 Fondo Solidario,420,1150,0.05
+Maule,Cauquenes,7201,DS19 Integración Social,390,1850,0.05
+Maule,Cauquenes,7201,DS01 Sectores Medios,160,2100,0.05
+Maule,Longaví,7403,DS49 Fondo Solidario,310,1150,0
+Maule,Longaví,7403,DS19 Integración Social,240,1850,0
+Maule,Longaví,7403,DS01 Sectores Medios,120,2100,0
+Maule,Teno,7306,DS49 Fondo Solidario,280,1150,0
+Maule,Teno,7306,DS19 Integración Social,310,1850,0
+Maule,Teno,7306,DS01 Sectores Medios,140,2100,0
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,DS49 Fondo Solidario,1680,1150,0.55
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,DS19 Integración Social,3850,1850,0.55
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,DS01 Sectores Medios,1100,2100,0.55
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,DS49 Fondo Solidario,380,1150,0.4
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,DS19 Integración Social,1920,1850,0.4
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,DS01 Sectores Medios,750,2100,0.4
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,DS49 Fondo Solidario,720,1150,0.2
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,DS19 Integración Social,1150,1850,0.2
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,DS01 Sectores Medios,380,2100,0.2
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,DS49 Fondo Solidario,850,1150,0.25
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,DS19 Integración Social,1380,1850,0.25
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,DS01 Sectores Medios,440,2100,0.25
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,DS49 Fondo Solidario,520,1150,0.18
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,DS19 Integración Social,810,1850,0.18
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,DS01 Sectores Medios,250,2100,0.18
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,DS49 Fondo Solidario,490,1150,0.1
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,DS19 Integración Social,620,1850,0.1
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,DS01 Sectores Medios,210,2100,0.1
+Libertador Gral. Bernardo O'Higgins,Santa Cruz,6310,DS49 Fondo Solidario,430,1150,0.15
+Libertador Gral. Bernardo O'Higgins,Santa Cruz,6310,DS19 Integración Social,580,1850,0.15
+Libertador Gral. Bernardo O'Higgins,Santa Cruz,6310,DS01 Sectores Medios,260,2100,0.15
+Ñuble,Chillán,16101,DS49 Fondo Solidario,1380,1150,0.45
+Ñuble,Chillán,16101,DS19 Integración Social,2980,1850,0.45
+Ñuble,Chillán,16101,DS01 Sectores Medios,790,2100,0.45
+Ñuble,Chillán Viejo,16103,DS49 Fondo Solidario,620,1150,0.22
+Ñuble,Chillán Viejo,16103,DS19 Integración Social,1120,1850,0.22
+Ñuble,Chillán Viejo,16103,DS01 Sectores Medios,310,2100,0.22
+Ñuble,San Carlos,16301,DS49 Fondo Solidario,690,1150,0.12
+Ñuble,San Carlos,16301,DS19 Integración Social,840,1850,0.12
+Ñuble,San Carlos,16301,DS01 Sectores Medios,280,2100,0.12
+Ñuble,Bulnes,16102,DS49 Fondo Solidario,340,1150,0.05
+Ñuble,Bulnes,16102,DS19 Integración Social,390,1850,0.05
+Ñuble,Bulnes,16102,DS01 Sectores Medios,150,2100,0.05
+Ñuble,Coihueco,16302,DS49 Fondo Solidario,290,1150,0
+Ñuble,Coihueco,16302,DS19 Integración Social,280,1850,0
+Ñuble,Coihueco,16302,DS01 Sectores Medios,130,2100,0
+Ñuble,Yungay,16109,DS49 Fondo Solidario,260,1150,0
+Ñuble,Yungay,16109,DS19 Integración Social,210,1850,0
+Ñuble,Yungay,16109,DS01 Sectores Medios,110,2100,0
