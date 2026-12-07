@@ -1,0 +1,1331 @@
+region,comuna,cod_com,tipo_vivienda,superficie_m2,personas_hogar,m2_por_persona,tramo_superficie
+Maule,Talca,7101,Departamento,60.8,2,30.4,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,47.2,1,47.2,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,57.6,3,19.2,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,50.4,2,25.2,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,132.2,3,44.07,Grande: 90 m² o más
+Maule,Talca,7101,Casa,127,4,31.75,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,45.6,1,45.6,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,73,2,36.5,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,48.9,1,48.9,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,79.5,4,19.88,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,104.6,3,34.87,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,65.9,2,32.95,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,53.6,3,17.87,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,132.1,5,26.42,Grande: 90 m² o más
+Maule,Talca,7101,Casa,98.9,5,19.78,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,61.6,3,20.53,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,56.5,2,28.25,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,71.6,4,17.9,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,63.8,2,31.9,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,125.7,3,41.9,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,92,4,23,Grande: 90 m² o más
+Maule,Talca,7101,Casa,80.8,2,40.4,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,90.5,4,22.62,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,56.7,2,28.35,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,63.6,3,21.2,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,74.9,3,24.97,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,122.9,3,40.97,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,49.5,1,49.5,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,72.4,5,14.48,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,39.3,1,39.3,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,46,1,46,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,61.6,4,15.4,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,105.9,5,21.18,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,83.8,4,20.95,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,133.3,4,33.33,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,40.2,1,40.2,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,66.9,3,22.3,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,68.5,3,22.83,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,90.7,4,22.68,Grande: 90 m² o más
+Maule,Talca,7101,Casa,52.7,3,17.57,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,75.7,3,25.23,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,75.4,4,18.85,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,64.2,4,16.05,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,80.4,4,20.1,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,74.9,3,24.97,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,36.9,2,18.45,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,45.5,2,22.75,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,68.7,5,13.74,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,37.3,2,18.65,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,85.9,2,42.95,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,82,4,20.5,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,84.8,3,28.27,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,71.3,4,17.82,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,61.8,3,20.6,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,87.5,3,29.17,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,62.3,3,20.77,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,53.6,4,13.4,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,104.2,4,26.05,Grande: 90 m² o más
+Maule,Talca,7101,Casa,62.5,2,31.25,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,96.5,4,24.12,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,42.6,1,42.6,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,69.7,4,17.42,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,56,3,18.67,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,63,5,12.6,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,36.6,1,36.6,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,49.6,2,24.8,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,57.9,3,19.3,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,55.7,3,18.57,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,50.9,1,50.9,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,54.7,4,13.68,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,46,3,15.33,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,78.9,4,19.73,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,104.3,3,34.77,Grande: 90 m² o más
+Maule,Talca,7101,Casa,71.5,3,23.83,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,50.3,3,16.77,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,71.1,3,23.7,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,56.9,3,18.97,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,93.3,4,23.32,Grande: 90 m² o más
+Maule,Talca,7101,Casa,111.4,3,37.13,Grande: 90 m² o más
+Maule,Talca,7101,Casa,52,2,26,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,119.4,4,29.85,Grande: 90 m² o más
+Maule,Talca,7101,Casa,53.7,2,26.85,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,131.6,4,32.9,Grande: 90 m² o más
+Maule,Talca,7101,Casa,62.5,3,20.83,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,36.8,2,18.4,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,48.4,3,16.13,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,83.2,4,20.8,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,70.2,3,23.4,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,126.8,4,31.7,Grande: 90 m² o más
+Maule,Talca,7101,Casa,48,3,16,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,84.5,3,28.17,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,80.2,4,20.05,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,56.9,2,28.45,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,53.4,2,26.7,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,42.1,2,21.05,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,71.6,3,23.87,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,70.8,3,23.6,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,100.8,3,33.6,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,55.9,3,18.63,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,51.1,3,17.03,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,73.5,5,14.7,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,52.5,3,17.5,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,69.5,4,17.38,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,113.2,5,22.64,Grande: 90 m² o más
+Maule,Talca,7101,Departamento,54.6,4,13.65,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,60.9,3,20.3,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,62.2,2,31.1,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,81,5,16.2,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,73,3,24.33,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,54,3,18,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,71.1,4,17.77,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,41.9,1,41.9,Pequeña: menos de 60 m²
+Maule,Talca,7101,Departamento,65.8,4,16.45,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,50.7,3,16.9,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,46.9,3,15.63,Pequeña: menos de 60 m²
+Maule,Talca,7101,Casa,104.4,4,26.1,Grande: 90 m² o más
+Maule,Talca,7101,Casa,84.1,3,28.03,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,85.5,5,17.1,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Casa,73,4,18.25,Mediana: 60 a menos de 90 m²
+Maule,Talca,7101,Departamento,76.8,3,25.6,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,67.9,2,33.95,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,74.4,4,18.6,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,37.8,1,37.8,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,111.5,5,22.3,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,41,2,20.5,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,47.3,3,15.77,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,40.5,1,40.5,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,100.1,3,33.37,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,79.5,3,26.5,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,80.2,4,20.05,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,57.6,3,19.2,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,75.8,2,37.9,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,62.9,4,15.72,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,104.1,4,26.02,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,127.4,5,25.48,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,112.5,4,28.12,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,93.3,4,23.32,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,56.5,2,28.25,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,111.6,4,27.9,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,73.2,3,24.4,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,56.8,3,18.93,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,48.6,4,12.15,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,109.1,3,36.37,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,61.9,2,30.95,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,71,3,23.67,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,57.2,3,19.07,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,70.5,4,17.62,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,55,4,13.75,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,68.7,3,22.9,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,80.4,4,20.1,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,95.5,3,31.83,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,35.8,2,17.9,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,132.5,6,22.08,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,81.4,4,20.35,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,80.1,2,40.05,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,98.6,4,24.65,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,76,2,38,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,50.6,2,25.3,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,54.7,3,18.23,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,61.6,4,15.4,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,64.9,3,21.63,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,59,4,14.75,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,61.4,3,20.47,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,108.2,6,18.03,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,57,3,19,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,40.8,2,20.4,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,128.7,6,21.45,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,44.1,3,14.7,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,50.9,3,16.97,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,57.1,3,19.03,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,54.7,3,18.23,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,63.7,3,21.23,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,37.5,3,12.5,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,57.9,2,28.95,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,60.3,4,15.07,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,131.3,5,26.26,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,75,3,25,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,70.6,3,23.53,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,90.5,6,15.08,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,55,4,13.75,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,46.2,1,46.2,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,66.1,3,22.03,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,77.7,3,25.9,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,84.2,3,28.07,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,91,5,18.2,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,60.6,3,20.2,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,37.4,3,12.47,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,48.3,2,24.15,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,97.2,5,19.44,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,67.9,4,16.98,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,70.5,2,35.25,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,123.5,5,24.7,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,74.8,4,18.7,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,100.9,5,20.18,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,61.3,3,20.43,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,48.7,3,16.23,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,54.1,3,18.03,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,60.4,3,20.13,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,45.3,1,45.3,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,50.9,1,50.9,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,48.7,1,48.7,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,114.3,4,28.58,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,69.9,2,34.95,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,74.6,2,37.3,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,72.2,4,18.05,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,75.7,5,15.14,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,70.8,4,17.7,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,103.4,4,25.85,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,83.9,3,27.97,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,62.2,3,20.73,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,56.4,3,18.8,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,50.8,2,25.4,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,62.1,4,15.53,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,131.1,3,43.7,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,125.7,6,20.95,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,65.4,3,21.8,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,55.7,3,18.57,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,77.5,3,25.83,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,85.6,3,28.53,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,79.8,4,19.95,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,61,3,20.33,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,63.8,4,15.95,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,57.6,2,28.8,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,70.5,3,23.5,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,56.9,4,14.22,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,58,2,29,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,55.5,2,27.75,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,94.6,4,23.65,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,128.6,4,32.15,Grande: 90 m² o más
+Maule,Curicó,7301,Departamento,56,3,18.67,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,86.6,5,17.32,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,90,4,22.5,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,69.3,3,23.1,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Departamento,43.4,2,21.7,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Departamento,59.6,2,29.8,Pequeña: menos de 60 m²
+Maule,Curicó,7301,Casa,60.2,2,30.1,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,93.2,4,23.3,Grande: 90 m² o más
+Maule,Curicó,7301,Casa,68.7,2,34.35,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,77.3,4,19.32,Mediana: 60 a menos de 90 m²
+Maule,Curicó,7301,Casa,53.8,2,26.9,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,75.8,3,25.27,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,64.7,2,32.35,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,67.5,2,33.75,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,84.3,3,28.1,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,68.7,3,22.9,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Departamento,61.8,3,20.6,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,56.9,4,14.22,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,61.2,3,20.4,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,75.2,5,15.04,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,111.8,4,27.95,Grande: 90 m² o más
+Maule,Linares,7401,Casa,50.2,3,16.73,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,122.7,4,30.68,Grande: 90 m² o más
+Maule,Linares,7401,Casa,127.9,6,21.32,Grande: 90 m² o más
+Maule,Linares,7401,Casa,83,3,27.67,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,79.3,3,26.43,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,53.7,2,26.85,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,68,3,22.67,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,47.6,3,15.87,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,79.5,2,39.75,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,71,4,17.75,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,91.9,5,18.38,Grande: 90 m² o más
+Maule,Linares,7401,Casa,48.9,2,24.45,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,46.5,3,15.5,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,71.5,5,14.3,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,80.3,2,40.15,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,86.5,4,21.62,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Departamento,35.8,3,11.93,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,81.8,4,20.45,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,74.1,4,18.52,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Departamento,70.4,2,35.2,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,78.8,4,19.7,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,72.3,4,18.08,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,50.7,4,12.68,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,53.4,3,17.8,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,54.9,3,18.3,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,82.9,2,41.45,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,85.4,2,42.7,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,52.4,3,17.47,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,55.5,2,27.75,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,46.7,2,23.35,Pequeña: menos de 60 m²
+Maule,Linares,7401,Casa,80.7,2,40.35,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,73.2,4,18.3,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,61.5,3,20.5,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,101.3,6,16.88,Grande: 90 m² o más
+Maule,Linares,7401,Casa,79.6,3,26.53,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,60.7,3,20.23,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,63,2,31.5,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,87.2,2,43.6,Mediana: 60 a menos de 90 m²
+Maule,Linares,7401,Casa,132,5,26.4,Grande: 90 m² o más
+Maule,Linares,7401,Casa,127.4,4,31.85,Grande: 90 m² o más
+Maule,Maule,7105,Casa,57.8,3,19.27,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,82.6,4,20.65,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,71.3,3,23.77,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,46.4,2,23.2,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,104.1,6,17.35,Grande: 90 m² o más
+Maule,Maule,7105,Casa,53.3,3,17.77,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,52.9,4,13.22,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,67.2,2,33.6,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,52.3,2,26.15,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,76.3,3,25.43,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,50.8,4,12.7,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,49.2,4,12.3,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,125.9,4,31.48,Grande: 90 m² o más
+Maule,Maule,7105,Casa,54.8,4,13.7,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,61.6,4,15.4,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,78,3,26,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,85.9,4,21.48,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Departamento,47.2,1,47.2,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,76,2,38,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Departamento,50.6,1,50.6,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,80,3,26.67,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,79.5,4,19.88,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,80.5,3,26.83,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,82.1,3,27.37,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,67.3,3,22.43,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,123.6,5,24.72,Grande: 90 m² o más
+Maule,Maule,7105,Casa,74.8,3,24.93,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,60,2,30,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,47.6,2,23.8,Pequeña: menos de 60 m²
+Maule,Maule,7105,Departamento,65.9,3,21.97,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,57.8,2,28.9,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,63.8,2,31.9,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,129.3,6,21.55,Grande: 90 m² o más
+Maule,Maule,7105,Casa,61.9,2,30.95,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Departamento,59.2,3,19.73,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,62.8,4,15.7,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,52.2,3,17.4,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,85.1,5,17.02,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,124.5,3,41.5,Grande: 90 m² o más
+Maule,Maule,7105,Casa,57.3,3,19.1,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,99.9,3,33.3,Grande: 90 m² o más
+Maule,Maule,7105,Casa,53,2,26.5,Pequeña: menos de 60 m²
+Maule,Maule,7105,Casa,66.8,4,16.7,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,124.4,4,31.1,Grande: 90 m² o más
+Maule,Maule,7105,Casa,115.1,5,23.02,Grande: 90 m² o más
+Maule,Maule,7105,Departamento,75.5,4,18.88,Mediana: 60 a menos de 90 m²
+Maule,Maule,7105,Casa,114.6,4,28.65,Grande: 90 m² o más
+Maule,Maule,7105,Casa,94.7,4,23.68,Grande: 90 m² o más
+Maule,Maule,7105,Casa,92,4,23,Grande: 90 m² o más
+Maule,Maule,7105,Casa,76.7,3,25.57,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,69.8,3,23.27,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,63.7,4,15.93,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,92.4,4,23.1,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,50.8,2,25.4,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Departamento,90.1,4,22.52,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,49.5,3,16.5,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,56.4,3,18.8,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,57,4,14.25,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Departamento,65.8,3,21.93,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,47.5,3,15.83,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,100.9,6,16.82,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,106.2,5,21.24,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,129.6,5,25.92,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,57.1,2,28.55,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,107.6,4,26.9,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,48.9,3,16.3,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,66.6,4,16.65,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,112.4,4,28.1,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,118.2,4,29.55,Grande: 90 m² o más
+Maule,San Clemente,7108,Departamento,59.7,3,19.9,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,48.7,2,24.35,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,49.1,2,24.55,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,50,2,25,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,48.2,4,12.05,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,52.2,3,17.4,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,91.7,6,15.28,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,76.1,2,38.05,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,68.3,3,22.77,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,78.4,4,19.6,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,104.4,4,26.1,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,86.7,3,28.9,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Departamento,81.1,3,27.03,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,102.8,4,25.7,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,77.2,3,25.73,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,95.2,6,15.87,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,75.8,3,25.27,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,132.9,3,44.3,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,73.8,4,18.45,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,68.3,4,17.08,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,124.7,3,41.57,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,85,3,28.33,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,98.7,6,16.45,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,64.8,4,16.2,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,132.3,3,44.1,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,67.8,3,22.6,Mediana: 60 a menos de 90 m²
+Maule,San Clemente,7108,Casa,47.8,2,23.9,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,54.1,3,18.03,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,52.9,2,26.45,Pequeña: menos de 60 m²
+Maule,San Clemente,7108,Casa,123.3,4,30.82,Grande: 90 m² o más
+Maule,San Clemente,7108,Casa,72.8,4,18.2,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,70.9,3,23.63,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Departamento,89.4,3,29.8,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,54,2,27,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,47.6,4,11.9,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,47.1,4,11.78,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,53.1,3,17.7,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,69,3,23,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Departamento,62,3,20.67,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,55.5,3,18.5,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,88,5,17.6,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,80.3,3,26.77,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Departamento,60.6,3,20.2,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,85.6,3,28.53,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,81.6,3,27.2,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,88,3,29.33,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,114.2,4,28.55,Grande: 90 m² o más
+Maule,Colbún,7402,Casa,87.7,4,21.92,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,55,2,27.5,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Departamento,35.9,2,17.95,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,60.6,4,15.15,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,65,4,16.25,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,70.1,3,23.37,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,46,3,15.33,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,55.2,4,13.8,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,63.3,3,21.1,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,70.2,3,23.4,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,123.6,4,30.9,Grande: 90 m² o más
+Maule,Colbún,7402,Casa,66.2,2,33.1,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,83.5,2,41.75,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,81.4,3,27.13,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,62.8,2,31.4,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,71.2,4,17.8,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,62.3,4,15.57,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,50.5,4,12.62,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,56.4,3,18.8,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,84.7,3,28.23,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,82.9,4,20.73,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,119,4,29.75,Grande: 90 m² o más
+Maule,Colbún,7402,Casa,111.9,5,22.38,Grande: 90 m² o más
+Maule,Colbún,7402,Casa,51.9,3,17.3,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,76.8,5,15.36,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,82.9,3,27.63,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,83.7,5,16.74,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,75.6,3,25.2,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,65.3,4,16.32,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,72.3,4,18.08,Mediana: 60 a menos de 90 m²
+Maule,Colbún,7402,Casa,101.5,4,25.38,Grande: 90 m² o más
+Maule,Colbún,7402,Departamento,38.5,2,19.25,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,48.5,4,12.12,Pequeña: menos de 60 m²
+Maule,Colbún,7402,Casa,65.3,4,16.32,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,70.2,4,17.55,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,114.5,5,22.9,Grande: 90 m² o más
+Maule,Constitución,7102,Departamento,36.1,1,36.1,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,53,4,13.25,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,40.7,3,13.57,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,66.3,3,22.1,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,55.9,3,18.63,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,51.4,3,17.13,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,120.8,5,24.16,Grande: 90 m² o más
+Maule,Constitución,7102,Departamento,39.1,3,13.03,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,88.4,4,22.1,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,46.6,2,23.3,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,124.8,3,41.6,Grande: 90 m² o más
+Maule,Constitución,7102,Departamento,49.1,1,49.1,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,87.5,3,29.17,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,47.1,4,11.78,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,53.6,2,26.8,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,55.8,2,27.9,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,48.3,1,48.3,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,115.7,3,38.57,Grande: 90 m² o más
+Maule,Constitución,7102,Casa,79,4,19.75,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,127.5,4,31.88,Grande: 90 m² o más
+Maule,Constitución,7102,Departamento,56.2,3,18.73,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,61.8,2,30.9,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,62.5,2,31.25,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,112.6,4,28.15,Grande: 90 m² o más
+Maule,Constitución,7102,Departamento,69.1,2,34.55,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,46.2,3,15.4,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,69.3,2,34.65,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,70.3,3,23.43,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,56.1,4,14.03,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,37.1,3,12.37,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,63.6,3,21.2,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Departamento,88.4,4,22.1,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,50.5,4,12.62,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,85.3,5,17.06,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Departamento,84.7,5,16.94,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,52.8,3,17.6,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,69.8,3,23.27,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,53.9,3,17.97,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,76.4,5,15.28,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,91.2,5,18.24,Grande: 90 m² o más
+Maule,Constitución,7102,Casa,77.4,5,15.48,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Departamento,37.4,1,37.4,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,63.2,2,31.6,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,86.8,3,28.93,Mediana: 60 a menos de 90 m²
+Maule,Constitución,7102,Casa,51.9,2,25.95,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Casa,124.4,3,41.47,Grande: 90 m² o más
+Maule,Constitución,7102,Departamento,39.2,1,39.2,Pequeña: menos de 60 m²
+Maule,Constitución,7102,Departamento,35,1,35,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,63.5,4,15.88,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,90.1,3,30.03,Grande: 90 m² o más
+Maule,Molina,7304,Casa,78.7,2,39.35,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,50.6,2,25.3,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,63.7,2,31.85,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,103.2,5,20.64,Grande: 90 m² o más
+Maule,Molina,7304,Casa,128.2,4,32.05,Grande: 90 m² o más
+Maule,Molina,7304,Casa,63.1,3,21.03,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,61.7,4,15.43,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,71.7,3,23.9,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Departamento,73.2,4,18.3,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,56.9,4,14.22,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,47.9,3,15.97,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,78.2,4,19.55,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Departamento,68.2,2,34.1,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,96.3,3,32.1,Grande: 90 m² o más
+Maule,Molina,7304,Casa,76.2,4,19.05,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,75,4,18.75,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,127.9,5,25.58,Grande: 90 m² o más
+Maule,Molina,7304,Casa,68.4,2,34.2,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,79.5,5,15.9,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,112.2,5,22.44,Grande: 90 m² o más
+Maule,Molina,7304,Casa,86.8,3,28.93,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,96.1,4,24.02,Grande: 90 m² o más
+Maule,Molina,7304,Casa,78.5,3,26.17,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,60.1,3,20.03,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,91.3,3,30.43,Grande: 90 m² o más
+Maule,Molina,7304,Casa,108,4,27,Grande: 90 m² o más
+Maule,Molina,7304,Casa,81.4,3,27.13,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,78.3,4,19.58,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,109.5,3,36.5,Grande: 90 m² o más
+Maule,Molina,7304,Departamento,43.5,1,43.5,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,128,3,42.67,Grande: 90 m² o más
+Maule,Molina,7304,Casa,122,6,20.33,Grande: 90 m² o más
+Maule,Molina,7304,Departamento,51.9,3,17.3,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,47.7,3,15.9,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,51.8,3,17.27,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,73.3,5,14.66,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,131.2,4,32.8,Grande: 90 m² o más
+Maule,Molina,7304,Departamento,53.1,2,26.55,Pequeña: menos de 60 m²
+Maule,Molina,7304,Departamento,55.6,2,27.8,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,46.5,2,23.25,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,130.3,4,32.58,Grande: 90 m² o más
+Maule,Molina,7304,Departamento,70.6,2,35.3,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,103.6,4,25.9,Grande: 90 m² o más
+Maule,Molina,7304,Casa,52.8,4,13.2,Pequeña: menos de 60 m²
+Maule,Molina,7304,Casa,99,3,33,Grande: 90 m² o más
+Maule,Molina,7304,Casa,109.7,4,27.42,Grande: 90 m² o más
+Maule,Molina,7304,Casa,79.8,3,26.6,Mediana: 60 a menos de 90 m²
+Maule,Molina,7304,Casa,65.5,5,13.1,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,106,5,21.2,Grande: 90 m² o más
+Maule,Parral,7404,Departamento,38.3,1,38.3,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,47.4,4,11.85,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,100.5,5,20.1,Grande: 90 m² o más
+Maule,Parral,7404,Casa,47.2,2,23.6,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,83.9,3,27.97,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,111.8,4,27.95,Grande: 90 m² o más
+Maule,Parral,7404,Casa,55.5,2,27.75,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,86.7,2,43.35,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,132.9,6,22.15,Grande: 90 m² o más
+Maule,Parral,7404,Casa,61.9,5,12.38,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,85.5,3,28.5,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,61.1,3,20.37,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,101.1,4,25.27,Grande: 90 m² o más
+Maule,Parral,7404,Casa,82.8,2,41.4,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,98.3,3,32.77,Grande: 90 m² o más
+Maule,Parral,7404,Casa,75.7,3,25.23,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,51.5,2,25.75,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,120.8,6,20.13,Grande: 90 m² o más
+Maule,Parral,7404,Casa,69.1,2,34.55,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,71,2,35.5,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Departamento,65.3,2,32.65,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,116.7,3,38.9,Grande: 90 m² o más
+Maule,Parral,7404,Casa,46.9,2,23.45,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,54.5,2,27.25,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,56,4,14,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,76.1,3,25.37,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,68.8,3,22.93,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,83.3,5,16.66,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Departamento,59.5,2,29.75,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,83.7,2,41.85,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,80.5,4,20.12,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Departamento,51.3,3,17.1,Pequeña: menos de 60 m²
+Maule,Parral,7404,Departamento,85.5,5,17.1,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,57.6,2,28.8,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,62,3,20.67,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,87.7,2,43.85,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,47.9,4,11.97,Pequeña: menos de 60 m²
+Maule,Parral,7404,Departamento,50.2,3,16.73,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,53.6,4,13.4,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,67,3,22.33,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,65.9,3,21.97,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,68.2,2,34.1,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,79.2,5,15.84,Mediana: 60 a menos de 90 m²
+Maule,Parral,7404,Casa,98.5,5,19.7,Grande: 90 m² o más
+Maule,Parral,7404,Casa,107.4,6,17.9,Grande: 90 m² o más
+Maule,Parral,7404,Casa,91.7,5,18.34,Grande: 90 m² o más
+Maule,Parral,7404,Casa,54.1,3,18.03,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,57.1,3,19.03,Pequeña: menos de 60 m²
+Maule,Parral,7404,Casa,57.2,2,28.6,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,52.7,3,17.57,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,86.8,2,43.4,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,127.6,4,31.9,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,63.7,4,15.93,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,55.3,2,27.65,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,84.1,5,16.82,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,65,3,21.67,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,57.9,2,28.95,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,67.9,4,16.98,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Departamento,87.3,3,29.1,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,133,3,44.33,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,71,3,23.67,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,51,3,17,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,65.9,4,16.48,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,72,4,18,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,78.4,2,39.2,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,115,4,28.75,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,112.6,5,22.52,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,108.4,6,18.07,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,72.7,2,36.35,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,55.3,3,18.43,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,51.8,3,17.27,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,97.2,4,24.3,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,55.2,4,13.8,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,69,4,17.25,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Departamento,58.6,2,29.3,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,63.1,2,31.55,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,128.4,6,21.4,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,46.2,3,15.4,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,74.4,2,37.2,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Departamento,70.7,3,23.57,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,86.9,4,21.73,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,77.7,3,25.9,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,52.2,4,13.05,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,50.6,3,16.87,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,71.2,4,17.8,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,99.3,6,16.55,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,67.5,3,22.5,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,53.3,3,17.77,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,96.8,5,19.36,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,61.7,3,20.57,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,112.1,5,22.42,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,87.4,2,43.7,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,76.1,3,25.37,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,77.6,3,25.87,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Departamento,54.9,4,13.72,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,85.1,4,21.27,Mediana: 60 a menos de 90 m²
+Maule,San Javier,7406,Casa,113,4,28.25,Grande: 90 m² o más
+Maule,San Javier,7406,Casa,52.9,2,26.45,Pequeña: menos de 60 m²
+Maule,San Javier,7406,Casa,125.4,3,41.8,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,129.2,3,43.07,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,92.8,3,30.93,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,63.3,2,31.65,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,50.2,3,16.73,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,72.3,3,24.1,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,68.1,3,22.7,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,87.6,3,29.2,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,42.5,1,42.5,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,55.3,3,18.43,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,79.1,2,39.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,109.7,4,27.42,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,73.3,5,14.66,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,61.6,2,30.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,54.2,3,18.07,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,57.3,4,14.32,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,65.6,4,16.4,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,68.9,3,22.97,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,51.3,4,12.82,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,84.7,4,21.18,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,91.4,5,18.28,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,37.4,2,18.7,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,35.9,2,17.95,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,96.8,5,19.36,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,50.9,3,16.97,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,78.2,4,19.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,118.6,4,29.65,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,61.2,2,30.6,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,43.3,1,43.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,66.1,2,33.05,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,49.3,3,16.43,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,68.2,3,22.73,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,57.6,2,28.8,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,77.3,3,25.77,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,118,5,23.6,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,55.4,2,27.7,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,112.5,4,28.12,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,95.4,4,23.85,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,97.6,5,19.52,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,40.7,2,20.35,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,53.8,3,17.93,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,55.9,3,18.63,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,51.8,3,17.27,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,64,3,21.33,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,84.2,4,21.05,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,69.8,3,23.27,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,87.9,5,17.58,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,69.6,3,23.2,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,111.8,5,22.36,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,128.7,4,32.17,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,60.5,3,20.17,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,51.1,3,17.03,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,76.8,4,19.2,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,49.2,2,24.6,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,46.7,1,46.7,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,126.1,4,31.52,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,83.5,4,20.88,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,85.9,4,21.48,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,106.4,3,35.47,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,68,3,22.67,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,50.7,4,12.68,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,62.6,3,20.87,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,54.4,4,13.6,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,43.1,2,21.55,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,54.2,2,27.1,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,42.1,2,21.05,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,84.7,2,42.35,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,62.8,2,31.4,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,81.9,3,27.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,46.3,3,15.43,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,87.8,3,29.27,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,63.3,4,15.82,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,75.3,2,37.65,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,75,2,37.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,44.3,1,44.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,65.2,4,16.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,81.5,4,20.38,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,43.3,1,43.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,37.5,2,18.75,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,86.3,3,28.77,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,88.5,4,22.12,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,79.8,3,26.6,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,74.3,3,24.77,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,69,3,23,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,70.6,4,17.65,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,55.6,3,18.53,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,68.4,3,22.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,67.9,2,33.95,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,41.4,1,41.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,73.2,3,24.4,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,84,3,28,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,52.7,3,17.57,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,74.2,4,18.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,76,5,15.2,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,66.7,2,33.35,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,56.8,3,18.93,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,35.2,1,35.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,72.6,2,36.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,48.2,4,12.05,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,57.2,4,14.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,37.8,3,12.6,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,42.5,2,21.25,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,55.7,2,27.85,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,50.9,4,12.72,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,92.6,4,23.15,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,110.5,5,22.1,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,48,4,12,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,67.6,3,22.53,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,51.4,2,25.7,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,79.4,2,39.7,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,48.6,3,16.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,124.2,3,41.4,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,47.4,3,15.8,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,47.3,3,15.77,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,76.5,4,19.12,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,49.1,2,24.55,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,83,2,41.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,56.4,2,28.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,129,5,25.8,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Casa,84.3,2,42.15,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rancagua,6101,Departamento,36.3,1,36.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,86.5,3,28.83,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,49.3,2,24.65,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,55.2,3,18.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,125.2,4,31.3,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,38.3,1,38.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,40.9,2,20.45,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,68,3,22.67,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,66.2,4,16.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,51.2,1,51.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,122.6,4,30.65,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,51.4,3,17.13,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,112.2,4,28.05,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,78.3,3,26.1,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,56.7,4,14.18,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,62.7,5,12.54,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,73.2,4,18.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,53.6,3,17.87,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,37.4,1,37.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,48.8,3,16.27,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,106.8,5,21.36,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,52.9,3,17.63,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,68.6,2,34.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,79.9,4,19.98,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,66.2,4,16.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,63.6,2,31.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,57.4,3,19.13,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,57,3,19,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,64,4,16,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,70.7,2,35.35,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,81.3,3,27.1,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,50.6,2,25.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,40.4,2,20.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,59.3,2,29.65,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,70.9,3,23.63,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,77.2,3,25.73,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,87.9,3,29.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,70.1,2,35.05,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,87.3,3,29.1,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,47.9,3,15.97,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,66.4,4,16.6,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,46.6,2,23.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,58.4,3,19.47,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,56.9,4,14.22,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,47.9,3,15.97,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,55.9,2,27.95,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,81.2,3,27.07,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,127.3,5,25.46,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,120.1,4,30.02,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Casa,79.3,3,26.43,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Machalí,6108,Departamento,67.5,3,22.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,108,6,18,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,62.4,2,31.2,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,71.4,4,17.85,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,74.9,3,24.97,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,84.2,3,28.07,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,69.5,3,23.17,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,92.8,4,23.2,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,79.2,4,19.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,118.9,4,29.73,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,111.7,3,37.23,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,51.9,4,12.97,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,132.3,6,22.05,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,126,4,31.5,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,54.6,4,13.65,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,103.9,6,17.32,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,91.2,4,22.8,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,76.3,5,15.26,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,60.5,2,30.25,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,79.7,4,19.92,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,51,4,12.75,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,65.6,4,16.4,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,85.5,4,21.38,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,67.8,5,13.56,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,55.8,3,18.6,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,71.8,3,23.93,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,113.1,5,22.62,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,110.8,3,36.93,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,73.6,4,18.4,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,103,6,17.17,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,84.6,2,42.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,50.8,2,25.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,78.2,4,19.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,55.2,4,13.8,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,111.4,6,18.57,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,102.7,6,17.12,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,86,4,21.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,70,5,14,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,51.6,3,17.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,65.1,4,16.27,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,44.1,1,44.1,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,49.7,3,16.57,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,84.1,3,28.03,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,87.6,3,29.2,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,47.9,3,15.97,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,60.6,4,15.15,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,70.7,5,14.14,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,50.4,2,25.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,78,3,26,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Departamento,71.6,3,23.87,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Rengo,6115,Casa,52.5,3,17.5,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,87.2,3,29.07,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,66.2,3,22.07,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,123.9,4,30.98,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,56.8,2,28.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,86.4,4,21.6,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,84.9,3,28.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,75.9,4,18.98,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,49.1,4,12.28,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,66.9,2,33.45,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,102.8,3,34.27,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,51.5,3,17.17,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,123.5,4,30.88,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,53.7,4,13.43,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,65.7,2,32.85,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,95.2,3,31.73,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,49.7,4,12.43,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,50,1,50,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,47.5,3,15.83,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,66.2,4,16.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,70.3,4,17.58,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,47.3,3,15.77,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,40.3,1,40.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,46.2,3,15.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,120.9,6,20.15,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,49.2,4,12.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,74.6,2,37.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,76.5,3,25.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,79.4,4,19.85,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,66,3,22,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,89,5,17.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,47.3,3,15.77,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,37.5,2,18.75,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,77.3,2,38.65,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,113.1,4,28.27,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,68.7,4,17.18,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,74,5,14.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,85.3,3,28.43,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,104.6,3,34.87,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,68.4,3,22.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,35.2,1,35.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,78.2,2,39.1,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,129.4,4,32.35,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,55.5,2,27.75,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,37.5,1,37.5,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,103.9,3,34.63,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,133.7,4,33.42,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,52.7,4,13.18,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Departamento,65.7,3,21.9,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,66.1,3,22.03,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Fernando,6301,Casa,87.2,3,29.07,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,114.3,6,19.05,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,70.4,3,23.47,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,86.2,3,28.73,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,47.8,4,11.95,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,127.6,5,25.52,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,82.5,3,27.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,52.4,4,13.1,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,36.8,2,18.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,51.9,2,25.95,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,50.2,4,12.55,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,56.1,2,28.05,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,86.8,4,21.7,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,86,3,28.67,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,35.4,1,35.4,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,81.4,4,20.35,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,82.6,2,41.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,103.2,3,34.4,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,50.3,3,16.77,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,83.2,3,27.73,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,71.4,3,23.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,48.6,3,16.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,109.4,4,27.35,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,56.4,4,14.1,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,125.4,4,31.35,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,126.5,3,42.17,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,53.4,3,17.8,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,78,5,15.6,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,60.9,3,20.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,49.7,2,24.85,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,74.3,3,24.77,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,77.3,3,25.77,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,87,2,43.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,65,3,21.67,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,65.3,4,16.32,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,82.2,4,20.55,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,62.4,3,20.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,51,2,25.5,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,70.6,2,35.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,50.9,4,12.72,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,75,4,18.75,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,41.7,1,41.7,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,73.5,3,24.5,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,86.1,4,21.52,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Departamento,63.2,4,15.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,69.8,2,34.9,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,115.3,4,28.82,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,82.8,3,27.6,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,48.9,3,16.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,83.7,4,20.92,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,Graneros,6106,Casa,86.1,5,17.22,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,80.9,3,26.97,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,104.6,3,34.87,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,54.3,3,18.1,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,53.8,3,17.93,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,76.3,4,19.08,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,101.4,5,20.28,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,48.2,3,16.07,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,115.3,5,23.06,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,123.1,3,41.03,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,108.5,4,27.12,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,122.7,3,40.9,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,101.6,4,25.4,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,70.2,3,23.4,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,56.4,2,28.2,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,104,5,20.8,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Departamento,71.8,2,35.9,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,119.2,5,23.84,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,121.6,4,30.4,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,49.4,4,12.35,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,77.7,2,38.85,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,87.4,4,21.85,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Departamento,63.6,2,31.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,62.4,3,20.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,61,3,20.33,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,53.2,2,26.6,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,60.3,2,30.15,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,105.1,5,21.02,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,107.9,3,35.97,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,83.4,3,27.8,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,126.3,3,42.1,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,84.5,3,28.17,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,80.2,3,26.73,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,98.2,4,24.55,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Departamento,58.6,4,14.65,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,108.9,4,27.23,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,77.4,4,19.35,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,105.9,5,21.18,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,50.7,4,12.68,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,71.9,3,23.97,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,62.7,5,12.54,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,96.6,5,19.32,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Departamento,57.4,2,28.7,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,83.3,2,41.65,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,92.4,5,18.48,Grande: 90 m² o más
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,50.6,2,25.3,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,65.4,2,32.7,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,72.6,2,36.3,Mediana: 60 a menos de 90 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,56.9,4,14.22,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,52.5,2,26.25,Pequeña: menos de 60 m²
+Libertador Gral. Bernardo O'Higgins,San Vicente,6117,Casa,71.6,4,17.9,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,66.8,4,16.7,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,67.5,2,33.75,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,64.6,3,21.53,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,76.1,2,38.05,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,84.6,4,21.15,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,120.2,5,24.04,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,47.5,2,23.75,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,122.9,3,40.97,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,71.7,4,17.92,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,113.6,6,18.93,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,66.7,2,33.35,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,46.4,2,23.2,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,57.7,3,19.23,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,39.7,1,39.7,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,47.9,1,47.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,64.9,5,12.98,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,69.8,3,23.27,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,52.9,2,26.45,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,101.9,4,25.48,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,60,3,20,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,95,4,23.75,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,61.3,4,15.32,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,67.6,3,22.53,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,49.1,3,16.37,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,85.4,3,28.47,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,72.9,5,14.58,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,61,4,15.25,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,68.9,3,22.97,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,37.4,2,18.7,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,79.7,3,26.57,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,72.1,2,36.05,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,67.6,2,33.8,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,110,5,22,Grande: 90 m² o más
+Ñuble,Chillán,16101,Casa,91.7,3,30.57,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,42.4,1,42.4,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,44,3,14.67,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,67.4,2,33.7,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,75.6,3,25.2,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,68.8,4,17.2,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,71.4,2,35.7,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,79.7,3,26.57,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,62.2,5,12.44,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,71.6,5,14.32,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,69.1,2,34.55,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,83.8,2,41.9,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,51.8,2,25.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,128.6,6,21.43,Grande: 90 m² o más
+Ñuble,Chillán,16101,Casa,63.5,3,21.17,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,74.4,2,37.2,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,55.8,2,27.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,54.6,2,27.3,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,49.8,3,16.6,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,48.7,4,12.18,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,56.7,3,18.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,86.5,4,21.62,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,74.1,4,18.52,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,134.3,5,26.86,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,55,3,18.33,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,91.9,6,15.32,Grande: 90 m² o más
+Ñuble,Chillán,16101,Casa,86.6,3,28.87,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,47.2,1,47.2,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,67.8,4,16.95,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,64,2,32,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,60.7,2,30.35,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,53.7,3,17.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,75.6,4,18.9,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,62.9,3,20.97,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,90.6,3,30.2,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,62.7,2,31.35,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,70.9,3,23.63,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,84.4,2,42.2,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,115.3,4,28.82,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,68.3,4,17.08,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,47.2,3,15.73,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,66.7,3,22.23,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,63.3,4,15.82,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,44.9,2,22.45,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,70,4,17.5,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,46.8,1,46.8,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,115.7,6,19.28,Grande: 90 m² o más
+Ñuble,Chillán,16101,Casa,133.7,5,26.74,Grande: 90 m² o más
+Ñuble,Chillán,16101,Casa,52,3,17.33,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,69.7,4,17.42,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,54.3,3,18.1,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,87,5,17.4,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,121.4,5,24.28,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,58.3,2,29.15,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,35.8,2,17.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,64.2,2,32.1,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,82.4,3,27.47,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,111.1,5,22.22,Grande: 90 m² o más
+Ñuble,Chillán,16101,Casa,117.2,3,39.07,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,69.5,3,23.17,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,51.4,1,51.4,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,79.4,5,15.88,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,46.9,1,46.9,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,77.1,5,15.42,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,73.6,5,14.72,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,46.1,2,23.05,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,54.5,4,13.62,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,74.3,3,24.77,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,46.3,3,15.43,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,84.5,2,42.25,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,76,4,19,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,62.6,3,20.87,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,115.3,4,28.82,Grande: 90 m² o más
+Ñuble,Chillán,16101,Departamento,70.5,4,17.62,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,45.5,2,22.75,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,77.5,3,25.83,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,38,3,12.67,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,44.2,1,44.2,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Departamento,49.7,2,24.85,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,83.5,4,20.88,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,68.4,3,22.8,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,81.8,3,27.27,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Casa,64.3,3,21.43,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,62.4,2,31.2,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,60.2,2,30.1,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán,16101,Departamento,43.1,1,43.1,Pequeña: menos de 60 m²
+Ñuble,Chillán,16101,Casa,80.8,2,40.4,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,49.9,3,16.63,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,132.8,4,33.2,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Departamento,55.6,4,13.9,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,85.6,3,28.53,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,56.8,4,14.2,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,50.6,3,16.87,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,78.5,2,39.25,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,73.2,3,24.4,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,69.4,3,23.13,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,56.8,2,28.4,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,53.1,4,13.28,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,67.5,4,16.88,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,117.4,4,29.35,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,52.4,3,17.47,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,75.6,4,18.9,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,111.8,4,27.95,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,47.1,2,23.55,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,50.1,4,12.53,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,77.6,3,25.87,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,49.3,4,12.32,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,56.7,2,28.35,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,102.5,3,34.17,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,99.8,5,19.96,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,77.6,5,15.52,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,74.6,2,37.3,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,85.3,3,28.43,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,68.3,2,34.15,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,66.4,4,16.6,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,123.5,3,41.17,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,54.3,2,27.15,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Departamento,51.5,2,25.75,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,134.5,4,33.62,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,57.2,2,28.6,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,70.5,3,23.5,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,52.2,2,26.1,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,78.4,3,26.13,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,53.8,3,17.93,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,69.3,4,17.32,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,79.1,4,19.77,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,90.4,3,30.13,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,82,2,41,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,53.5,4,13.38,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,103.7,4,25.92,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,116.4,5,23.28,Grande: 90 m² o más
+Ñuble,Chillán Viejo,16103,Casa,81.1,4,20.27,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,82.8,3,27.6,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,53.7,3,17.9,Pequeña: menos de 60 m²
+Ñuble,Chillán Viejo,16103,Casa,67.7,3,22.57,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Departamento,62.5,2,31.25,Mediana: 60 a menos de 90 m²
+Ñuble,Chillán Viejo,16103,Casa,110.4,5,22.08,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,77.7,5,15.54,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,55.5,4,13.88,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,76.2,4,19.05,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,82.1,2,41.05,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Departamento,71.9,2,35.95,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,61.5,5,12.3,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,80.1,4,20.02,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,77,3,25.67,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,84.3,3,28.1,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,54.7,2,27.35,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,46.3,3,15.43,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Departamento,43.9,1,43.9,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Departamento,55.9,2,27.95,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,115.4,3,38.47,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,68.7,3,22.9,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,68.9,4,17.23,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,122.3,5,24.46,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,68.2,4,17.05,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,111.4,3,37.13,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,75.9,5,15.18,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,80.4,4,20.1,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Departamento,87.6,4,21.9,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,61.6,2,30.8,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,85.1,2,42.55,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,123.5,3,41.17,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,56.8,3,18.93,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Departamento,81.3,4,20.32,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,105.4,3,35.13,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,71.7,2,35.85,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,54.6,4,13.65,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,55,2,27.5,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,70.8,2,35.4,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,78.1,3,26.03,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,87.4,4,21.85,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,112.2,3,37.4,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,81.2,4,20.3,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,51.7,2,25.85,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,113,4,28.25,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,47.7,2,23.85,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,67.4,3,22.47,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,48,2,24,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,111.9,4,27.98,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,75.2,2,37.6,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,105.7,6,17.62,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,74.6,4,18.65,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,51.7,4,12.93,Pequeña: menos de 60 m²
+Ñuble,San Carlos,16301,Casa,122.6,3,40.87,Grande: 90 m² o más
+Ñuble,San Carlos,16301,Casa,79.7,3,26.57,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Departamento,64.8,3,21.6,Mediana: 60 a menos de 90 m²
+Ñuble,San Carlos,16301,Casa,106.1,5,21.22,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,57.9,2,28.95,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,94.1,4,23.52,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,134.3,3,44.77,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,47.9,2,23.95,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,125.8,4,31.45,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,121.6,4,30.4,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,69.9,3,23.3,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,64.2,3,21.4,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,51.9,3,17.3,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,54.3,3,18.1,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Departamento,44.5,1,44.5,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Departamento,42.9,1,42.9,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,134.4,3,44.8,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Departamento,62.4,3,20.8,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,91.2,3,30.4,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,81,3,27,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,46.7,3,15.57,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,77.8,5,15.56,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,108.1,4,27.02,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,48.7,3,16.23,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,105.8,4,26.45,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,71.1,5,14.22,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,104.7,3,34.9,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,134.1,3,44.7,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,53.1,4,13.28,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,85.2,2,42.6,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Departamento,48.6,2,24.3,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,87.3,4,21.82,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,65.2,4,16.3,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Departamento,44.8,1,44.8,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,63.3,3,21.1,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,118.6,4,29.65,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,83.1,4,20.77,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,70.9,3,23.63,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,103.8,3,34.6,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Departamento,50.7,1,50.7,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,78.5,4,19.62,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,67.4,3,22.47,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Departamento,45.8,1,45.8,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,63.4,5,12.68,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,71.4,5,14.28,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,47.1,3,15.7,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Casa,108.1,4,27.02,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,57.2,3,19.07,Pequeña: menos de 60 m²
+Ñuble,Bulnes,16102,Departamento,64.5,3,21.5,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,95,3,31.67,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,93.8,4,23.45,Grande: 90 m² o más
+Ñuble,Bulnes,16102,Casa,87.8,3,29.27,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,86.3,5,17.26,Mediana: 60 a menos de 90 m²
+Ñuble,Bulnes,16102,Casa,125.7,4,31.42,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,85.4,3,28.47,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,62.4,3,20.8,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,50.6,2,25.3,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,111.5,5,22.3,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,130.4,4,32.6,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,50,4,12.5,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,46.1,4,11.53,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,52.3,3,17.43,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,110.1,5,22.02,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,76.1,4,19.02,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,60.3,2,30.15,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Departamento,67.4,4,16.85,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,98.1,3,32.7,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,68,2,34,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,110,3,36.67,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,72.8,3,24.27,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,66.9,3,22.3,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,54.6,3,18.2,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,94.7,6,15.78,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,72.5,2,36.25,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,91.1,4,22.77,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,126.6,5,25.32,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,60.9,4,15.22,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,127.2,5,25.44,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,50.1,3,16.7,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Departamento,80.9,4,20.23,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,107.8,3,35.93,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,52.6,3,17.53,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,99.6,3,33.2,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,124.7,5,24.94,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,46.9,3,15.63,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,47.4,2,23.7,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,62.2,4,15.55,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,62.4,2,31.2,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,86.7,4,21.68,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,87.3,4,21.82,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,84.5,4,21.12,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Departamento,64.3,3,21.43,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Departamento,55.5,3,18.5,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Departamento,50.9,3,16.97,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,87.1,3,29.03,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,77.2,2,38.6,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Departamento,70.8,4,17.7,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,104.6,4,26.15,Grande: 90 m² o más
+Ñuble,Coihueco,16302,Casa,55.4,3,18.47,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Departamento,56.1,2,28.05,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Departamento,49.5,3,16.5,Pequeña: menos de 60 m²
+Ñuble,Coihueco,16302,Casa,64.5,3,21.5,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,63.8,3,21.27,Mediana: 60 a menos de 90 m²
+Ñuble,Coihueco,16302,Casa,132.5,6,22.08,Grande: 90 m² o más
