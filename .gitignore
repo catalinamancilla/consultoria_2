@@ -1,0 +1,21 @@
+# Archivos de sesion y temporales de R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp*
+.Ruserdata
+*.RData
+
+# Temporales de compilacion R Markdown / LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.tex
+*_files/
+Rplots.pdf
+missfont.log
+
+# Temporales del sistema operativo
+.DS_Store
+Thumbs.db
