@@ -104,47 +104,97 @@ Para instalar TinyTeX, si no se encuentra disponible:
 tinytex::install_tinytex()
 ```
 
-## 4. Instrucciones para ejecutar el informe
+## 4. ¿Cómo descargar y ejecutar el proyecto?
 
-### Paso 1. Descargar el repositorio
+El repositorio ofrece dos alternativas: consultar directamente los resultados del estudio o descargar el proyecto completo para reproducir el análisis estadístico.
 
-```bash
-git clone https://github.com/catalinamancilla/consultoria_2.git
-cd consultoria_2
-```
+### A. Consultar los resultados
 
-### Paso 2. Abrir el proyecto
+Si solamente desea revisar los resultados, no necesita instalar programas.
 
-Abrir el archivo `consultoria_2.Rproj` desde RStudio.
+- *Informe final:* puede abrir o descargar informe_final.pdf directamente desde este repositorio.
+- *Tablero interactivo:* puede consultar la aplicación Shiny en el siguiente enlace:
 
-Esto permite trabajar desde la carpeta principal y utilizar correctamente las rutas relativas.
+[Acceder al tablero interactivo](https://catalina-mancilla.shinyapps.io/dashboard_independencia_v2/)
 
-### Paso 3. Instalar las dependencias
+### B. Descargar el proyecto completo
 
-Si es la primera ejecución:
+Si desea ejecutar el análisis estadístico, generar nuevamente el informe o revisar el código, siga estos pasos:
 
-```r
+*Paso 1. Descargar los archivos*
+
+1. Ingrese al repositorio: https://github.com/catalinamancilla/consultoria_2
+2. Presione el botón verde *Code*.
+3. Seleccione *Download ZIP*.
+4. Espere a que finalice la descarga.
+
+No necesita instalar Git ni utilizar PowerShell.
+
+*Paso 2. Descomprimir el proyecto*
+
+1. Busque el archivo ZIP descargado.
+2. Haga clic derecho sobre él.
+3. Seleccione *Extraer todo*.
+4. Abra la carpeta descomprimida.
+
+*Paso 3. Abrir el proyecto en RStudio*
+
+1. Instale R y RStudio si todavía no los tiene.
+2. Busque el archivo consultoria_2.Rproj dentro de la carpeta.
+3. Haga doble clic para abrir el proyecto en RStudio.
+
+Esto permite utilizar correctamente las rutas relativas y acceder a las carpetas de datos, bibliografía e informes.
+
+*Paso 4. Instalar las dependencias*
+
+En la consola de RStudio, ejecute:
+
+r
 source("instalar_paquetes.R")
-```
 
-### Paso 4. Ejecutar el informe
 
-Abrir `informe_final.Rmd` y presionar el botón **Knit** en RStudio.
+Para generar el PDF también se necesita una distribución LaTeX compatible con XeLaTeX. Si no tiene TinyTeX instalado, puede ejecutar:
 
-También se puede ejecutar desde la consola:
+r
+tinytex::install_tinytex()
 
-```r
-rmarkdown::render(
-  "informe_final.Rmd",
-  output_file = "informe_final.pdf"
-)
-```
 
-### Resultado
+Una vez terminada la instalación, reinicie RStudio si es necesario.
 
-Se genera `informe_final.pdf`.
+*Paso 5. Generar el informe estadístico*
 
-Todo el código correspondiente al análisis estadístico se encuentra integrado en `informe_final.Rmd`, incluyendo la preparación de datos, los modelos, las simulaciones, las tablas y los gráficos.
+1. Abra el archivo informe_final.Rmd desde el panel Files de RStudio.
+2. Presione el botón *Knit*, ubicado en la parte superior del editor.
+3. Espere a que finalice el procesamiento.
+
+Se generará el archivo informe_final.pdf con los resultados del análisis.
+
+El procesamiento de datos, los modelos estadísticos, las simulaciones, las tablas y los gráficos están integrados en un único documento R Markdown.
+
+### C. Ejecutar la aplicación Shiny localmente
+
+Si desea ejecutar el tablero interactivo desde su computador:
+
+1. Abra el proyecto consultoria_2.Rproj en RStudio.
+2. En la consola, ejecute:
+
+r
+shiny::runApp("Shiny")
+
+
+La aplicación se abrirá en el navegador.
+
+También puede utilizar directamente la versión publicada del tablero, sin necesidad de instalar programas.
+
+### Consideraciones importantes
+
+- Mantenga la estructura original de las carpetas.
+- No cambie los nombres de los archivos ni mueva las bases de datos.
+- El informe utiliza rutas relativas para facilitar su ejecución en distintos computadores.
+- informe_final.Rmd contiene el código completo del análisis.
+- informe_final.pdf contiene los resultados generados.
+- No es necesario utilizar Git ni PowerShell para descargar el proyecto mediante este procedimiento.
+
 
 ## 5. Aplicación interactiva Shiny
 
