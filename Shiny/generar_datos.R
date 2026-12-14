@@ -1,16 +1,8 @@
 # ==============================================================================
-# Script de generacion de datos para dashboard_independencia_v2
-# Alineado 100% con informe_final____.Rmd (Constructora Independencia)
-# Ejecutar desde la raiz del proyecto: Rscript dashboard_independencia_v2/generar_datos.R
+# Script de generacion de datos para Shiny
+# Alineado 100% con informe_final_corregido.Rmd (Constructora Independencia)
+# Ejecutar desde la raiz del proyecto: Rscript Shiny/generar_datos.R
 # ==============================================================================
-
-libs_cand <- c(
-  "C:/Users/Catalina Mancilla/AppData/Local/R/win-library/4.4",
-  "C:/Users/HP/AppData/Local/R/win-library/4.3"
-)
-for (p in libs_cand) {
-  if (dir.exists(p)) .libPaths(c(p, .libPaths()))
-}
 
 suppressPackageStartupMessages({
   library(MASS)
@@ -21,7 +13,7 @@ suppressPackageStartupMessages({
 select <- dplyr::select
 filter <- dplyr::filter
 
-out_dir <- "dashboard_independencia_v2/data"
+out_dir <- "Shiny/data"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 convertir_numerico <- function(x) suppressWarnings(as.numeric(as.character(x)))
@@ -45,7 +37,7 @@ comunas_foco <- c(
 )
 
 # 1. Censo 2024 (V1 y V3) ------------------------------------------------------
-v1_raw <- readxl::read_excel("V1_Viviendas-y-hogares-censados.xlsx", sheet = "6", skip = 3)
+v1_raw <- readxl::read_excel("Base_datos/V1_Viviendas-y-hogares-censados.xlsx", sheet = "6", skip = 3)
 names(v1_raw)[1:8] <- c("cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna", "hogares_2024", "tamano_medio_2024")
 censo2024_hogares <- v1_raw %>%
   mutate(
@@ -56,7 +48,7 @@ censo2024_hogares <- v1_raw %>%
   ) %>%
   filter(validar_codigo(cod_com), !is.na(hogares_2024))
 
-v3_raw_dorm <- readxl::read_excel("V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "2", skip = 3)
+v3_raw_dorm <- readxl::read_excel("Base_datos/V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "2", skip = 3)
 names(v3_raw_dorm)[1:13] <- c(
   "cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna",
   "total_viv_dorm", "dorm_0", "dorm_1", "dorm_2", "dorm_3", "dorm_4", "dorm_5mas"
@@ -69,7 +61,7 @@ censo2024_dorm <- v3_raw_dorm %>%
   ) %>%
   filter(validar_codigo(cod_com), !is.na(total_viv_dorm))
 
-v3_raw_hac <- readxl::read_excel("V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "4", skip = 3)
+v3_raw_hac <- readxl::read_excel("Base_datos/V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "4", skip = 3)
 names(v3_raw_hac)[1:10] <- c(
   "cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna",
   "total_viv_hac", "sin_hacinamiento", "hacinamiento_medio", "hacinamiento_critico"
@@ -91,7 +83,7 @@ censo2024_hac <- v3_raw_hac %>%
     )
   )
 
-v3_raw_alleg <- readxl::read_excel("V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "6", skip = 3)
+v3_raw_alleg <- readxl::read_excel("Base_datos/V3_N-de-dormitorios-hacinamiento-y-viv-con-mas-de-un-hogar.xlsx", sheet = "6", skip = 3)
 names(v3_raw_alleg)[1:11] <- c(
   "cod_reg", "region", "cod_prov", "provincia", "cod_com", "comuna",
   "total_viv_alleg", "viv_1_hogar", "viv_2_hogares", "viv_3_hogares", "viv_4mas_hogares"
@@ -113,11 +105,11 @@ censo2024_allegamiento <- v3_raw_alleg %>%
   )
 
 # 2. Censo 2017 ----------------------------------------------------------------
-censo2017_hogares <- readr::read_delim("censo2017_hogares_comunal.csv", delim = ";", show_col_types = FALSE) %>%
+censo2017_hogares <- readr::read_delim("Base_datos/censo2017_hogares_comunal.csv", delim = ";", show_col_types = FALSE) %>%
   mutate(cod_reg = convertir_numerico(cod_reg), cod_com = convertir_numerico(cod_com), hogares_2017 = convertir_numerico(hogares_2017)) %>%
   filter(validar_codigo(cod_com))
 
-censo2017_viviendas <- readr::read_delim("censo2017_viviendas_comunal.csv", delim = ";", show_col_types = FALSE) %>%
+censo2017_viviendas <- readr::read_delim("Base_datos/censo2017_viviendas_comunal.csv", delim = ";", show_col_types = FALSE) %>%
   mutate(
     cod_reg = convertir_numerico(cod_reg), cod_com = convertir_numerico(cod_com),
     casas_2017 = convertir_numerico(casas_2017), deptos_2017 = convertir_numerico(deptos_2017),
@@ -126,13 +118,13 @@ censo2017_viviendas <- readr::read_delim("censo2017_viviendas_comunal.csv", deli
   ) %>%
   filter(validar_codigo(cod_com))
 
-hogares2017_micro <- readr::read_delim("censo2017_hogares_regiones.csv", delim = ";", show_col_types = FALSE) %>%
+hogares2017_micro <- readr::read_delim("Base_datos/censo2017_hogares_regiones.csv.gz", delim = ";", show_col_types = FALSE) %>%
   filter(TIPO_OPERATIVO == 1) %>%
   mutate(cod_reg = convertir_numerico(REGION), cod_com = convertir_numerico(COMUNA), tipo_hogar_cod = convertir_numerico(TIPO_HOGAR)) %>%
   filter(validar_codigo(cod_com))
 
 # 3. Proyecciones INE ----------------------------------------------------------
-proyecciones_raw <- read.csv("estimaciones-y-proyecciones-2002-2035-comunas.csv", fileEncoding = "latin1", stringsAsFactors = FALSE)
+proyecciones_raw <- read.csv("Base_datos/estimaciones-y-proyecciones-2002-2035-comunas.csv", fileEncoding = "latin1", stringsAsFactors = FALSE)
 names(proyecciones_raw) <- make.names(names(proyecciones_raw))
 proyecciones_raw <- proyecciones_raw %>%
   mutate(
@@ -160,7 +152,7 @@ pob_ine_comunal <- pob_ine_edad %>%
   )
 
 # 4. MINVU, Superficies (recodificacion San Clemente 7108->7109, Teno 7306->7308), DEIS y CASEN
-subsidios_minvu <- readr::read_csv("DS49_DS19_viviendas.csv", show_col_types = FALSE) %>%
+subsidios_minvu <- readr::read_csv("Base_datos/DS49_DS19_viviendas.csv", show_col_types = FALSE) %>%
   mutate(
     cod_com = convertir_numerico(cod_com),
     viviendas = convertir_numerico(viviendas),
@@ -172,7 +164,7 @@ subsidios_minvu <- readr::read_csv("DS49_DS19_viviendas.csv", show_col_types = F
   ) %>%
   filter(validar_codigo(cod_com))
 
-base_superficie <- readr::read_csv("base_superficie_viviendas.csv", show_col_types = FALSE) %>%
+base_superficie <- readr::read_csv("Base_datos/base_superficie_viviendas.csv", show_col_types = FALSE) %>%
   mutate(
     cod_com = convertir_numerico(cod_com),
     superficie_m2 = convertir_numerico(superficie_m2),
@@ -182,9 +174,9 @@ base_superficie <- readr::read_csv("base_superficie_viviendas.csv", show_col_typ
   ) %>%
   filter(validar_codigo(cod_com), !is.na(superficie_m2), superficie_m2 > 0)
 
-defunciones_deis <- readr::read_csv("defunciones_regionales.csv", show_col_types = FALSE)
+defunciones_deis <- readr::read_csv("Base_datos/defunciones_regionales.csv", show_col_types = FALSE)
 
-casen_h234 <- readxl::read_excel("Vivienda_Casen_2024.xlsx", sheet = "234", skip = 5, n_max = 17, .name_repair = "minimal")
+casen_h234 <- readxl::read_excel("Base_datos/Vivienda_Casen_2024.xlsx", sheet = "234", skip = 5, n_max = 17, .name_repair = "minimal")
 names(casen_h234)[1:2] <- c("categoria", "region")
 casen_gasto_est <- casen_h234 %>%
   filter(str_detect(str_to_lower(region), "higgins|maule|ñuble")) %>%
@@ -194,7 +186,7 @@ casen_gasto_est <- casen_h234 %>%
     uf_2024 = round(`2024` / 37800, 2)
   )
 
-casen_h256 <- readxl::read_excel("Vivienda_Casen_2024.xlsx", sheet = "256", skip = 5, n_max = 35, .name_repair = "minimal")
+casen_h256 <- readxl::read_excel("Base_datos/Vivienda_Casen_2024.xlsx", sheet = "256", skip = 5, n_max = 35, .name_repair = "minimal")
 names(casen_h256)[1:2] <- c("categoria", "region")
 casen_no_aseq <- casen_h256 %>%
   filter(categoria == "No asequible", str_detect(str_to_lower(region), "higgins|maule|ñuble")) %>%
@@ -547,7 +539,7 @@ programas_minvu_19 <- subsidios_minvu %>%
   summarise(viviendas = sum(viviendas, na.rm = TRUE), .groups = "drop")
 
 # 8. Composicion por tamano 2031 y Regla de las 100 viviendas -----------------
-datos_comp_2031 <- readr::read_delim("proyeccion_composicion_hogares_2031.csv", delim = ";", show_col_types = FALSE) %>%
+datos_comp_2031 <- readr::read_delim("Base_datos/proyeccion_composicion_hogares_2031.csv", delim = ";", show_col_types = FALSE) %>%
   mutate(COMUNA = as.numeric(COMUNA), across(c(tam_17, tam_24, delta_tam, starts_with("p_")), as.numeric))
 
 redondea_a_100 <- function(x) {

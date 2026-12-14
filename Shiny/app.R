@@ -1,15 +1,7 @@
 # ==============================================================================
 # Dashboard Ejecutivo de Demanda Habitacional 2027-2031 (v2)
-# Constructora e Inmobiliaria Independencia - Alineado con informe_final____.Rmd
+# Constructora e Inmobiliaria Independencia - Alineado con informe_final_corregido.Rmd
 # ==============================================================================
-
-libs_cand <- c(
-  "C:/Users/Catalina Mancilla/AppData/Local/R/win-library/4.4",
-  "C:/Users/HP/AppData/Local/R/win-library/4.3"
-)
-for (p in libs_cand) {
-  if (dir.exists(p)) .libPaths(c(p, .libPaths()))
-}
 
 library(shiny)
 library(bslib)
